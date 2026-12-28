@@ -1,0 +1,291 @@
+# Asilo Gen-1 NNUE — Architecture, Datasets, Training & Roadmap
+
+> Complete reproducible technical report for **Asilo's** domain-native Rithmomachia NNUE ([`nnue/weights/gen1_nnue.rnnue`](../nnue/weights/gen1_nnue.rnnue), promoted from `gen1_v2_l020.rnnue`). Raw ablation logs live in [`nnue/ABLATION_LOG.md`](../nnue/ABLATION_LOG.md).
+
+---
+
+## 1. Why Chess HalfKP Fails on Rithmomachia
+
+Standard chess NNUEs (HalfKP / HalfKAv2) rely on assumptions that break completely in Rithmomachia:
+
+1. **Double chessboard (`8 × 16 = 128` squares) & no king:** HalfKP anchors every feature on a king square (`64 × 64` symmetry). Rithmomachia has no king and no horizontal rank-mirror symmetry between sides because White and Black hold *different* Boethian number sets.
+2. **48 asymmetric pieces with twin duplicates:** Each side fields 24 pieces defined by `(color, shape, value)` (`PIECE_SPECS[0..47]` in `engine/src/tables.cpp` and `nnue/features.py`). Even within the same color there are **2 exact `(shape, value)` twin pairs** — two White Circles `C4` (`pid 1, 6`) and two Black Circles `C9` (`pid 24, 33`) — plus value-only cross-shape pairs (White `6, 25, 81`; Black `49`).
+3. **Morphing Pyramids:** White `P91` (`pid 13`) is a 6-layer composite (`1² + 2² + 3² + 4² + 5² + 6² = 91`, 6-bit mask) and Black `P190` (`pid 43`) is a 5-layer composite (`4² + 5² + 6² + 7² + 8² = 190`, 5-bit mask). Peeling a layer mutates both the piece's face value and its legal movement shapes.
+4. **Non-linear Common Victory thresholds:** `cap_bodies → 8` (`Victoria de Corpore`) and `cap_value → 500` (`Victoria de Bonis`) are absorbing race counters independent of remaining board pieces.
+5. **Collinear Proper Victory geometry:** Instant victory triggers when 3 or 4 distinct-value pieces align along any rank, file, or diagonal inside the opponent's half forming an `AP`, `GP`, or `HP` progression.
+
+---
+
+## 2. Binary Formats
+
+### 2.1 `.rbin` v1 Dataset Format (`engine/src/datagen.h`, `nnue/rbin_loader.py`)
+Little-endian, naturally aligned, zero hidden padding. Total size = `64 + 72 × num_records`.
+
+**64-byte Header (`<4sIIIQQQIHHI12s`):**
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `0..3` | `char[4]` | `magic` | `"RTHN"` |
+| `4..7` | `u32` | `version` | `1` |
+| `8..11` | `u32` | `record_size` | `72` |
+| `12..15` | `u32` | `flags` | bit0: `score_stm_pov`; bits1..2: `eval_mode` (`0=orig, 1=tuned, 2=nnue, 3=other`); bit3: `scores_clamped` |
+| `16..23` | `u64` | `num_records` | Total 72-byte records |
+| `24..31` | `u64` | `num_games` | Distinct games |
+| `32..39` | `u64` | `seed` | PRNG seed |
+| `40..43` | `u32` | `nodes_per_move` | Search budget per ply |
+| `44..45` | `u16` | `rand_plies_min` | Random opening lower bound |
+| `46..47` | `u16` | `rand_plies_max` | Random opening upper bound |
+| `48..51` | `u32` | `eval_tag` | FNV-1a tag of eval config/file |
+| `52..63` | `u8[12]` | `reserved` | Zeroed |
+
+**72-byte Record:**
+| Offset | Type | Field | Notes |
+| --- | --- | --- | --- |
+| `0..3` | `u32` | `game_id` | Unique per game (`0..num_games-1`), remapped disjointly on shard merge |
+| `4..5` | `u16` | `ply` | Game ply from startpos |
+| `6` | `u8` | `stm` | `0 = WHITE`, `1 = BLACK` |
+| `7` | `u8` | `outcome` | `0 = BLACK_WIN`, `1 = DRAW`, `2 = WHITE_WIN` (absolute White POV) |
+| `8..9` | `i16` | `score_cp` | Search score clamped `[-30000, 30000]`, STM POV |
+| `10` | `u8` | `win_kind` | `0=unknown, 1=proper_magna, 2=major, 3=excell, 4=de_corpore, 5=de_bonis, 6=stalemate, 7=rep, 8=quiet_clock, 9=adj_win, 10=adj_draw, 11=max_plies_draw` |
+| `11` | `u8` | `pos_flags` | bit0 `best_is_cap`, bit1 `best_is_fly`, bit2 `imm_proper_win`, bit3 `in_random_opening`, bit4 `stm_stat_threat`, bit5 `opp_stat_threat`, bit6 `score_is_mate`, bit7 `pyr_damaged` |
+| `12..59` | `u8[48]` | `sq[48]` | `0..127` on board, `255` captured (`PIECE_SPECS` order) |
+| `60..61` | `u8, u8` | `w_pyr_mask`, `b_pyr_mask` | 6-bit White `P91` mask, 5-bit Black `P190` mask (`0` if captured) |
+| `62..63` | `u8[2]` | `cap_bodies[2]` | `[WHITE, BLACK]` |
+| `64..67` | `u16[2]` | `cap_value[2]` | `[WHITE, BLACK]` |
+| `68` | `u8` | `quiet_clock` | `0..100` |
+| `69..70` | `u8[2]` | `cap_digits[2]` | `[WHITE, BLACK]` (enables zero-loss RFN reconstruction) |
+| `71` | `u8` | `pad` | `0` |
+
+### 2.2 `.rnnue` v1 Weight Format & Quantization (`engine/src/nnue.h`, `nnue/export_rnnue.py`)
+**64-byte Header (`<4sIIIHBBBBBBBBBBiiiI5I`):**
+- `magic="RNNU"`, `version=1`, `feature_schema_ver=1`, `num_features` (`16,568` for Gen-1), `hidden_size` (`256`), `num_persp` (`2`), `persp_mode` (`2=dual_asym_shared`), `activation` (`0=CReLU, 1=SCReLU, 2=PairwiseMul`), `bucket_mode` (`0=none`), `num_buckets` (`1`), `pyr_mode` (`2=bits+sq`), `cnt_mode` (`2=therm+enemy_half`), `quiet_mode` (`0`), `flags` (bit0 `stm_out_split`, bit1 `has_ft_bias`), `hl_mode` (`1=half-line collinear occupancy`, 152 features), `qa` (`255`), `qb` (`64`), `scale_cp` (`450` for champion `gen1_nnue.rnnue`), `weight_sha256_head` (first 4 LE bytes of payload SHA-256), `reserved[5]`.
+
+**Payload (C-order contiguous arrays):**
+1. `ft_w_q`: `int16[num_features × H]` (`round(ft_w × QA)`, clamped `[-32000, 32000]`)
+2. `ft_b_q`: `int16[H]` (`round(ft_b × QA)`, clamped `[-32000, 32000]`)
+3. `out_w_q`: `int16[num_buckets × num_persp × out_dim_per_persp]` (`round(out_w × QB)`, clamped `[-127, 127]`, where `out_dim_per_persp = H/2` for `PairwiseMul` else `H`)
+4. `out_b_q`: `int32[num_buckets]` (`round(out_b × QA × QB)`)
+
+**Exact integer inference (`PairwiseMul`, matching `nnue/model.py` and `engine/src/nnue.cpp`):**
+For each perspective (`stm`, `nstm`), clamp accumulator to `[0, QA]`, split into halves `a1 = [0..H/2)` and `a2 = [H/2..H)`, compute `tot = Σ (a1 · out_w_q) · a2`, then truncate toward zero:
+`cp = trunc_div((tot + out_b_q · QA) · scale_cp, QA² · QB)`, clamped to `±(30000 - 256 - 10)`.
+QAT clips `|out_w| ≤ 127/QB` so `|out_w_q| · QA ≤ 32767` (fits signed `int16` safely for AVX2 `_mm256_mullo_epi16`).
+
+---
+
+## 3. Verified Datasets & Empirical White-Advantage Observation
+
+| Property | Stage A: `nnue/data/texel_v1.rbin` | Stage B: `nnue/data/gen1_v1.rbin` |
+| --- | --- | --- |
+| Purpose | Texel tuning of classical weights | Gen-1 NNUE ablations & training |
+| Engine / eval | `classical_orig` | `classical_tuned` (`TEXEL_EVAL_PARAMS_V1`, `UseSE=false`) |
+| Search / openings | `3,000` nodes/mv, `10T`, `6–10` rand plies, `ε=0.00` | `4,000` nodes/mv, `10T`, `6–10` rand plies, `ε=0.03` |
+| Termination | Natural (0 adjudication, max 300 plies) | Natural (0 adjudication, max 300 plies) |
+| Shards / time | Single file, `360.8 s` (`1,111.7 pos/s`, `4.45M` NPS) | 10 shards (`s00..s09`), `1,662.6 s` (`1,208.8 pos/s`, `4.80M` NPS) |
+| File size / SHA-256 | `27.54 MiB` (`21b90c14c4a7...cb159`) | `138.00 MiB` (`66cb33f72e9a...e0e38`) |
+| Games / records | `3,711` games / `401,125` pos (**0.00% dup**) | `28,297` games / `2,009,794` pos (**0.00% dup**) |
+| Game WDL (W/D/B) | `2,093` (**56.4%**) / `37` (1.0%) / `1,581` (42.6%) | `18,891` (**66.8%**) / `1,083` (3.8%) / `8,323` (29.4%) |
+| Win kinds (games) | `magna=3,535`, `major=14`, `excell=1`, `corp=122`, `bon=2`, `rep=23`, `qc=14` | `magna=26,516` (93.7%), `major=29`, `excell=8`, `corp=569` (2.0%), `bon=92`, `rep=225`, `qc=707`, `max_plies=151` |
+| Strict game-ID split | `3,340 train / 371 val` (**0 overlap**) | `25,467 train / 2,830 val` (**0 game & 0 pos overlap**) |
+| Integrity audit | 13/13 error counters `0`, `500/500` core spot-check PASS | 13/13 error counters `0`, `500/500` core spot-check PASS |
+
+*(`gen1_v1.rbin` after filtering mates/`|score|>12000`: `1,729,208` train / `195,252` val positions.)*
+
+> **Empirical White-win-rate note (NOT a mathematical proof):**
+> White's win rate climbs consistently as engine strength grows under the canonical Boissière ruleset: **`56.4%`** in Stage A (`classical_orig`, 3k nodes) → **`66.8%`** in Stage B (`TEXEL_EVAL_PARAMS_V1`, 4k nodes) → **`~73–84%`** in shallow/mid-depth head-to-head matches (`73.9%` in `Texel` vs `Texel_AllOff`, `82–84%` in `gen1` vs `Texel`, `#70`; champion `l020` vs `Texel` at `mt=50`, `s7777` scored `90%` as White vs `25%` as Black). This is an **empirical observation at shallow/mid search depths** (not a proof that White wins with best play—deeper search, balanced opening books, and stronger Black defensive evals may shift it materially).
+
+---
+
+## 4. Texel Tuning (`nnue/texel_params.txt`)
+
+Extracted `texel_v1.tbin` from Stage A (`349,177` train / `39,906` val non-mate positions, `3,340 / 371` games, `0` overlap) via `nnue/texel_extract.cpp` (exact C++ reconstruction verified at `mean_err=1.17 cp, max_err=4.85 cp`, `#59`).
+
+- **Blended loss (`λ_wdl=0.5`, `K=1200.0`, `l2=1e-4`, `503.7 s`):**
+  - Val blended BCE: `0.679264 → 0.658064`; Val WDL BCE: `0.716288 → 0.657884` (`texel_params.json`).
+  - Val WDL AUC reported in `#59`: **`0.5725 → 0.6487` (`+0.0762`)**.
+- **Playing strength (`verify=ON`, pure eval A/B on `P4_all_off`, `n=15k`):**
+  - `seed=1563` (200g): **`182-0-18` (`+401.9 ± 84.6 Elo`, LOS `100.0%`)**
+  - `seed=4242` (120g): **`114-0-6` (`+511.5 ± 179.6 Elo`, LOS `100.0%`)**
+  - Combined 320g: **`296-0-24` (92.5%, `~+436 Elo`)**
+  - Pure-WDL variant `texel_params_wdl.txt` vs `texel_params.txt` (120g): `25-0-95` (**`-231.9 ± 67.4 Elo`**), confirming blended targets outperform pure-WDL for classical tuning too.
+
+---
+
+## 5. Controlled 25-Config Architecture Ablations (`nnue/ABLATION_LOG.md`)
+
+All 25 runs trained for `3` epochs (`batch=16384`, `K=900.0`, total runtime `1,470.4 s`) on `gen1_v1.rbin` with the same strict game-ID split (`0` overlap). Teacher `4,000`-node search val AUC = **`0.7410`**.
+
+| Experiment | Schema | F | B | H | Act | λ | K | Cap | Val Loss | WDL BCE | Srch BCE | MAE (cp) | WDL AUC | AVX2 Ops | Time (s) |
+| --- | --- | ---: | ---: | ---: | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `anchor_das_p2_c2_hl1_H256_pw` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.62977 | 0.60311 | 0.65643 | 310.9 | 0.7663 | 253 | 65.3 |
+| `persp_single_nostm` | `s_p2_c2_q0_hl1_b1` | 7,789 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.69197 | 0.69128 | 0.69266 | 503.4 | 0.5414 | 86 | 27.8 |
+| `persp_single_stmsplit` | `s_stms_p2_c2_q0_hl1_b1` | 7,789 | 2 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63237 | 0.60855 | 0.65620 | 306.4 | 0.7601 | 86 | 26.2 |
+| `persp_dual_asym_noshare` | `da_p2_c2_q0_hl1_b1` | 15,352 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63193 | 0.60633 | 0.65752 | 316.0 | 0.7626 | 173 | 52.3 |
+| `pyr_none` | `das_p0_c2_q0_hl1_b1` | 13,730 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63036 | 0.60459 | 0.65613 | 308.7 | 0.7649 | 234 | 61.3 |
+| `pyr_bits_only` | `das_p1_c2_q0_hl1_b1` | 13,752 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63002 | 0.60407 | 0.65597 | 306.7 | 0.7657 | 234 | 63.1 |
+| `cnt_none` | `das_p2_c0_q0_hl1_b1` | 16,494 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63371 | 0.60559 | 0.66182 | 345.5 | 0.7620 | 237 | 53.5 |
+| `cnt_therm_no_eh` | `das_p2_c1_q0_hl1_b1` | 16,556 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63008 | 0.60417 | 0.65598 | 306.8 | 0.7655 | 253 | 63.0 |
+| `quiet_therm8` | `das_p2_c2_q1_hl1_b1` | 16,576 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.62998 | 0.60371 | 0.65624 | 309.4 | 0.7657 | 256 | 66.2 |
+| `hl_none` | `das_p2_c2_q0_b1` | 16,416 | 1 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63020 | 0.60400 | 0.65640 | 311.0 | 0.7654 | 227 | 40.9 |
+| `bucket_urgency4` | `das_p2_c2_q0_hl1_b4` | 16,568 | 4 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63073 | 0.60492 | 0.65653 | 312.4 | 0.7640 | 253 | 63.6 |
+| `bucket_urgency8` | `das_p2_c2_q0_hl1_b8` | 16,568 | 8 | 256 | PairwiseMul | 0.50 | 900 | keep | 0.63113 | 0.60528 | 0.65697 | 313.3 | 0.7638 | 253 | 63.2 |
+| `act_crelu` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | CReLU | 0.50 | 900 | keep | 0.63020 | 0.60409 | 0.65630 | 309.7 | 0.7657 | 253 | 64.8 |
+| `act_screlu_H256` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | SCReLU | 0.50 | 900 | keep | 0.63020 | 0.60458 | 0.65582 | 304.6 | 0.7655 | 253 | 65.5 |
+| `act_screlu_H128` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 128 | SCReLU | 0.50 | 900 | keep | 0.63081 | 0.60579 | 0.65582 | 304.2 | 0.7642 | 126 | 46.6 |
+| `hidden_128_pw` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 128 | PairwiseMul | 0.50 | 900 | keep | 0.63091 | 0.60602 | 0.65581 | 304.6 | 0.7632 | 126 | 46.4 |
+| `hidden_384_pw` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 384 | PairwiseMul | 0.50 | 900 | keep | 0.62981 | 0.60331 | 0.65631 | 310.0 | 0.7665 | 379 | 83.3 |
+| `lam_0.00_search_only` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 0.00 | 900 | keep | 0.64294 | 0.63025 | 0.64294 | 151.0 | 0.7368 | 253 | 65.1 |
+| `lam_0.25` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 0.25 | 900 | keep | 0.63848 | 0.61346 | 0.64682 | 211.3 | 0.7587 | 253 | 65.2 |
+| `lam_0.75` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 0.75 | 900 | keep | 0.61619 | 0.59752 | 0.67222 | 426.9 | 0.7673 | 253 | 65.3 |
+| `lam_1.00_wdl_only` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 1.00 | 900 | keep | 0.59752 | 0.59752 | 0.69396 | 549.9 | 0.7644 | 253 | 65.3 |
+| `scale_k_400` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 0.50 | 400 | keep | 0.58585 | 0.60655 | 0.56514 | 256.9 | 0.7618 | 253 | 65.2 |
+| `scale_k_800` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 0.50 | 800 | keep | 0.62455 | 0.60249 | 0.64660 | 290.5 | 0.7659 | 253 | 65.2 |
+| `scale_k_1200` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 0.50 | 1200 | keep | 0.64050 | 0.60527 | 0.67572 | 386.5 | 0.7674 | 253 | 65.4 |
+| `data_quiet_only` | `das_p2_c2_q0_hl1_b1` | 16,568 | 1 | 256 | PairwiseMul | 0.50 | 900 | drop | 0.62982 | 0.60321 | 0.65644 | 312.1 | 0.7661 | 253 | 60.6 |
+
+**Key design takeaways:**
+- **Dual asymmetric shared perspective (`das`)** (`0.7663` AUC) clearly beats unshared `da` (`0.7626`), single-STM-split (`0.7601`), and single-no-STM (`0.5414`).
+- **Domain features all helped:** Pyramid bits+square (`p2`: `0.7663 > p1 0.7657 > p0 0.7649`), Common-Victory thermometer + enemy-half counts (`c2`: `0.7663 > c1 0.7655 > c0 0.7620`), and Rithmomachia-native **`hl_mode=1`** (152 O(1)-incremental collinear half-line occupancy features for ≥2 and ≥3 pieces per line, zero AP/GP/HP arithmetic: `0.7663 > hl0 0.7654`).
+- **Buckets hurt at 2M positions** (`b1 0.7663 > b4 0.7640 > b8 0.7638`), likely from fragmenting rare high-urgency samples.
+- **`PairwiseMul H=256`** tied `H=384` (`0.7663` vs `0.7665`) at 33% fewer SIMD ops and beat `CReLU` (`0.7657`), `SCReLU` (`0.7655`), and `H=128` (`0.7632`).
+
+---
+
+## 6. The Inverted-U `lambda_wdl` Discovery & Championship Validation
+
+Pure validation WDL AUC/BCE favored `λ=0.75`, **but playing strength told the opposite story** (`#70`, `#75`, `#76`). Loss anatomy revealed why: the 3 shortest `λ=0.75` losses were flying-piece `Victoria Magna` mate-in-2 sequences where `Texel_Classical` recognized the AP/GP/HP triad race in leaf eval while `λ=0.75` NNUE lacked fine progression gradients. Distilling more Texel search signal (`λ=0.20, K=800, scale_cp=450, 6 epochs, WSD+EMA`) produced a textbook inverted-U curve:
+
+| Checkpoint | `λ` | `K / scale_cp / ep` | Val WDL BCE | Val Srch BCE | Val AUC | `mt=50` vs Texel (`s1563`) | `mt=50` A=W / A=B | `n=15k` vs Texel (`s1563`) |
+| --- | ---: | --- | ---: | ---: | ---: | --- | --- | --- |
+| `gen1_v2_l000` | `0.00` | `800 / 450 / 6` | `0.62981` | `0.63235` | `0.7365` | `-27.9 ± 38.5` (92-0-108) | `75% / 17%` | `-57.9 ± 37.5` (83-1-116) |
+| `gen1_v2_l010` | `0.10` | `800 / 450 / 6` | `0.62185` | `0.63328` | `0.7467` | `-12.2 ± 36.3` (96-1-103) | `81% / 15%` | `-3.5 ± 36.8` (99-0-101) |
+| **`gen1_v2_l020` (→ `gen1_nnue`)** | **`0.20`** | **`800 / 450 / 6`** | **`0.61597`** | **`0.63544`** | **`0.7545`** | **`+77.7 ± 40.1` (122-0-78, LOS 100%)** | **`90% / 32%`** | **`+52.5 ± 36.2` (115-0-85, LOS 99.8%)** |
+| `gen1_v2_l035` | `0.35` | `800 / 450 / 4` | `0.60945` | `0.64038` | `0.7601` | `+56.1 ± 35.4` (116-0-84, LOS 99.9%) | `92% / 24%` | `+34.9 ± 34.5` (110-0-90, LOS 97.7%) |
+| `gen1_v3_l035_e8` | `0.35` | `800 / 450 / 8` | `0.60925` | `0.64037` | `0.7605` | `+24.4 ± 32.6` (107-0-93, LOS 93.0%) | `85% / 22%` | — |
+| `gen1_v2_l050` | `0.50` | `800 / 450 / 4` | `0.60550` | `0.64580` | `0.7631` | `+17.4 ± 29.6` (105-0-95, LOS 87.6%) | `90% / 15%` | — |
+| `gen1_v1_l075` | `0.75` | `900 / 600 / 3` | `0.59981` | `0.67035` | `0.7647` | `-46.6 ± 30.5` (130-0-170, 300g) | `75% / 11%` | `-69.9 ± 28.4` (109-0-163, 272g) |
+
+### Independent `seed=7777` Championship Replication (`verify=ON`, 0 errors across 1,340 games, `#76`)
+| Opponent | Control | Games | W-D-L | Score | Elo ± 95% CI | LOS | A=W / A=B | Wall NPS A/B | Depth A/B | Prop / Corp / Bon / Rep |
+| --- | --- | ---: | --- | ---: | --- | ---: | --- | --- | --- | --- |
+| `Texel_Classical` | `mt=50` | 400 | **`229-0-171`** | 57.3% | **`+50.7 ± 26.3`** | **`99.99%`** | `90% / 25%` | `680k / 478k (+42%)` | `3.87 / 3.63` | `400 / 0 / 0 / 0` |
+| `Texel_Classical` | `n=15k` | 300 | `153-0-147` | 51.0% | `+7.0 ± 32.5` | `66.3%` | `81% / 21%` | `648k / 475k (+36%)` | `3.36 / 3.35` | `298 / 2 / 0 / 0` |
+| `Texel_Classical` | `d=4` | 200 | `102-1-97` | 51.3% | `+8.7 ± 44.0` | `65.2%` | `70% / 33%` | `657k / 469k (+40%)` | `3.89 / 3.89` | `197 / 2 / 0 / 1` |
+| `P3_baseline` | `mt=50` | 120 | **`104-1-15`** | 87.1% | **`+331.5 ± 89.6`** | **`100.00%`** | `97% / 78%` | `746k / 497k (+50%)` | `3.91 / 3.81` | `107 / 12 / 0 / 0` |
+| `P3_baseline` | `n=15k` | 120 | **`92-1-27`** | 77.1% | **`+210.7 ± 71.2`** | **`100.00%`** | `93% / 61%` | `713k / 479k (+49%)` | `3.35 / 3.45` | `102 / 17 / 0 / 0` |
+
+- **Combined `s1563 + s7777` vs `Texel_Classical`:** `mt=50` **600g `351-0-249` (`+59.6 Elo`)**; `n=15k` **500g `268-0-232` (`+25.0 Elo`)**.
+- **Tactical & Lazy SMP:** `33/33` (100.0%) on `tactical_suite.py`; `quiet_benchmark` **`1.77×` NPS vs P3** (`+54%` vs Texel, `+0.40` depth); Lazy SMP `1T → 8T` reaches **`d=8.80 (+0.80 ply)`** at **`7.45M NPS` (`5.48×`)**.
+
+*(Training metadata for promoted `nnue/weights/gen1_nnue.rnnue`: best checkpoint epoch `4/6`, `used_ema=True`, `fused AdamW` with FT `wd=0` and head `wd=1e-2`, `lr=3e-4`, `batch=16384`, `seed=2029`, `elapsed=136.44 s`, `quant_stats`: `ft_w=[-84,85]`, `ft_b=[-3,9]`, `out_w=[-12,11]`, `out_b=[37,37]`.)*
+
+---
+
+## 7. Exact Parity Proofs
+
+### Champion `gen1_nnue.rnnue` (`nnue/parity_sample.rpar`, `1,500` stratified val pos, 0 game overlap)
+Strata: `982` `pyr_damaged`, `450` `near_de_bonis`, `607` `near_de_corpore`, `491` `high_quiet_clock` (`#77`, `nnue/weights/gen1_nnue.json`):
+- **`exact_quant_match`:** **`1500/1500`** (`max_quant_diff = 0`)
+- **`mean_abs_err_vs_float`:** **`11.101926 cp`** (`max_abs_err_vs_float = 44.810791 cp`)
+- **`pearson_r`:** **`0.999904`**
+- **`peak_acc`:** **`1157 / 32767`** (`acc_near_overflow = 0`)
+
+### Independent Structural & SIMD Audits (`#65`, run on `gen1_v1_l075`, same engine kernel)
+- **AVX2 vs SCALAR (`-mno-avx2 -DNO_AVX2`) bit-identity** across `2,000` positions (`8,000` bytes): **`bit_identical=True`** (`sha=1f32a321a03bce50`).
+- **Incremental `AccStack` audit (`engine/tests/phase4_cpp_audit.cpp` on AVX2, SCALAR, Debug):** `14` edge cases (double-trigger Pyramid, peel-to-0, Siege on `S361`, multi-target fork, null move, `set_rfn`), **`6,373` incremental checks**, `878` null checks, `736` captures, `3,281` flies, `201` Pyramid captures — **100% `incremental == full`**.
+
+---
+
+## 8. Reproducible Linux Multi-Core Scaling & Future Work (Gen-2 → Gen-5)
+
+On a multi-core Linux server (e.g., **36 cores, 128 GB RAM, 2× RTX 6000**), you can scale self-play data by `10–25×` and iterate generations directly:
+
+### 8.1 Build, Checkpointed Datagen, Verify, Merge, Train, Export, Gate
+```bash
+# 1. Build Asilo on Linux (C++20, AVX2, LTO, NNUE + datagen enabled)
+g++ -std=c++20 -O3 -march=native -flto=auto -DNDEBUG -pthread \
+    -DRITH_HAS_NNUE -DRITH_HAS_DATAGEN engine/src/*.cpp -o engine/bin/asilo
+
+# 2. Generate checkpointed .rbin shards using Gen-1 NNUE (e.g. 20 x 1M = 20M positions)
+mkdir -p nnue/data/gen2_shards
+for s in $(seq -w 0 19); do
+    ./engine/bin/asilo --datagen \
+        --out "nnue/data/gen2_shards/gen2_s${s}.rbin" \
+        --positions 1000000 --nodes 8000 --threads 32 --hash 16 \
+        --random-plies 6-10 --random-eps 0.03 --max-plies 300 \
+        --seed "$((2027000000 + 10#${s}))" \
+        --eval-mode nnue --eval-file nnue/weights/gen1_nnue.rnnue \
+        --adjudicate-score 0 --adj-mate-plies 0 --draw-adj-score 0
+    python3 engine/tools/verify_dataset.py "nnue/data/gen2_shards/gen2_s${s}.rbin" --core-sample 200
+done
+
+# 3. Merge shards with disjoint game_ids (preserves 64B header + 72B record invariants)
+python3 - <<'PY'
+import hashlib, json, struct
+from pathlib import Path
+import numpy as np
+import sys; sys.path.insert(0, "nnue")
+from rbin_loader import HEADER_FMT, HEADER_SIZE, RECORD_DTYPE, read_rbin_header
+
+shards = sorted(Path("nnue/data/gen2_shards").glob("gen2_s*.rbin"))
+out = Path("nnue/data/gen2_v1.rbin")
+gid_off, total_rec, hdr0 = 0, 0, None
+with out.open("wb") as f:
+    f.write(b"\x00" * HEADER_SIZE)
+    for sp in shards:
+        h = read_rbin_header(sp)
+        hdr0 = hdr0 or h
+        recs = np.fromfile(sp, dtype=RECORD_DTYPE, offset=HEADER_SIZE)
+        recs["game_id"] += np.uint32(gid_off)
+        gid_off += int(recs["game_id"].max() - gid_off + 1) if len(recs) else 0
+        recs.tofile(f)
+        total_rec += len(recs)
+    f.seek(0)
+    f.write(struct.pack(
+        HEADER_FMT, b"RTHN", 1, 72, hdr0["flags"], total_rec, gid_off,
+        hdr0["seed"], hdr0["nodes_per_move"], hdr0["rand_plies_min"],
+        hdr0["rand_plies_max"], hdr0["eval_tag"], b"\x00" * 12
+    ))
+sha = hashlib.sha256(out.read_bytes()).hexdigest()
+out.with_suffix(".rbin.json").write_text(json.dumps({
+    "format": "rbin_v1", "num_records": total_rec, "num_games": gid_off, "sha256": sha
+}, indent=2))
+print(f"Merged {len(shards)} shards -> {out}: {gid_off} games, {total_rec} records, sha256={sha}")
+PY
+
+# 4. Strict game-ID split + integrity report
+python3 engine/tools/verify_dataset.py nnue/data/gen2_v1.rbin \
+    --write-split nnue/data/gen2_v1.split.json --json-out nnue/data/gen2_v1.verify.json --core-sample 500
+
+# 5. Train Gen-2 NNUE on GPU, export .rnnue + .rpar, verify parity, and gate via SPRT
+python3 nnue/train.py --data nnue/data/gen2_v1.rbin --split-json nnue/data/gen2_v1.split.json \
+    --persp-mode 2 --pyr-mode 2 --cnt-mode 2 --hl-mode 1 --bucket-mode 0 \
+    --hidden 256 --act pairwise --epochs 6 --batch-size 16384 --lr 3e-4 \
+    --lambda-wdl 0.25 --eval-scale-k 800 --scale-cp 450 --save-ckpt nnue/weights/gen2_cand.pt
+
+python3 nnue/export_rnnue.py --ckpt nnue/weights/gen2_cand.pt --out nnue/weights/gen2_cand.rnnue \
+    --data nnue/data/gen2_v1.rbin --split-json nnue/data/gen2_v1.split.json \
+    --parity-out nnue/parity_gen2.rpar
+
+./engine/bin/asilo --eval-file nnue/weights/gen2_cand.rnnue --nnue-parity nnue/parity_gen2.rpar
+
+python3 engine/tools/arena.py --engine-a engine/bin/asilo --engine-b engine/bin/asilo \
+    --opts-a EvalMode=nnue,EvalFile=nnue/weights/gen2_cand.rnnue \
+    --opts-b EvalMode=nnue,EvalFile=nnue/weights/gen1_nnue.rnnue \
+    --games 600 --movetime 50 --workers 16 --sprt 0 10 --sprt-mode penta
+```
+
+*(Note: verify `merge` script's `gid_off` accounting on your actual shard headers before running long jobs; for zero-bug scaling you can read `int(h["num_games"])` from each shard manifest or set `recs["game_id"] = np.searchsorted(np.unique(recs["game_id"]), recs["game_id"]).astype(np.uint32) + gid_off`.)*
+
+### 8.2 Roadmap (Gen-2 → Gen-5, Books, EGTB & Verified Theory)
+- **Gen-2 (Closing the Progression-Blindness Gap):**
+  - Replace/augment coarse `HALF_LINES` occupancy (`hl_mode=1`) with **exact collinear AP/GP/HP 2-of-3 / 3-of-4 triad threat features** (and/or lightweight stationary-threat / hanging-piece flags), or test a **Gen-2 hybrid evaluator** blending `NNUE` positional/material judgment with exact `eval_progression_race()` tactical terms.
+  - Generate `10–20M` positions at `8k–16k` nodes/move from Gen-1 NNUE and sweep `λ_wdl ∈ [0.20, 0.50]` (deeper teacher targets should steadily raise the optimal `λ_wdl`!).
+- **Gen-3 (Scale & Deeper Heads):**
+  - Upgrade to `H=384/512`, optional `L1` dense layer (matching Stockfish/Bullet multi-layer architectures), and re-test `bucket_urgency4/8` once rare endgame buckets hold millions of positions.
+  - Train multi-generation loops across `2× RTX 6000` (e.g., `40–100M` positions total), gating every net with `--sprt 0 10 --sprt-mode penta` across equal time, equal nodes, and equal depth.
+- **Gen-4 (Search, Time Control & Opening Diversity):**
+  - Re-tune `UseSE`, `UseDangerOrder`, `UseThreatExt`, and LMR/RFP constants at deeper `movetime` (`250–1000ms`), and construct a **Zobrist-keyed opening book** (Polyglot-equivalent) to explore non-trivial Black defenses and test whether White's shallow-depth edge narrows.
+- **Gen-5 (Endgame Tablebases — EGTB):**
+  - Retrograde analysis over sparse **3–5 piece Proper/Common endings**, exploiting `8×16` file-mirror symmetry and monotonic `cap_bodies`/`cap_value` layers, to solve exact distance-to-win and eliminate late-game horizon blind spots.
+- **Verified Rithmomachia Theory (MCP + `MultiPV` + Lazy SMP):**
+  - Expose `asilo` via a lightweight **MCP server** wrapping `position rfn`, `Threads 8..32`, `MultiPV 3..8`, and `go depth` / `go infinite` + `stop`, letting human scholars and AI agents co-author **opening repertoires, Pyramid-sacrificing middlegame motifs, and exact Proper/Common endgame manuals** where every variation is machine-verified against `game/rithmomachia_core.py`.

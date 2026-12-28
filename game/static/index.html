@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asilo — Rithmomachia</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app" id="app-root">
+  <!-- Left column: top strip + board + bottom strip -->
+  <div class="board-col" id="board-col">
+    <div class="player-strip" id="top-strip">
+      <div class="player-info">
+        <span class="side-dot b" id="top-dot"></span>
+        <span class="player-name" id="top-name">Black (Odds)</span>
+        <span class="cap-badge" id="top-caps">0/8</span>
+        <span class="goods-badge" id="top-goods">0/500</span>
+        <span class="mat-diff" id="top-diff"></span>
+      </div>
+      <span class="turn-pill" id="top-turn"></span>
+    </div>
+
+    <div class="board-wrap" id="board-wrap">
+      <div class="board-grid" id="board-grid"></div>
+      <svg class="arrows" id="arrow-layer" aria-hidden="true"></svg>
+    </div>
+
+    <div class="player-strip" id="bot-strip">
+      <div class="player-info">
+        <span class="side-dot w" id="bot-dot"></span>
+        <span class="player-name" id="bot-name">White (Evens)</span>
+        <span class="cap-badge" id="bot-caps">0/8</span>
+        <span class="goods-badge" id="bot-goods">0/500</span>
+        <span class="mat-diff" id="bot-diff"></span>
+      </div>
+      <span class="turn-pill" id="bot-turn"></span>
+    </div>
+  </div>
+
+  <!-- Middle vertical evaluation bar (white fill vs dark fill, amber 0.0 centerline) -->
+  <div class="eval-bar" id="eval-bar" title="Engine evaluation (White perspective)">
+    <div class="eval-fill" id="eval-fill"></div>
+    <div class="eval-zero"></div>
+    <div class="eval-label eval-label-top" id="eval-label-top"></div>
+    <div class="eval-label eval-label-bot" id="eval-label-bot">0.0</div>
+  </div>
+
+  <!-- Right side panel (quiet Lichess/openIron structure) -->
+  <aside class="side-panel">
+    <div class="engine-head">
+      <div class="switch on" id="eng-switch" title="Toggle live C++ evaluation bar" role="switch" aria-checked="true" tabindex="0">
+        <div class="switch-knob" id="eng-knob"></div>
+      </div>
+      <div class="score-box" id="score-box">0.0</div>
+      <div class="eng-meta">
+        <div class="eng-top-line">
+          <span class="eng-name">Asilo</span>
+          <span class="badge-local">CPP</span>
+        </div>
+        <div class="eng-sub-line" id="eng-sub">Ready</div>
+      </div>
+      <button class="icon-btn" id="gear-btn" title="Settings" aria-label="Settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="pv-row" id="pv-row">
+      <span class="pv-moves" id="pv-moves"></span>
+    </div>
+
+    <div class="eval-graph-wrap" id="eval-graph-wrap" title="Click to jump to ply">
+      <svg id="eval-graph" viewBox="0 0 320 44" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="status-bar" id="status-bar">
+      <span id="status-text"></span>
+    </div>
+
+    <!-- Compact hover readout for arithmetic capture formulas (only shown when relevant) -->
+    <div class="formula-bar" id="formula-bar"></div>
+
+    <!-- Conditional Pyramid layer strip (appears ONLY when a Pyramid is selected) -->
+    <div class="pyr-strip" id="pyr-strip"></div>
+
+    <!-- Conditional stationary capture quick-actions (appears ONLY when available) -->
+    <div class="cap-strip" id="cap-strip"></div>
+
+    <!-- Move sheet -->
+    <div class="moves-scroll" id="moves-scroll">
+      <div class="moves-grid" id="moves-grid"></div>
+    </div>
+
+    <!-- Bottom navigation bar -->
+    <div class="nav-bar">
+      <div class="nav-group">
+        <button class="nav-btn" id="btn-first" title="First position">|&lt;</button>
+        <button class="nav-btn" id="btn-prev" title="Undo / Back">&lt;</button>
+        <button class="nav-btn" id="btn-next" title="Redo / Forward">&gt;</button>
+        <button class="nav-btn" id="btn-last" title="Latest move">&gt;|</button>
+      </div>
+      <div class="nav-group">
+        <button class="nav-btn" id="btn-flip" title="Flip sides">Flip</button>
+        <button class="nav-btn" id="btn-orient" title="Toggle 16x8 / 8x16">8×16</button>
+        <button class="nav-btn" id="btn-rfn" title="RFN / RGN Import & Export">RFN</button>
+        <button class="nav-btn" id="btn-rules" title="Rules">?</button>
+        <button class="nav-btn primary-nav" id="btn-new" title="New game">New</button>
+      </div>
+    </div>
+
+    <!-- Settings popover -->
+    <div class="popover" id="settings-popover">
+      <div class="pop-section">Game</div>
+      <div class="pop-row">
+        <label for="opt-preset">Preset</label>
+        <select id="opt-preset"></select>
+      </div>
+      <div class="pop-row">
+        <label for="opt-mode">Victory</label>
+        <select id="opt-mode"></select>
+      </div>
+      <div class="pop-row">
+        <label for="opt-play-eng">Play vs Engine</label>
+        <select id="opt-play-eng">
+          <option value="off">Off (2-player)</option>
+          <option value="black">Engine as Black</option>
+          <option value="white">Engine as White</option>
+        </select>
+      </div>
+
+      <div class="pop-section">Engine</div>
+      <div class="pop-row">
+        <label for="opt-depth">Eval depth</label>
+        <input type="number" id="opt-depth" min="2" max="8" value="5">
+      </div>
+      <div class="pop-row">
+        <label for="opt-eng-ms">Play time (ms)</label>
+        <input type="number" id="opt-eng-ms" min="60" max="3000" step="20" value="240">
+      </div>
+      <div class="pop-row">
+        <label for="opt-show-arrow">Engine arrow</label>
+        <input type="checkbox" id="opt-show-arrow" checked>
+      </div>
+
+      <div class="pop-section">Board</div>
+      <div class="pop-row">
+        <label for="opt-show-dots">Legal move dots</label>
+        <input type="checkbox" id="opt-show-dots" checked>
+      </div>
+      <div class="pop-row">
+        <label for="opt-clear-draw">Clear arrows</label>
+        <button class="btn tiny" id="opt-clear-draw">Clear</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Drag ghost -->
+<div id="drag-ghost"></div>
+
+<!-- RFN / RGN modal -->
+<div class="modal-backdrop" id="rfn-modal">
+  <div class="modal-card">
+    <h3>RFN / RGN Notation</h3>
+    <label class="modal-lbl" for="rfn-input">RFN (Position)</label>
+    <textarea id="rfn-input" class="modal-ta short" spellcheck="false"></textarea>
+    <label class="modal-lbl" for="rgn-input">RGN (Game record)</label>
+    <textarea id="rgn-input" class="modal-ta" spellcheck="false"></textarea>
+    <div id="rfn-err" class="modal-err"></div>
+    <div class="modal-actions">
+      <button class="btn" id="btn-copy-rfn">Copy RFN</button>
+      <button class="btn" id="btn-copy-rgn">Copy RGN</button>
+      <button class="btn primary" id="btn-load-rfn">Load RFN</button>
+      <button class="btn primary" id="btn-load-rgn">Load RGN</button>
+      <button class="btn" id="close-rfn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rules modal -->
+<div class="modal-backdrop" id="rules-modal">
+  <div class="modal-card">
+    <h3>Rithmomachia Rules</h3>
+    <div class="rules-text">
+      <p><strong>Movement (empty squares only):</strong> Circle 1 diagonal. Triangle 2 orthogonal (plus quiet knight-leap). Square 3 orthogonal (plus quiet ±3,±1 leap). Pyramid moves as any shape still in its stack.</p>
+      <p><strong>Captures (attacker stays put):</strong> Meeting (equal value on normal reach), Assault (<code>attacker × d = target</code>, clear orthogonal line, <code>d ≥ 2</code>), Eruption (<code>attacker ÷ d = target</code>), Ambuscade (two reachers sum or difference equals target), Siege (all orthogonal neighbors enemy; removes entire Pyramid).</p>
+      <p><strong>Victory:</strong> 3 or 4 collinear distinct-value pieces in opponent's half forming Arithmetic (<code>2b=a+c</code>), Geometric (<code>b²=ac</code>), or Harmonic (<code>b(a+c)=2ac</code>) progression, OR 8 bodies (<code>de Corpore</code>), OR 500 value (<code>de Bonis</code>).</p>
+      <p><strong>Controls:</strong> Click or drag to move. Right-click drag to draw arrows (<code>Shift</code> red, <code>Ctrl</code> blue, <code>Alt</code> amber). Right-click a square to circle it. Left-click clears marks.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" id="close-rules">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

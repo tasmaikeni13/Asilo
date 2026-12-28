@@ -1,0 +1,46 @@
+# Build artifacts & compiler outputs
+*.exe
+*.o
+*.obj
+*.gcda
+*.gcno
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.so
+*.dll
+engine/bin/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Temporary scratch & IDE files
+scratch/
+.vscode/
+.idea/
+*.log
+
+# Large self-play datasets & raw shards (keep *.json manifests/splits/verify reports)
+nnue/data/*.rbin
+nnue/data/*.tbin
+nnue/data/shards/
+
+# Trained PyTorch checkpoints & non-champion quantized weights
+nnue/weights/*.pt
+nnue/weights/*.pth
+nnue/weights/*.rnnue
+!nnue/weights/gen1_nnue.rnnue
+!nnue/weights/gen1_nnue.json
+
+# Archived parity bundles (keep nnue/parity_sample.rpar for out-of-the-box --nnue-parity)
+nnue/parity_v*.rpar
+
+# OS junk
+.DS_Store
+Thumbs.db

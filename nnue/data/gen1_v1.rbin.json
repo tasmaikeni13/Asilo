@@ -1,0 +1,168 @@
+{
+  "format": "rbin_v1",
+  "merged_from_shards": 10,
+  "file": "c:\\Users\\tasma\\Desktop\\Rithmomachia\\nnue\\data\\gen1_v1.rbin",
+  "sha256": "66cb33f72e9a021b789f36c521b844c561e4b129937ccb36636e91d0854e0e38",
+  "header_bytes": 64,
+  "record_bytes": 72,
+  "header_flags": 11,
+  "score_pov": "stm",
+  "outcome_encoding": "0=black_win,1=draw,2=white_win",
+  "eval_mode": "classical",
+  "eval_tag": 1971139959,
+  "timestamp_utc": "2026-12-28T12:37:12Z",
+  "seed_range": [
+    2026122810,
+    2026122819
+  ],
+  "threads": 10,
+  "hash_mb_per_thread": 8,
+  "nodes_per_move": 4000,
+  "max_depth": 20,
+  "random_plies": [
+    6,
+    10
+  ],
+  "random_eps": 0.03,
+  "adjudication": {
+    "win_score": 0,
+    "win_plies": 10,
+    "mate_plies": 0,
+    "draw_score": 0,
+    "draw_plies": 16,
+    "draw_min_ply": 100,
+    "max_plies": 300
+  },
+  "filters": {
+    "keep_captures": true,
+    "filter_mates": false,
+    "dedup_game": true,
+    "min_ply_save": 0
+  },
+  "num_games": 28297,
+  "num_records": 2009794,
+  "total_search_plies": 2025858,
+  "total_nodes": 7987582883,
+  "opening_retries": 0,
+  "errors": 0,
+  "elapsed_seconds_sum": 1662.603,
+  "positions_per_second": 1208.824,
+  "avg_nps": 4804263.485,
+  "avg_records_per_game": 71.025,
+  "wdl_games": {
+    "white_win": 18891,
+    "draw": 1083,
+    "black_win": 8323
+  },
+  "win_kind_games": {
+    "unknown": 0,
+    "proper_magna": 26516,
+    "proper_major": 29,
+    "proper_excell": 8,
+    "de_corpore": 569,
+    "de_bonis": 92,
+    "stalemate": 0,
+    "repetition": 225,
+    "quiet_clock": 707,
+    "adjudicated_win": 0,
+    "adjudicated_draw": 0,
+    "max_plies_draw": 151
+  },
+  "pos_flag_counts": {
+    "best_is_cap": 156335,
+    "best_is_fly": 1428695,
+    "imm_proper_win": 26536,
+    "in_random_opening": 0,
+    "stm_stat_threat": 394899,
+    "opp_stat_threat": 459609,
+    "score_is_mate": 85334,
+    "pyr_damaged": 961182
+  },
+  "score_histogram_stm": {
+    "<=-mate": 31696,
+    "(-mate,-2000]": 14490,
+    "(-2000,-1000]": 105624,
+    "(-1000,-500]": 220355,
+    "(-500,-200]": 343344,
+    "(-200,-50]": 205822,
+    "[-50,50]": 128474,
+    "(50,200]": 196199,
+    "(200,500]": 365751,
+    "(500,1000]": 230238,
+    "(1000,2000]": 100481,
+    "(2000,mate)": 13682,
+    ">=mate": 53638
+  },
+  "shards": [
+    {
+      "file": "gen1_s00.rbin",
+      "seed": 2026122810,
+      "num_games": 2855,
+      "num_records": 200994,
+      "sha256": "9dbb36b9884ea1ad19755464ca4f904ee61e46042d2d319000b58a31faa94790"
+    },
+    {
+      "file": "gen1_s01.rbin",
+      "seed": 2026122811,
+      "num_games": 2843,
+      "num_records": 201135,
+      "sha256": "dde36cf686723f9e03a15f46008ea822aa147347bef5b3a7cfbb8c23dbbff235"
+    },
+    {
+      "file": "gen1_s02.rbin",
+      "seed": 2026122812,
+      "num_games": 2795,
+      "num_records": 200949,
+      "sha256": "c5610077b708e74836382c4d049e107ab41536ddcc838a421b2444d46d7e89cf"
+    },
+    {
+      "file": "gen1_s03.rbin",
+      "seed": 2026122813,
+      "num_games": 2893,
+      "num_records": 200975,
+      "sha256": "4e773d7a76127659ce21fcc13eb09f910bba369663ec3d2707ef8994c36efe99"
+    },
+    {
+      "file": "gen1_s04.rbin",
+      "seed": 2026122814,
+      "num_games": 2827,
+      "num_records": 200972,
+      "sha256": "90a7ce045a4ab8cb72d85b9b59341399f2c7d5353ba42829f8e7bf3fb8630dc1"
+    },
+    {
+      "file": "gen1_s05.rbin",
+      "seed": 2026122815,
+      "num_games": 2817,
+      "num_records": 201095,
+      "sha256": "74781c064f706125da342204090f1b4b3b374e01e488d99ea8a801df090747f3"
+    },
+    {
+      "file": "gen1_s06.rbin",
+      "seed": 2026122816,
+      "num_games": 2777,
+      "num_records": 200828,
+      "sha256": "c69065bb6ddad6aadd9c59e344445fb1b71aa40a9517dede9695dde0ea7a8065"
+    },
+    {
+      "file": "gen1_s07.rbin",
+      "seed": 2026122817,
+      "num_games": 2844,
+      "num_records": 201203,
+      "sha256": "c03db593c9d8325e98425d1395feae5dc8bb0654a74d08ee3908b9583ec08dd4"
+    },
+    {
+      "file": "gen1_s08.rbin",
+      "seed": 2026122818,
+      "num_games": 2775,
+      "num_records": 200941,
+      "sha256": "6e98e7805daf469f5dd1f5a43416c53a32e234cb79524a9e2b03e3f70d85597d"
+    },
+    {
+      "file": "gen1_s09.rbin",
+      "seed": 2026122819,
+      "num_games": 2871,
+      "num_records": 200702,
+      "sha256": "5a360f64fd0aa41211f51673a8ae30cda27ff7fefa0ed3196ecb71942c51ec73"
+    }
+  ]
+}

@@ -1,0 +1,896 @@
+{
+  "schema_version": 1,
+  "ruleset": "Boissiere 1556 / Lever & Fulke 1563 (standard)",
+  "description": "Honest, canonical Rithmomachia tactical & SMP-benchmark position suite verified against game/rithmomachia_core.py.",
+  "total_positions": 38,
+  "category_counts": {
+    "proper_mate1": 6,
+    "proper_mate2": 5,
+    "common_mate1": 5,
+    "common_value_contrast": 3,
+    "forks_and_discovery": 5,
+    "defense_and_siege": 5,
+    "pyramid_tactics": 4,
+    "quiet_benchmark": 5
+  },
+  "positions": [
+    {
+      "id": "pm1_w_ap",
+      "category": "proper_mate1",
+      "title": "White AP Mate-in-1 (2,4,6)",
+      "description": "Circle C6 steps onto rank 12 completing Arithmetic Progression 2-4-6 in Black's half.",
+      "rfn": "7,s361/s28,3,t64,3/8/8/1,C2,1,C4,4/6,C6,1/8/8/8/8/8/8/8/8/S153,7/8 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "g11-f12",
+        "g11-h12"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "proper",
+        "AP",
+        "white"
+      ],
+      "objective_check": "all_proper_mate1=['g11-f12', 'g11-h12']"
+    },
+    {
+      "id": "pm1_w_gp",
+      "category": "proper_mate1",
+      "title": "White GP Mate-in-1 (4,6,9)",
+      "description": "Triangle T9 slides onto file d completing Geometric Progression 4-6-9.",
+      "rfn": "s49,5,s225,1/7,p190[16.25.36.49.64]/1,T9,6/8/3,C6,4/8/3,C4,4/8/8/8/8/8/8/8/8/1,S169,6 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "b14-d14",
+        "b14~d13",
+        "b14~d15",
+        "d10-e11"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "proper",
+        "GP",
+        "white"
+      ],
+      "objective_check": "all_proper_mate1=['b14-d14', 'b14~d13', 'b14~d15', 'd10-e11']"
+    },
+    {
+      "id": "pm1_w_hp",
+      "category": "proper_mate1",
+      "title": "White HP Mate-in-1 (9,15,45)",
+      "description": "Square S45 slides north onto g14 completing Harmonic Progression 9-15-45 along diagonal c10-e12-g14.",
+      "rfn": "s49,6,s361/8/1,t30,6/8/4,S15,3/6,S45,1/2,T9,5/8/8/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "g11-d11",
+        "g11-g14"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "proper",
+        "HP",
+        "white"
+      ],
+      "objective_check": "all_proper_mate1=['g11-d11', 'g11-g14']"
+    },
+    {
+      "id": "pm1_w_major",
+      "category": "proper_mate1",
+      "title": "White Victoria Major Mate-in-1 (4,6,8,9)",
+      "description": "Circle C6 steps onto f12 creating collinear 4-6-8-9 satisfying both AP (4-6-8) and GP (4-6-9) (Victoria Major).",
+      "rfn": "s49,6,s361/7,p190[16.25.36.49.64]/8/8/1,C4,1,C8,2,T9,1/4,C6,3/8/8/8/8/8/8/8/8/S153,7/8 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "e11-f12"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "proper",
+        "Major",
+        "AP",
+        "GP",
+        "white"
+      ],
+      "objective_check": "major_moves=['e11-f12']"
+    },
+    {
+      "id": "pm1_b_fly_ap",
+      "category": "proper_mate1",
+      "title": "Black Flying Knight AP Mate-in-1 (16,36,56)",
+      "description": "Black Triangle t56 leaps quietly (b5~c7) onto file c to complete AP 16-36-56 in White's half.",
+      "rfn": "7,s361/8/8/8/8/8/8/8/8/8/2,t36,5/1,t56,6/2,t16,5/8/8/S289,5,S81,S25 b 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "b5~c3",
+        "b5~c7",
+        "c4-a4",
+        "c6-a6"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "proper",
+        "AP",
+        "flying",
+        "black"
+      ],
+      "objective_check": "all_proper_mate1=['b5~c3', 'b5~c7', 'c4-a4', 'c6-a6']"
+    },
+    {
+      "id": "pm1_b_pyr_hp",
+      "category": "proper_mate1",
+      "title": "Black Peeled-Pyramid HP Mate-in-1 (36,56,126)",
+      "description": "Peeled Black Pyramid p126 slides north via its Square layer to complete Harmonic Progression 36-56-126.",
+      "rfn": "s49,7/8/8/8/8/8/8/8/8/8/8/2,t36,1,t56,3/8/8/1,P91[1.4.9.16.25.36],3,p126[16.25.36.49],2/S289,6,S25 b 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "e5-e3",
+        "f2-f5",
+        "f2~g5"
+      ],
+      "avoid_moves": [],
+      "difficulty": "medium",
+      "tags": [
+        "proper",
+        "HP",
+        "pyramid",
+        "black"
+      ],
+      "objective_check": "all_proper_mate1=['e5-e3', 'f2-f5', 'f2~g5']"
+    },
+    {
+      "id": "pm2_w_clearance",
+      "category": "proper_mate2",
+      "title": "White Clearance Mate-in-2 (Vacate g12)",
+      "description": "T20 occupies g12, the sole rank-12 entry square for both C6 (h13-g12, AP 2-4-6) and C8 (h11-g12, GP 2-4-8). Vacating g12 forces Proper Victory next ply.",
+      "rfn": "s49,7/s66,7/8/7,C6/C2,1,C4,3,T20,1/7,C8/8/8/8/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "a12-b11",
+        "a12-b13",
+        "c12-d11",
+        "g12-e12",
+        "g12-g10",
+        "g12-g14",
+        "g12~e11",
+        "g12~e13",
+        "g12~f10",
+        "g12~f14",
+        "g12~h10",
+        "g12~h14"
+      ],
+      "avoid_moves": [
+        "a12-b13",
+        "c12-d13"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "proper",
+        "mate2",
+        "clearance",
+        "AP",
+        "GP",
+        "white"
+      ],
+      "objective_check": "verified_forced_m2=12"
+    },
+    {
+      "id": "pm2_w_hp_approach",
+      "category": "proper_mate2",
+      "title": "White HP Approach Mate-in-2 (9,15,45)",
+      "description": "Square S45 maneuvers via slide or (+-3,+-1) flying leap to create unstoppable threats to complete Harmonic Progression 9-15-45 along diagonal b10-d12-f14.",
+      "rfn": "s49,6,s361/8/8/8/3,S15,4/8/1,T9,S45,5/8/8/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "b10~a12",
+        "b10~c12",
+        "b10~d11",
+        "b10~d9",
+        "c10-c13",
+        "c10-f10",
+        "c10~b13",
+        "c10~d13",
+        "c10~f11",
+        "d12-a12",
+        "d12-d9",
+        "d12~a11",
+        "d12~a13",
+        "d12~c15",
+        "d12~c9",
+        "d12~e9",
+        "d12~g11",
+        "d12~g13"
+      ],
+      "avoid_moves": [],
+      "difficulty": "hard",
+      "tags": [
+        "proper",
+        "mate2",
+        "HP",
+        "flying",
+        "white"
+      ],
+      "objective_check": "verified_forced_m2=18"
+    },
+    {
+      "id": "pm2_w_gp_approach",
+      "category": "proper_mate2",
+      "title": "White Triangle Fly-to-GP Mate-in-2 (4,6,9)",
+      "description": "Triangle T9 crosses from rank 8 into Black's half threatening unstoppable GP 4-6-9 on rank 11.",
+      "rfn": "s49,6,s361/8/8/8/8/1,C4,1,C6,4/8/8/4,T9,3/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "b11-c12",
+        "e8-e10",
+        "e8~c9",
+        "e8~d10",
+        "e8~f10",
+        "e8~g9"
+      ],
+      "avoid_moves": [],
+      "difficulty": "medium",
+      "tags": [
+        "proper",
+        "mate2",
+        "GP",
+        "flying",
+        "white"
+      ],
+      "objective_check": "verified_forced_m2=6"
+    },
+    {
+      "id": "pm2_b_ap_approach",
+      "category": "proper_mate2",
+      "title": "Black AP Approach Mate-in-2 (3,5,7)",
+      "description": "Black Circle c7 steps diagonally toward rank 3 creating an unstoppable AP 3-5-7 threat.",
+      "rfn": "7,s361/8/8/8/8/8/8/8/8/8/8/5,c7,2/8/c3,1,c5,5/1,P91[1.4.9.16.25.36],6/S289,6,S25 b 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "f5-e4",
+        "f5-g4"
+      ],
+      "avoid_moves": [
+        "f5-e6",
+        "f5-g6"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "proper",
+        "mate2",
+        "AP",
+        "black"
+      ],
+      "objective_check": "verified_forced_m2=2"
+    },
+    {
+      "id": "pm2_b_sq_fly_gp",
+      "category": "proper_mate2",
+      "title": "Black Square Extended-Fly GP Mate-in-2 (16,28,49)",
+      "description": "Black Square s49 approaches rank 4 via slide or (+-3,+-1) flying leap to force GP 16-28-49.",
+      "rfn": "7,s361/8/8/8/8/8/8/8/4,s49,3/8/8/8/1,t16,1,s28,4/8/8/S289,6,S25 b 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "b4-b2",
+        "b4~c6",
+        "b4~d3",
+        "d4-d7",
+        "e8-e5",
+        "e8-h8",
+        "e8~b7",
+        "e8~d5",
+        "e8~f5",
+        "e8~h7"
+      ],
+      "avoid_moves": [],
+      "difficulty": "hard",
+      "tags": [
+        "proper",
+        "mate2",
+        "GP",
+        "flying",
+        "black"
+      ],
+      "objective_check": "verified_forced_m2=10"
+    },
+    {
+      "id": "cm1_w_corpore_meet",
+      "category": "common_mate1",
+      "title": "White de Corpore Mate-in-1 (Meeting at 7 bodies)",
+      "description": "At 7 bodies captured, stationary Meeting xd6@e7:M (C16=t16) wins immediately.",
+      "rfn": "s49,6,s361/1,s66,6/8/8/8/8/8/8/8/4,t16,3/3,C16,4/8/8/8/8/S289,7 w 7/300/14 3/80/5 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xd6@e7:M"
+      ],
+      "avoid_moves": [
+        "d6-c5",
+        "d6-c7"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "common",
+        "de_corpore",
+        "meeting",
+        "white"
+      ],
+      "objective_check": "corpore=['xd6@e7:M']"
+    },
+    {
+      "id": "cm1_w_bonis_s361_siege",
+      "category": "common_mate1",
+      "title": "White de Bonis Mate-in-1 (Siege s361 at 140 val)",
+      "description": "At cap_value=140, besieging corner fortress s361 hits 501 >= 500 for instant de Bonis victory.",
+      "rfn": "s49,5,C2,s361/1,s66,5,C4/8/8/8/8/8/8/8/8/8/8/8/8/8/S289,7 w 2/140/5 2/40/4 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xh16:S"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "common",
+        "de_bonis",
+        "siege",
+        "s361",
+        "white"
+      ],
+      "objective_check": "bonis=['xh16:S']"
+    },
+    {
+      "id": "cm1_b_bonis_s289_amb",
+      "category": "common_mate1",
+      "title": "Black de Bonis Mate-in-1 (Ambuscade S289 at 212 val)",
+      "description": "At cap_value=212, Ambuscade 225+64=289 captures S289 for 501 >= 500.",
+      "rfn": "s49,6,s361/8/8/8/8/8/8/8/8/8/8/1,t64,1,S289,4/8/8/3,s225,4/7,S25 b 1/30/2 3/212/7 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "xd2+b5@d5:B"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "common",
+        "de_bonis",
+        "ambuscade",
+        "S289",
+        "black"
+      ],
+      "objective_check": "bonis=['xd2+b5@d5:B']"
+    },
+    {
+      "id": "cm1_w_bonis_choice",
+      "category": "common_mate1",
+      "title": "White de Bonis Choice (460 val: t90 wins, c9 doesn't)",
+      "description": "Taking c9 only reaches 469; Assault xd8@d11:A on t90 reaches 550 >= 500.",
+      "rfn": "s49,6,s361/8/8/8/8/3,t90,4/8/4,c9,3/3,S45,4/4,T9,3/8/8/8/8/8/S289,7 w 5/460/14 3/120/6 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xd8@d11:A"
+      ],
+      "avoid_moves": [
+        "xe7@e9:M"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "common",
+        "de_bonis",
+        "assault",
+        "white"
+      ],
+      "objective_check": "bonis=['xd8@d11:A']"
+    },
+    {
+      "id": "cm1_w_corpore_fork",
+      "category": "common_mate1",
+      "title": "White Double-Capture de Corpore Mate-in-1 (6->8 bodies)",
+      "description": "Moving C4 d4-c5 hits t12 (Assault 4x3=12) and c9 (Discovered Eruption 45/5=9), jumping from 6 to 8 bodies.",
+      "rfn": "8/7,p190[16.25.36.49.64]/6,s66,1/8/8/8/8/2,t12,5/8/3,c9,4/8/4,C2,3/3,C4,4/8/8/3,S45,4 w 6/200/10 2/50/4 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "d4-c5xd7,c9"
+      ],
+      "avoid_moves": [],
+      "difficulty": "medium",
+      "tags": [
+        "common",
+        "de_corpore",
+        "fork",
+        "discovered",
+        "white"
+      ],
+      "objective_check": "corpore=['d4-c5xd7,c9']"
+    },
+    {
+      "id": "cv_w_s361_far",
+      "category": "common_value_contrast",
+      "title": "Capture s361 at cap_value=0 (Huge Material)",
+      "description": "Contrast to cm1_w_bonis_s361_siege: not an instant win at 0 val, but takes 361/500 goods.",
+      "rfn": "s49,5,C2,s361/1,s66,5,C4/8/8/8/8/8/8/8/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xh16:S"
+      ],
+      "avoid_moves": [
+        "g16-f15",
+        "h15-g14"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "de_bonis",
+        "siege",
+        "s361",
+        "contrast",
+        "white"
+      ],
+      "objective_check": "stationary_siege_value=361"
+    },
+    {
+      "id": "cv_w_s361_vs_s49",
+      "category": "common_value_contrast",
+      "title": "Siege s361 (Instant Win) vs Siege s49 (Not Win)",
+      "description": "Both corner fortresses are besieged; at cap_value=140 only xh16:S wins immediately.",
+      "rfn": "s49,C16,4,C2,s361/C36,6,C4/8/8/8/8/8/8/8/8/8/8/8/8/8/S289,7 w 2/140/5 2/40/4 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xh16:S"
+      ],
+      "avoid_moves": [
+        "xa16:S"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "de_bonis",
+        "siege",
+        "s361",
+        "contrast",
+        "white"
+      ],
+      "objective_check": "all_win_in_1=['xh16:S'] (zero hidden proper wins)"
+    },
+    {
+      "id": "cv_w_save_s289_urgent",
+      "category": "common_value_contrast",
+      "title": "Save S289 vs Immediate de Bonis Siege (Black at 220)",
+      "description": "Black threatens c2-d3xd4 besieging S289 for instant de Bonis (220+289=509). White must evacuate S289.",
+      "rfn": "s49,6,s361/8/8/8/6,C2,1/8/8/8/8/8/8/3,c3,4/2,c5,S289,c7,3/8/2,c9,5/8 w 1/20/2 3/220/8 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "d4-d1",
+        "d4~a3",
+        "d4~a5",
+        "d4~c1",
+        "d4~c7",
+        "d4~e1",
+        "d4~e7",
+        "d4~g3",
+        "d4~g5"
+      ],
+      "avoid_moves": [
+        "g12-f13",
+        "g12-h13"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "defense",
+        "siege",
+        "S289",
+        "de_bonis",
+        "white"
+      ],
+      "objective_check": "blunder_allows=['c2-d3xd4']"
+    },
+    {
+      "id": "fk_w_canonical",
+      "category": "forks_and_discovery",
+      "title": "Canonical Arithmetic Fork (Assault + Discovered Eruption)",
+      "description": "d4-c5 captures t12 via Assault (4x3=12) and c9 via Discovered Eruption (45/5=9).",
+      "rfn": "8/7,p190[16.25.36.49.64]/6,s66,1/8/8/8/8/2,t12,5/8/3,c9,4/8/4,C2,3/3,C4,4/8/8/3,S45,4 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "d4-c5xd7,c9"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "fork",
+        "assault",
+        "discovered",
+        "eruption",
+        "white"
+      ],
+      "objective_check": "forks=['d4-c5xd7,c9']"
+    },
+    {
+      "id": "fk_w_assault_amb",
+      "category": "forks_and_discovery",
+      "title": "White Assault + Ambuscade Fork (d5-e6)",
+      "description": "d5-e6 hits t16 by Assault (8x2=16) and t12 by Ambuscade with C4 (8+4=12).",
+      "rfn": "s49,6,s361/8/8/8/8/8/8/4,t16,3/6,C4,1/5,t12,2/8/3,C8,4/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "d5-e6xf7,e9"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "fork",
+        "assault",
+        "ambuscade",
+        "white"
+      ],
+      "objective_check": "forks=['d5-e6xf7,e9']"
+    },
+    {
+      "id": "fk_w_disc_assault_s225",
+      "category": "forks_and_discovery",
+      "title": "Discovered Assault on s225 (S45 x 5 = 225)",
+      "description": "Stepping C2 off c12 uncovers S45 along rank 12 (5 empty squares) to capture s225.",
+      "rfn": "s49,6,s361/8/8/8/1,S45,C2,4,s225/8/8/8/8/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "c12-b11xh12",
+        "c12-b13xh12",
+        "c12-d11xh12",
+        "c12-d13xh12"
+      ],
+      "avoid_moves": [
+        "b12-b15",
+        "b12-b9"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "discovered",
+        "assault",
+        "s225",
+        "white"
+      ],
+      "objective_check": "disc=['c12-d13xh12', 'c12-d11xh12', 'c12-b13xh12', 'c12-b11xh12']"
+    },
+    {
+      "id": "fk_b_disc_erupt_t20",
+      "category": "forks_and_discovery",
+      "title": "Black Discovered Eruption (120 / 6 = 20)",
+      "description": "Stepping c3 off d10 uncovers s120 along rank 10 (6 empty squares) to capture T20.",
+      "rfn": "7,s361/8/8/8/8/8/s120,2,c3,3,T20/8/8/8/8/8/8/8/8/S289,6,S25 b 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "d10-c11xh10",
+        "d10-c9xh10",
+        "d10-e11xh10",
+        "d10-e9xh10"
+      ],
+      "avoid_moves": [],
+      "difficulty": "easy",
+      "tags": [
+        "discovered",
+        "eruption",
+        "black"
+      ],
+      "objective_check": "disc=['d10-e11xh10', 'd10-e9xh10', 'd10-c11xh10', 'd10-c9xh10']"
+    },
+    {
+      "id": "fk_w_siege_assault",
+      "category": "forks_and_discovery",
+      "title": "Siege + Assault Double Capture (e8-d9)",
+      "description": "e8-d9 simultaneously besieges c5 on d10 and assaults t12 on a9 (6x2=12).",
+      "rfn": "s49,6,s361/8/8/8/8/3,C36,4/2,C4,c5,C16,3/t12,7/4,C6,3/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "e8-d9xa9,d10"
+      ],
+      "avoid_moves": [],
+      "difficulty": "medium",
+      "tags": [
+        "fork",
+        "siege",
+        "assault",
+        "white"
+      ],
+      "objective_check": "all_win_in_1=[] double_captures=['e8-d9xa9,d10']"
+    },
+    {
+      "id": "def_b_save_s361",
+      "category": "defense_and_siege",
+      "title": "Save Trapped s361 vs de Bonis Siege (White at 160)",
+      "description": "White threatens d10-e11xe12 for instant de Bonis (160+361=521). Black must escape with s361.",
+      "rfn": "7,s49/8/8/4,C6,3/3,C2,s361,C4,2/8/3,C8,4/8/8/8/8/8/8/8/8/S289,7 b 2/160/6 1/16/2 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "e12-e9",
+        "e12~b11",
+        "e12~b13",
+        "e12~d15",
+        "e12~d9",
+        "e12~f15",
+        "e12~f9",
+        "e12~h11",
+        "e12~h13"
+      ],
+      "avoid_moves": [
+        "h16-e16",
+        "h16-h13"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "defense",
+        "siege",
+        "s361",
+        "de_bonis",
+        "black"
+      ],
+      "objective_check": "blunder_allows=['d10-e11xe12']"
+    },
+    {
+      "id": "def_w_siege_p190",
+      "category": "defense_and_siege",
+      "title": "Stationary Siege on Full Pyramid p190",
+      "description": "p190 is besieged on all three orthogonal edge neighbors. Capture the full 190-point Pyramid with xh15:S.",
+      "rfn": "s49,6,C16/6,C4,p190[16.25.36.49.64]/7,C36/8/8/8/8/8/8/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xh15:S"
+      ],
+      "avoid_moves": [
+        "g15-f16",
+        "h14-g13"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "siege",
+        "pyramid",
+        "p190",
+        "white"
+      ],
+      "objective_check": "all_win_in_1=[] stationary_siege_value=190"
+    },
+    {
+      "id": "def_w_stop_proper_amb",
+      "category": "defense_and_siege",
+      "title": "Stop Proper Mate-in-1 via Stationary Ambuscade (9-2=7)",
+      "description": "Black threatens e4-f3 (AP 3-5-7). Eliminate c7 via Ambuscade xc4+f5@e4:B.",
+      "rfn": "s49,6,s361/8/8/8/6,C4,1/8/8/8/8/8/8/5,C2,2/2,T9,1,c7,3/1,c3,1,c5,4/8/8 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xc4+f5@e4:B"
+      ],
+      "avoid_moves": [
+        "g12-f13",
+        "g12-h13"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "defense",
+        "ambuscade",
+        "proper_threat",
+        "white"
+      ],
+      "objective_check": "saving_moves=['xc4+f5@e4:B']"
+    },
+    {
+      "id": "def_b_stop_proper_assault",
+      "category": "defense_and_siege",
+      "title": "Stop Proper Mate-in-1 via Assault (3x3=9)",
+      "description": "White threatens T9 f10-f12/f10~g12 (GP 4-6-9). Remove T9 via Assault xf14@f10:A.",
+      "rfn": "s49,6,s361/8/5,c3,2/8/2,C4,1,C6,3/8/5,T9,2/8/8/8/8/8/8/8/8/S289,7 b 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "f14-e15xe12",
+        "xf14@f10:A"
+      ],
+      "avoid_moves": [
+        "a16-a13",
+        "h16-h13"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "defense",
+        "assault",
+        "proper_threat",
+        "black"
+      ],
+      "objective_check": "saving_moves=['f14-e15xe12', 'xf14@f10:A']"
+    },
+    {
+      "id": "def_b_sub_ambuscade",
+      "category": "defense_and_siege",
+      "title": "Black Subtraction Ambuscade (121 - 49 = 72)",
+      "description": "s121 and c49 both reach T72 via normal moves. Execute subtraction Ambuscade xf7+b8@e8:B.",
+      "rfn": "s49,6,s361/8/8/8/8/8/8/8/1,s121,2,T72,3/5,c49,2/8/8/8/8/8/S289,7 b 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "black",
+      "expected_best": [
+        "xf7+b8@e8:B"
+      ],
+      "avoid_moves": [
+        "a16-a13",
+        "h16-h13"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "ambuscade",
+        "subtraction",
+        "black"
+      ],
+      "objective_check": "amb=['xf7+b8@e8:B']"
+    },
+    {
+      "id": "pyr_w_peel_64_vs_16",
+      "category": "pyramid_tactics",
+      "title": "Pyramid Peel Poisoned Layer (:16 Safe vs :64 Drops C16)",
+      "description": "Peeling :64 looks bigger (+64), but leaves Black's 16 layer alive to immediately capture C16 via xe12@f11:M (+1 body for Black, netting +48). Peeling :16 removes the counter-attack first while keeping C64 ready.",
+      "rfn": "s49,6,s361/8/8/8/4,p190[16.25.36.49.64],3/3,C64,1,C16,2/8/8/8/8/8/8/8/8/8/S289,7 w 0/0/0 0/0/0 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xf11@e12:M:16"
+      ],
+      "avoid_moves": [],
+      "difficulty": "medium",
+      "tags": [
+        "pyramid",
+        "peel",
+        "partial",
+        "counterplay",
+        "white"
+      ],
+      "objective_check": "after xd11@e12:M:64 -> black=['xe12@f11:M']; after xf11@e12:M:16 -> black=[]"
+    },
+    {
+      "id": "pyr_w_peel_to_zero_win",
+      "category": "pyramid_tactics",
+      "title": "Pyramid Peel-to-Zero Mate-in-1 (cap_bodies=7)",
+      "description": "Peeling the last layer (16) from p16[16] destroys it completely (+1 body) for instant de Corpore.",
+      "rfn": "s49,6,s361/8/8/8/4,p16[16],3/3,C16,4/8/8/8/8/8/8/8/8/8/S289,7 w 7/300/12 2/60/4 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xd11@e12:M"
+      ],
+      "avoid_moves": [
+        "d11-c10",
+        "d11-c12"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "pyramid",
+        "peel_to_zero",
+        "de_corpore",
+        "white"
+      ],
+      "objective_check": "corpore=['xd11@e12:M']"
+    },
+    {
+      "id": "pyr_w_whole_vs_layer",
+      "category": "pyramid_tactics",
+      "title": "Whole-Pyramid Capture (Body+61) vs Layer Peel (:36)",
+      "description": "At cap_bodies=7, peeling :36 leaves p25[25] alive. Taking whole value 61 via Ambuscade (45+16=61) wins de Corpore.",
+      "rfn": "s49,6,s361/8/8/8/4,p61[25.36],3/3,C36,1,C16,2/8/4,S45,3/8/8/8/8/8/8/8/S289,7 w 7/200/10 2/60/4 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xe9+f11@e12:B"
+      ],
+      "avoid_moves": [
+        "xd11@e12:M:36"
+      ],
+      "difficulty": "medium",
+      "tags": [
+        "pyramid",
+        "whole_vs_layer",
+        "ambuscade",
+        "de_corpore",
+        "white"
+      ],
+      "objective_check": "corpore=['xe9+f11@e12:B']"
+    },
+    {
+      "id": "pyr_w_shape_loss_bonis",
+      "category": "pyramid_tactics",
+      "title": "Pyramid Peel :64 for Instant de Bonis (440->504)",
+      "description": "Peeling the last Square layer (:64) from p80[16.64] hits 504 >= 500 for instant de Bonis; :16 only hits 456.",
+      "rfn": "s49,6,s361/8/8/8/4,p80[16.64],3/3,C64,1,C16,2/8/8/8/8/8/8/8/8/8/S289,7 w 0/440/12 2/60/4 0 20 std",
+      "side_to_move": "white",
+      "expected_best": [
+        "xd11+f11@e12:B",
+        "xd11@e12:M:64"
+      ],
+      "avoid_moves": [
+        "xf11@e12:M:16"
+      ],
+      "difficulty": "easy",
+      "tags": [
+        "pyramid",
+        "peel",
+        "shape_loss",
+        "de_bonis",
+        "white"
+      ],
+      "objective_check": "bonis=['xd11+f11@e12:B', 'xd11@e12:M:64']"
+    },
+    {
+      "id": "bench_startpos",
+      "category": "quiet_benchmark",
+      "title": "Startpos Opening",
+      "description": "Canonical Rithmomachia starting position (ply 0). Line: (startpos)",
+      "rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/8/8/8/8/8/8/8/8/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 0 0 std",
+      "side_to_move": "white",
+      "expected_best": [],
+      "avoid_moves": [],
+      "difficulty": "benchmark",
+      "tags": [
+        "benchmark",
+        "quiet",
+        "smp_scaling"
+      ],
+      "objective_check": "startpos_moves=0"
+    },
+    {
+      "id": "bench_quiet_early",
+      "category": "quiet_benchmark",
+      "title": "Quiet Early Development (ply 10)",
+      "description": "Balanced early maneuvering with Circles and Triangles entering center. Line: d4-e5 e13-d12 e4-f5 d13-c12 c3-b4 f14-g13 b3~c5 g14~f12 e5-d6 d12-e11",
+      "rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,2,t90/2,c9,2,c3,c9b,1/2,c7,2,t56,2/4,c5,3/8/8/8/8/3,C4,4/2,T42,2,C6,2/1,C4b,C2,2,C8,2/T72,2,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "side_to_move": "white",
+      "expected_best": [],
+      "avoid_moves": [],
+      "difficulty": "benchmark",
+      "tags": [
+        "benchmark",
+        "quiet",
+        "smp_scaling"
+      ],
+      "objective_check": "startpos_moves=10"
+    },
+    {
+      "id": "bench_quiet_fly_mid",
+      "category": "quiet_benchmark",
+      "title": "Flying Knights Middlegame (ply 14)",
+      "description": "Asymmetric flying leaps opening diagonal and orthogonal lines. Line: g3~f5 b14~c12 b3~c5 g14~f12 c4-b5 c13-b12 f4-g5 f13-g12 c5-c7 f12-f10 a3-a5 h14-h12 h3-h5 a14~c13",
+      "rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/2,c81,c49,c25,c9b,2/2,t12,c7,c5,3/1,c9,t30,3,c3,t90/8/5,t56,2/8/8/2,T42,5/8/T72,C2,3,T20,C8,T6/3,C4,C6,3/2,C4b,C16,C36,C64,2/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 14 14 std",
+      "side_to_move": "white",
+      "expected_best": [],
+      "avoid_moves": [],
+      "difficulty": "benchmark",
+      "tags": [
+        "benchmark",
+        "quiet",
+        "smp_scaling"
+      ],
+      "objective_check": "startpos_moves=14"
+    },
+    {
+      "id": "bench_quiet_squares",
+      "category": "quiet_benchmark",
+      "title": "Square Deployment Middlegame (ply 14)",
+      "description": "Heavy Squares entering play with long orthogonal rays. Line: g3-g5 b14-b12 a3-a5 h14-h12 g2~h5 b15~a12 c4-d5 f13-e12 f4-e5 c13-d12 d3-c4 e14-f13 e3-f4 d14-c13",
+      "rfn": "s49,s121,4,s225,s361/s28,1,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,2,c9b,t56,1/2,c49,c7,c5,c25,2/s66,t30,1,c9,c3,2,t90/8/8/8/8/8/8/T72,2,C2,C8,1,T20,S45/2,C16,C4,C6,C36,2/1,T42,C4b,2,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,1,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 14 14 std",
+      "side_to_move": "white",
+      "expected_best": [],
+      "avoid_moves": [],
+      "difficulty": "benchmark",
+      "tags": [
+        "benchmark",
+        "quiet",
+        "smp_scaling"
+      ],
+      "objective_check": "startpos_moves=14"
+    },
+    {
+      "id": "bench_quiet_clash",
+      "category": "quiet_benchmark",
+      "title": "Central Contact Position (ply 16)",
+      "description": "Tense central clash with active capture tension and open files. Line: d4-c5 e13-f12 e4-d5 d13-e12 c5-d6 f12-e11 f4-e5 c13-d12 h3~g5 a14~b12 b3-b5 g14-g12 a3-a5 h14-h12 c3-b4 d12-c11",
+      "rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/1,t30,c81,c49,c25,c9b,2/5,c3,2/1,t12,2,c7,1,t56,t90/2,c9,1,c5,3/8/8/8/8/3,C4,4/T72,T42,1,C6,C8,1,T6,1/1,C4b,C2,5/3,C16,C36,C64,T20,1/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 16 16 std",
+      "side_to_move": "white",
+      "expected_best": [],
+      "avoid_moves": [],
+      "difficulty": "benchmark",
+      "tags": [
+        "benchmark",
+        "quiet",
+        "smp_scaling"
+      ],
+      "objective_check": "startpos_moves=16"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "file": "c:\\Users\\tasma\\Desktop\\Rithmomachia\\nnue\\data\\texel_v1.rbin",
+  "file_bytes": 28881064,
+  "header": {
+    "magic": "RTHN",
+    "version": 1,
+    "record_size": 72,
+    "flags": 9,
+    "score_stm_pov": true,
+    "eval_mode_code": 0,
+    "eval_mode": "classical_orig",
+    "scores_clamped": true,
+    "num_records": 401125,
+    "num_games": 3711,
+    "seed": 2026122801,
+    "nodes_per_move": 3000,
+    "rand_plies_min": 6,
+    "rand_plies_max": 10,
+    "eval_tag": 3190960196,
+    "reserved_nonzero": false
+  },
+  "manifest_check": {
+    "present": true,
+    "sha256_ok": true,
+    "counts_ok": true,
+    "actual_sha256": "21b90c14c4a7bbbcd8f1c231f3842e7649fac7bce3624a6fde61afab135cb159"
+  },
+  "stats": {
+    "errors": {
+      "bad_stm": 0,
+      "bad_outcome": 0,
+      "bad_win_kind": 0,
+      "bad_score": 0,
+      "bad_sq_val": 0,
+      "dup_sq_pos": 0,
+      "bad_w_pyr": 0,
+      "bad_b_pyr": 0,
+      "bad_cap_bodies": 0,
+      "bad_cap_value": 0,
+      "bad_quiet_clock": 0,
+      "bad_pad": 0,
+      "game_consistency_errs": 0
+    },
+    "num_games_observed": 3711,
+    "unique_positions_approx": 401125,
+    "dedup_rate": 0.0,
+    "wdl_positions": {
+      "black_win": 172109,
+      "draw": 4318,
+      "white_win": 224698
+    },
+    "wdl_games": {
+      "black_win": 1581,
+      "draw": 37,
+      "white_win": 2093
+    },
+    "win_kind_games": {
+      "proper_magna": 3535,
+      "proper_major": 14,
+      "proper_excell": 1,
+      "de_corpore": 122,
+      "de_bonis": 2,
+      "repetition": 23,
+      "quiet_clock": 14
+    },
+    "win_kind_positions": {
+      "proper_magna": 381620,
+      "proper_major": 1764,
+      "proper_excell": 131,
+      "de_corpore": 13094,
+      "de_bonis": 198,
+      "repetition": 1940,
+      "quiet_clock": 2378
+    },
+    "flag_counts": {
+      "best_is_cap": 44072,
+      "best_is_fly": 250351,
+      "imm_proper_win": 3550,
+      "in_random_opening": 0,
+      "stm_stat_threat": 49853,
+      "opp_stat_threat": 59449,
+      "score_is_mate": 12039,
+      "pyr_damaged": 314231
+    },
+    "score_stats_stm": {
+      "min": -29998,
+      "max": 29999,
+      "mean": 198.61,
+      "std": 5264.33,
+      "mate_count": 12039
+    },
+    "ply_stats": {
+      "min": 6,
+      "max": 277,
+      "mean": 68.97,
+      "hist_bins": [
+        "0-19",
+        "20-39",
+        "40-59",
+        "60-79",
+        "80-119",
+        "120-159",
+        "160-219",
+        "220+"
+      ],
+      "hist_counts": [
+        44451,
+        73673,
+        70860,
+        65051,
+        94949,
+        39787,
+        11759,
+        595
+      ]
+    }
+  },
+  "core_spot_check": {
+    "sampled": 500,
+    "errors": []
+  },
+  "split": {
+    "split_type": "strict_game_id",
+    "seed": 20261228,
+    "val_frac": 0.1,
+    "num_games_total": 3711,
+    "num_games_train": 3340,
+    "num_games_val": 371,
+    "overlap_count": 0
+  },
+  "ok": true
+}
