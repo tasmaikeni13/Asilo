@@ -1,0 +1,1696 @@
+{
+  "timestamp_utc": "2026-12-31T06:18:58.903791+00:00",
+  "suite_path": "C:\\Users\\tasma\\Desktop\\Rithmomachia\\engine\\tools\\tactical_positions.json",
+  "control": {
+    "depth": 0,
+    "movetime_ms": 250,
+    "nodes": 0
+  },
+  "runs": [
+    {
+      "label": "Gen2_1T",
+      "exe": "engine\\bin\\asilo.exe",
+      "options": {
+        "EvalMode": "nnue",
+        "EvalFile": "nnue/weights/gen2_l030.rnnue",
+        "Threads": "1",
+        "Hash": "32"
+      },
+      "elapsed_s": 4.19,
+      "tactical_total": 33,
+      "tactical_solved": 33,
+      "accuracy_pct": 100.0,
+      "avoid_hits": 0,
+      "illegal_count": 0,
+      "avg_nodes": 194433.1,
+      "avg_ms": 106.03,
+      "avg_depth": 6.63,
+      "avg_nps_wall": 1833797.0,
+      "avg_nps_reported": 817066.0,
+      "total_nodes": 7388458,
+      "total_ms": 4029.05,
+      "bench_summary": {
+        "count": 5,
+        "avg_nodes": 332185.6,
+        "avg_ms": 251.23,
+        "avg_depth": 7.8,
+        "nps_wall": 1322219.0
+      },
+      "by_category": {
+        "common_mate1": {
+          "count": 5,
+          "solved": 5,
+          "accuracy_pct": 100.0
+        },
+        "common_value_contrast": {
+          "count": 3,
+          "solved": 3,
+          "accuracy_pct": 100.0
+        },
+        "defense_and_siege": {
+          "count": 5,
+          "solved": 5,
+          "accuracy_pct": 100.0
+        },
+        "forks_and_discovery": {
+          "count": 5,
+          "solved": 5,
+          "accuracy_pct": 100.0
+        },
+        "proper_mate1": {
+          "count": 6,
+          "solved": 6,
+          "accuracy_pct": 100.0
+        },
+        "proper_mate2": {
+          "count": 5,
+          "solved": 5,
+          "accuracy_pct": 100.0
+        },
+        "pyramid_tactics": {
+          "count": 4,
+          "solved": 4,
+          "accuracy_pct": 100.0
+        },
+        "quiet_benchmark": {
+          "count": 5,
+          "solved": null,
+          "accuracy_pct": null
+        }
+      },
+      "positions": [
+        {
+          "id": "pm1_w_ap",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "g11-f12",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 1.21,
+          "nps": 1000,
+          "pv": [
+            "g11-f12"
+          ]
+        },
+        {
+          "id": "pm1_w_gp",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "b14~d13",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.34,
+          "nps": 1000,
+          "pv": [
+            "b14~d13"
+          ]
+        },
+        {
+          "id": "pm1_w_hp",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "g11-d11",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.4,
+          "nps": 1000,
+          "pv": [
+            "g11-d11"
+          ]
+        },
+        {
+          "id": "pm1_w_major",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "e11-f12",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.36,
+          "nps": 1000,
+          "pv": [
+            "e11-f12"
+          ]
+        },
+        {
+          "id": "pm1_b_fly_ap",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "b5~c3",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.36,
+          "nps": 1000,
+          "pv": [
+            "b5~c3"
+          ]
+        },
+        {
+          "id": "pm1_b_pyr_hp",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "f2-f5",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.5,
+          "nps": 1000,
+          "pv": [
+            "f2-f5"
+          ]
+        },
+        {
+          "id": "pm2_w_clearance",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "g12-g14",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 211,
+          "elapsed_ms": 0.62,
+          "nps": 211000,
+          "pv": [
+            "g12-g14",
+            "a15~b12",
+            "h13-g12"
+          ]
+        },
+        {
+          "id": "pm2_w_hp_approach",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "c10-c13",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 300,
+          "elapsed_ms": 0.61,
+          "nps": 300000,
+          "pv": [
+            "c10-c13",
+            "a16-a13",
+            "c13~f14"
+          ]
+        },
+        {
+          "id": "pm2_w_gp_approach",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "e8~f10",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 194,
+          "elapsed_ms": 0.47,
+          "nps": 194000,
+          "pv": [
+            "e8~f10",
+            "a16-a13",
+            "f10~h11"
+          ]
+        },
+        {
+          "id": "pm2_b_ap_approach",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "f5-e4",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 225,
+          "elapsed_ms": 0.68,
+          "nps": 225000,
+          "pv": [
+            "f5-e4",
+            "a1~b4",
+            "e4-d3"
+          ]
+        },
+        {
+          "id": "pm2_b_sq_fly_gp",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "d4-d7",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 280,
+          "elapsed_ms": 0.96,
+          "nps": 280000,
+          "pv": [
+            "d4-d7",
+            "a1-a4",
+            "b4~c6"
+          ]
+        },
+        {
+          "id": "cm1_w_corpore_meet",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "xd6@e7:M",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.44,
+          "nps": 2000,
+          "pv": [
+            "xd6@e7:M"
+          ]
+        },
+        {
+          "id": "cm1_w_bonis_s361_siege",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "xh16:S",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.37,
+          "nps": 2000,
+          "pv": [
+            "xh16:S"
+          ]
+        },
+        {
+          "id": "cm1_b_bonis_s289_amb",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "xd2+b5@d5:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.39,
+          "nps": 2000,
+          "pv": [
+            "xd2+b5@d5:B"
+          ]
+        },
+        {
+          "id": "cm1_w_bonis_choice",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "xd8@d11:A",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.31,
+          "nps": 2000,
+          "pv": [
+            "xd8@d11:A"
+          ]
+        },
+        {
+          "id": "cm1_w_corpore_fork",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "d4-c5xd7,c9",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.35,
+          "nps": 2000,
+          "pv": [
+            "d4-c5xd7,c9"
+          ]
+        },
+        {
+          "id": "cv_w_s361_far",
+          "category": "common_value_contrast",
+          "is_tactical": true,
+          "move": "xh16:S",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 2409,
+          "depth": 16,
+          "nodes": 665600,
+          "elapsed_ms": 251.15,
+          "nps": 2687207,
+          "pv": [
+            "xh16:S",
+            "a16~b13",
+            "h15-g14",
+            "b15~c12",
+            "a1~b4",
+            "b13~c10",
+            "b4~c7",
+            "c12~b9"
+          ]
+        },
+        {
+          "id": "cv_w_s361_vs_s49",
+          "category": "common_value_contrast",
+          "is_tactical": true,
+          "move": "xh16:S",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.27,
+          "nps": 2000,
+          "pv": [
+            "xh16:S"
+          ]
+        },
+        {
+          "id": "cv_w_save_s289_urgent",
+          "category": "common_value_contrast",
+          "is_tactical": true,
+          "move": "d4~c7",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": -29998,
+          "depth": 2,
+          "nodes": 41,
+          "elapsed_ms": 0.33,
+          "nps": 41000,
+          "pv": [
+            "d4~c7",
+            "c4-d3"
+          ]
+        },
+        {
+          "id": "fk_w_canonical",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "d4-c5xd7,c9",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 649,
+          "depth": 14,
+          "nodes": 505858,
+          "elapsed_ms": 251.01,
+          "nps": 2082397,
+          "pv": [
+            "d4-c5xd7,c9",
+            "g14~f11",
+            "d1~e4",
+            "h15~g12",
+            "e5-f6",
+            "f11-f8",
+            "f6-e7",
+            "g12~f9"
+          ]
+        },
+        {
+          "id": "fk_w_assault_amb",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "d5-e6xf7,e9",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 1530,
+          "depth": 16,
+          "nodes": 559104,
+          "elapsed_ms": 251.1,
+          "nps": 2266733,
+          "pv": [
+            "d5-e6xf7,e9",
+            "h16~g13",
+            "a1~b4",
+            "g13~f10",
+            "g8-f9",
+            "a16~d15",
+            "e6-d7",
+            "d15~c12"
+          ]
+        },
+        {
+          "id": "fk_w_disc_assault_s225",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "c12-d11xh12",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 2495,
+          "depth": 11,
+          "nodes": 804865,
+          "elapsed_ms": 250.83,
+          "nps": 3375217,
+          "pv": [
+            "c12-d11xh12",
+            "a16~b13",
+            "a1~b4",
+            "b13~c10",
+            "b4~c7",
+            "h16~g13",
+            "b12~c9",
+            "g13~f10"
+          ]
+        },
+        {
+          "id": "fk_b_disc_erupt_t20",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "d10-c9xh10",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 676,
+          "depth": 18,
+          "nodes": 499712,
+          "elapsed_ms": 250.78,
+          "nps": 2009316,
+          "pv": [
+            "d10-c9xh10",
+            "a1~b4",
+            "a10~b7",
+            "b4~c7",
+            "h16~g13",
+            "h1~g4",
+            "g13-g10",
+            "g4~f7"
+          ]
+        },
+        {
+          "id": "fk_w_siege_assault",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "e8-d9xa9,d10",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 2486,
+          "depth": 17,
+          "nodes": 440320,
+          "elapsed_ms": 250.56,
+          "nps": 1797894,
+          "pv": [
+            "e8-d9xa9,d10",
+            "a16~b13",
+            "a1~b4",
+            "h16~g13",
+            "b4-b7",
+            "b13~a10",
+            "b7~e8",
+            "g13~f10"
+          ]
+        },
+        {
+          "id": "def_b_save_s361",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "e12-e9",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": -29998,
+          "depth": 2,
+          "nodes": 41,
+          "elapsed_ms": 0.38,
+          "nps": 41000,
+          "pv": [
+            "e12-e9",
+            "d12-e11"
+          ]
+        },
+        {
+          "id": "def_w_siege_p190",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "xh15:S",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 2731,
+          "depth": 21,
+          "nodes": 552961,
+          "elapsed_ms": 250.83,
+          "nps": 2235604,
+          "pv": [
+            "xh15:S",
+            "a16~b13",
+            "a1~b4",
+            "b13~e12",
+            "b4~a7",
+            "e12~b11",
+            "a7~d8",
+            "b11~a8"
+          ]
+        },
+        {
+          "id": "def_w_stop_proper_amb",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "xc4+f5@e4:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": -51,
+          "depth": 17,
+          "nodes": 389120,
+          "elapsed_ms": 251.68,
+          "nps": 1567012,
+          "pv": [
+            "xc4+f5@e4:B",
+            "a16~b13",
+            "c4~d6",
+            "b13~c10",
+            "d6-d8",
+            "c10~d7",
+            "d8~f9",
+            "h16-h13"
+          ]
+        },
+        {
+          "id": "def_b_stop_proper_assault",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "xf14@f10:A",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": -1086,
+          "depth": 19,
+          "nodes": 397312,
+          "elapsed_ms": 250.96,
+          "nps": 1565537,
+          "pv": [
+            "xf14@f10:A",
+            "e12-f11xf14",
+            "a16~b13",
+            "a1~b4",
+            "b13~c10",
+            "b4~c7",
+            "h16~g13",
+            "c12-d11"
+          ]
+        },
+        {
+          "id": "def_b_sub_ambuscade",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "xf7+b8@e8:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 2059,
+          "depth": 17,
+          "nodes": 532480,
+          "elapsed_ms": 250.82,
+          "nps": 2131652,
+          "pv": [
+            "xf7+b8@e8:B",
+            "a1-a4",
+            "a16~b13",
+            "a4~d5",
+            "b13~a10",
+            "d5~c8",
+            "h16~g13",
+            "c8~b11"
+          ]
+        },
+        {
+          "id": "pyr_w_peel_64_vs_16",
+          "category": "pyramid_tactics",
+          "is_tactical": true,
+          "move": "xf11@e12:M:16",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 1301,
+          "depth": 13,
+          "nodes": 378882,
+          "elapsed_ms": 252.19,
+          "nps": 1616936,
+          "pv": [
+            "xf11@e12:M:16",
+            "e12~d9",
+            "d11-e12",
+            "d9~c11",
+            "f11-e10",
+            "h16~g13",
+            "a1~b4",
+            "a16~b13"
+          ]
+        },
+        {
+          "id": "pyr_w_peel_to_zero_win",
+          "category": "pyramid_tactics",
+          "is_tactical": true,
+          "move": "xd11@e12:M",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.6,
+          "nps": 2000,
+          "pv": [
+            "xd11@e12:M"
+          ]
+        },
+        {
+          "id": "pyr_w_whole_vs_layer",
+          "category": "pyramid_tactics",
+          "is_tactical": true,
+          "move": "xe9+f11@e12:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.63,
+          "nps": 2000,
+          "pv": [
+            "xe9+f11@e12:B"
+          ]
+        },
+        {
+          "id": "pyr_w_shape_loss_bonis",
+          "category": "pyramid_tactics",
+          "is_tactical": true,
+          "move": "xd11+f11@e12:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.4,
+          "nps": 2000,
+          "pv": [
+            "xd11+f11@e12:B"
+          ]
+        },
+        {
+          "id": "bench_startpos",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "g1~h4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 652,
+          "depth": 8,
+          "nodes": 321536,
+          "elapsed_ms": 251.37,
+          "nps": 978038,
+          "pv": [
+            "g1~h4",
+            "f15~g13",
+            "a1~b4",
+            "g13~f11",
+            "b4~c7",
+            "f11~e9",
+            "a2~b5",
+            "a14~b12"
+          ]
+        },
+        {
+          "id": "bench_quiet_early",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "f5-g6xf12",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 279,
+          "depth": 8,
+          "nodes": 354304,
+          "elapsed_ms": 250.91,
+          "nps": 1390575,
+          "pv": [
+            "f5-g6xf12",
+            "e15~d13",
+            "g1~h4",
+            "d13-d11",
+            "h4~g7",
+            "a14~b12",
+            "c4-b5xb12",
+            "d11-d9"
+          ]
+        },
+        {
+          "id": "bench_quiet_fly_mid",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "g1~f4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 319,
+          "depth": 9,
+          "nodes": 389120,
+          "elapsed_ms": 251.37,
+          "nps": 1561916,
+          "pv": [
+            "g1~f4",
+            "g15~f12",
+            "h5~f6",
+            "e15~f13",
+            "f4~e7",
+            "h15~g13",
+            "e7~d10",
+            "f13~e11"
+          ]
+        },
+        {
+          "id": "bench_quiet_squares",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a2~d3",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 740,
+          "depth": 7,
+          "nodes": 280576,
+          "elapsed_ms": 251.79,
+          "nps": 1168362,
+          "pv": [
+            "a2~d3",
+            "a12-a9",
+            "a1-a4",
+            "a14-a12",
+            "d3~c6",
+            "h15~g13",
+            "g1~h4"
+          ]
+        },
+        {
+          "id": "bench_quiet_clash",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "h2-h5xh12",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 188,
+          "depth": 7,
+          "nodes": 315392,
+          "elapsed_ms": 250.73,
+          "nps": 1298121,
+          "pv": [
+            "h2-h5xh12",
+            "e15~d13",
+            "g2~f5",
+            "d13-d11",
+            "g1~f4",
+            "d11-d9",
+            "f4~e7"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gen1_1T",
+      "exe": "engine\\bin\\asilo.exe",
+      "options": {
+        "EvalMode": "nnue",
+        "EvalFile": "nnue/weights/gen1_nnue.rnnue",
+        "Threads": "1",
+        "Hash": "32"
+      },
+      "elapsed_s": 4.16,
+      "tactical_total": 33,
+      "tactical_solved": 33,
+      "accuracy_pct": 100.0,
+      "avoid_hits": 0,
+      "illegal_count": 0,
+      "avg_nodes": 205482.3,
+      "avg_ms": 105.91,
+      "avg_depth": 5.55,
+      "avg_nps_wall": 1940224.0,
+      "avg_nps_reported": 862369.0,
+      "total_nodes": 7808328,
+      "total_ms": 4024.45,
+      "bench_summary": {
+        "count": 5,
+        "avg_nodes": 329318.6,
+        "avg_ms": 251.08,
+        "avg_depth": 8.0,
+        "nps_wall": 1311630.0
+      },
+      "by_category": {
+        "common_mate1": {
+          "count": 5,
+          "solved": 5,
+          "accuracy_pct": 100.0
+        },
+        "common_value_contrast": {
+          "count": 3,
+          "solved": 3,
+          "accuracy_pct": 100.0
+        },
+        "defense_and_siege": {
+          "count": 5,
+          "solved": 5,
+          "accuracy_pct": 100.0
+        },
+        "forks_and_discovery": {
+          "count": 5,
+          "solved": 5,
+          "accuracy_pct": 100.0
+        },
+        "proper_mate1": {
+          "count": 6,
+          "solved": 6,
+          "accuracy_pct": 100.0
+        },
+        "proper_mate2": {
+          "count": 5,
+          "solved": 5,
+          "accuracy_pct": 100.0
+        },
+        "pyramid_tactics": {
+          "count": 4,
+          "solved": 4,
+          "accuracy_pct": 100.0
+        },
+        "quiet_benchmark": {
+          "count": 5,
+          "solved": null,
+          "accuracy_pct": null
+        }
+      },
+      "positions": [
+        {
+          "id": "pm1_w_ap",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "g11-f12",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.98,
+          "nps": 1000,
+          "pv": [
+            "g11-f12"
+          ]
+        },
+        {
+          "id": "pm1_w_gp",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "b14~d13",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.38,
+          "nps": 1000,
+          "pv": [
+            "b14~d13"
+          ]
+        },
+        {
+          "id": "pm1_w_hp",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "g11-d11",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.29,
+          "nps": 1000,
+          "pv": [
+            "g11-d11"
+          ]
+        },
+        {
+          "id": "pm1_w_major",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "e11-f12",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.34,
+          "nps": 1000,
+          "pv": [
+            "e11-f12"
+          ]
+        },
+        {
+          "id": "pm1_b_fly_ap",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "b5~c3",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.46,
+          "nps": 1000,
+          "pv": [
+            "b5~c3"
+          ]
+        },
+        {
+          "id": "pm1_b_pyr_hp",
+          "category": "proper_mate1",
+          "is_tactical": true,
+          "move": "f2-f5",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 1,
+          "elapsed_ms": 0.32,
+          "nps": 1000,
+          "pv": [
+            "f2-f5"
+          ]
+        },
+        {
+          "id": "pm2_w_clearance",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "g12-g14",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 205,
+          "elapsed_ms": 0.66,
+          "nps": 205000,
+          "pv": [
+            "g12-g14",
+            "a15~b12",
+            "h13-g12"
+          ]
+        },
+        {
+          "id": "pm2_w_hp_approach",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "c10-c13",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 302,
+          "elapsed_ms": 0.41,
+          "nps": 302000,
+          "pv": [
+            "c10-c13",
+            "a16-a13",
+            "c13~f14"
+          ]
+        },
+        {
+          "id": "pm2_w_gp_approach",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "e8-e10",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 192,
+          "elapsed_ms": 0.42,
+          "nps": 192000,
+          "pv": [
+            "e8-e10",
+            "a16-a13",
+            "e10~c11"
+          ]
+        },
+        {
+          "id": "pm2_b_ap_approach",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "f5-e4",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 232,
+          "elapsed_ms": 0.52,
+          "nps": 232000,
+          "pv": [
+            "f5-e4",
+            "a1~b4",
+            "e4-d3"
+          ]
+        },
+        {
+          "id": "pm2_b_sq_fly_gp",
+          "category": "proper_mate2",
+          "is_tactical": true,
+          "move": "e8-e5",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29997,
+          "depth": 3,
+          "nodes": 307,
+          "elapsed_ms": 0.45,
+          "nps": 307000,
+          "pv": [
+            "e8-e5",
+            "a1-a4",
+            "e5~h4"
+          ]
+        },
+        {
+          "id": "cm1_w_corpore_meet",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "xd6@e7:M",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.32,
+          "nps": 2000,
+          "pv": [
+            "xd6@e7:M"
+          ]
+        },
+        {
+          "id": "cm1_w_bonis_s361_siege",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "xh16:S",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.29,
+          "nps": 2000,
+          "pv": [
+            "xh16:S"
+          ]
+        },
+        {
+          "id": "cm1_b_bonis_s289_amb",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "xd2+b5@d5:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.31,
+          "nps": 2000,
+          "pv": [
+            "xd2+b5@d5:B"
+          ]
+        },
+        {
+          "id": "cm1_w_bonis_choice",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "xd8@d11:A",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.36,
+          "nps": 2000,
+          "pv": [
+            "xd8@d11:A"
+          ]
+        },
+        {
+          "id": "cm1_w_corpore_fork",
+          "category": "common_mate1",
+          "is_tactical": true,
+          "move": "d4-c5xd7,c9",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.35,
+          "nps": 2000,
+          "pv": [
+            "d4-c5xd7,c9"
+          ]
+        },
+        {
+          "id": "cv_w_s361_far",
+          "category": "common_value_contrast",
+          "is_tactical": true,
+          "move": "xh16:S",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 449,
+          "depth": 14,
+          "nodes": 436224,
+          "elapsed_ms": 251.17,
+          "nps": 1732791,
+          "pv": [
+            "xh16:S",
+            "a16~b13",
+            "a1~b4",
+            "b13~a10",
+            "b4~c7",
+            "b15~a12",
+            "c7~d10",
+            "a10~b7"
+          ]
+        },
+        {
+          "id": "cv_w_s361_vs_s49",
+          "category": "common_value_contrast",
+          "is_tactical": true,
+          "move": "xh16:S",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.27,
+          "nps": 2000,
+          "pv": [
+            "xh16:S"
+          ]
+        },
+        {
+          "id": "cv_w_save_s289_urgent",
+          "category": "common_value_contrast",
+          "is_tactical": true,
+          "move": "d4~c7",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": -29998,
+          "depth": 2,
+          "nodes": 41,
+          "elapsed_ms": 0.29,
+          "nps": 41000,
+          "pv": [
+            "d4~c7",
+            "c4-d3"
+          ]
+        },
+        {
+          "id": "fk_w_canonical",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "d4-c5xd7,c9",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 3,
+          "depth": 12,
+          "nodes": 518145,
+          "elapsed_ms": 251.05,
+          "nps": 2060112,
+          "pv": [
+            "d4-c5xd7,c9",
+            "g14~h11",
+            "d1-d4",
+            "h15~e14",
+            "d4-d7",
+            "xe14@e5:E",
+            "d7~e10",
+            "e14~f12"
+          ]
+        },
+        {
+          "id": "fk_w_assault_amb",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "d5-e6xf7,e9",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 95,
+          "depth": 14,
+          "nodes": 620545,
+          "elapsed_ms": 250.57,
+          "nps": 2526146,
+          "pv": [
+            "d5-e6xf7,e9",
+            "h16~g13",
+            "a1~b4",
+            "g13~h10",
+            "g8-f9",
+            "a16~b13",
+            "b4-b7",
+            "b13~c10"
+          ]
+        },
+        {
+          "id": "fk_w_disc_assault_s225",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "c12-b11xh12",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 489,
+          "depth": 9,
+          "nodes": 745472,
+          "elapsed_ms": 251.06,
+          "nps": 3101406,
+          "pv": [
+            "c12-b11xh12",
+            "a16~d15",
+            "a1~b4",
+            "d15~c12",
+            "b12~c9",
+            "c12~b9",
+            "b4-b7",
+            "b9~a6"
+          ]
+        },
+        {
+          "id": "fk_b_disc_erupt_t20",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "d10-c11xh10",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 21,
+          "depth": 10,
+          "nodes": 616449,
+          "elapsed_ms": 250.68,
+          "nps": 2364460,
+          "pv": [
+            "d10-c11xh10",
+            "a1~b4",
+            "h16-h13",
+            "b4-b7",
+            "h13-h10",
+            "h1~g4",
+            "a10~d11",
+            "g4~f7"
+          ]
+        },
+        {
+          "id": "fk_w_siege_assault",
+          "category": "forks_and_discovery",
+          "is_tactical": true,
+          "move": "e8-d9xa9,d10",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 423,
+          "depth": 15,
+          "nodes": 483328,
+          "elapsed_ms": 250.86,
+          "nps": 1934329,
+          "pv": [
+            "e8-d9xa9,d10",
+            "a16~b13",
+            "a1~b4",
+            "h16~g13",
+            "b4~c7",
+            "b13-b10",
+            "c7~d10",
+            "b10-b7"
+          ]
+        },
+        {
+          "id": "def_b_save_s361",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "e12-e9",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": -29998,
+          "depth": 2,
+          "nodes": 41,
+          "elapsed_ms": 0.36,
+          "nps": 41000,
+          "pv": [
+            "e12-e9",
+            "d12-e11"
+          ]
+        },
+        {
+          "id": "def_w_siege_p190",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "xh15:S",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 487,
+          "depth": 17,
+          "nodes": 567297,
+          "elapsed_ms": 251.04,
+          "nps": 2273369,
+          "pv": [
+            "xh15:S",
+            "a16~b13",
+            "a1~b4",
+            "b13~c10",
+            "b4~c7",
+            "c10~d7",
+            "g15-f16",
+            "d7-g7"
+          ]
+        },
+        {
+          "id": "def_w_stop_proper_amb",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "xc4+f5@e4:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 0,
+          "depth": 10,
+          "nodes": 536577,
+          "elapsed_ms": 250.62,
+          "nps": 2088551,
+          "pv": [
+            "xc4+f5@e4:B",
+            "a16~b13",
+            "c4~e5",
+            "b13~c10",
+            "e5~f7",
+            "c10~d7",
+            "f7-f9",
+            "h16-h13"
+          ]
+        },
+        {
+          "id": "def_b_stop_proper_assault",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "xf14@f10:A",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": -61,
+          "depth": 13,
+          "nodes": 552960,
+          "elapsed_ms": 251.46,
+          "nps": 2255468,
+          "pv": [
+            "xf14@f10:A",
+            "e12-f11xf14",
+            "h16~g13",
+            "a1~b4",
+            "a16~b13",
+            "b4~c7",
+            "b13~c10",
+            "c7~d10"
+          ]
+        },
+        {
+          "id": "def_b_sub_ambuscade",
+          "category": "defense_and_siege",
+          "is_tactical": true,
+          "move": "xf7+b8@e8:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 214,
+          "depth": 13,
+          "nodes": 665600,
+          "elapsed_ms": 250.45,
+          "nps": 2630258,
+          "pv": [
+            "xf7+b8@e8:B",
+            "a1-d1",
+            "h16-h13",
+            "d1~e4",
+            "h13-h10",
+            "e4-e7",
+            "h10~g7",
+            "e7-e10"
+          ]
+        },
+        {
+          "id": "pyr_w_peel_64_vs_16",
+          "category": "pyramid_tactics",
+          "is_tactical": true,
+          "move": "xf11@e12:M:16",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 37,
+          "depth": 10,
+          "nodes": 417794,
+          "elapsed_ms": 251.3,
+          "nps": 1678373,
+          "pv": [
+            "xf11@e12:M:16",
+            "a16~b13",
+            "a1~b4",
+            "b13~a10",
+            "xd11@e12:M:64",
+            "a10~b7",
+            "b4~c7",
+            "h16-h13"
+          ]
+        },
+        {
+          "id": "pyr_w_peel_to_zero_win",
+          "category": "pyramid_tactics",
+          "is_tactical": true,
+          "move": "xd11@e12:M",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.36,
+          "nps": 2000,
+          "pv": [
+            "xd11@e12:M"
+          ]
+        },
+        {
+          "id": "pyr_w_whole_vs_layer",
+          "category": "pyramid_tactics",
+          "is_tactical": true,
+          "move": "xe9+f11@e12:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.28,
+          "nps": 2000,
+          "pv": [
+            "xe9+f11@e12:B"
+          ]
+        },
+        {
+          "id": "pyr_w_shape_loss_bonis",
+          "category": "pyramid_tactics",
+          "is_tactical": true,
+          "move": "xd11+f11@e12:B",
+          "legal": true,
+          "solved": true,
+          "hit_avoid": false,
+          "score_cp": 29999,
+          "depth": 1,
+          "nodes": 2,
+          "elapsed_ms": 0.39,
+          "nps": 2000,
+          "pv": [
+            "xd11+f11@e12:B"
+          ]
+        },
+        {
+          "id": "bench_startpos",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "g1~h4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 444,
+          "depth": 9,
+          "nodes": 358400,
+          "elapsed_ms": 251.29,
+          "nps": 1473362,
+          "pv": [
+            "g1~h4",
+            "h16~g13",
+            "h4~g7",
+            "g13~f10",
+            "b2~c5",
+            "h15~g12",
+            "g7~h10",
+            "g12-g9"
+          ]
+        },
+        {
+          "id": "bench_quiet_early",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "f5-g6xf12",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 361,
+          "depth": 8,
+          "nodes": 362496,
+          "elapsed_ms": 250.69,
+          "nps": 1459525,
+          "pv": [
+            "f5-g6xf12",
+            "xc12@c5:A",
+            "b2~c5",
+            "e11-f10",
+            "g2~h5",
+            "h15-g14",
+            "c5~f6",
+            "f10-g9"
+          ]
+        },
+        {
+          "id": "bench_quiet_fly_mid",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "g1~f4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 352,
+          "depth": 7,
+          "nodes": 323585,
+          "elapsed_ms": 251.31,
+          "nps": 1313000,
+          "pv": [
+            "g1~f4",
+            "h15-h13",
+            "f4~g7",
+            "g15~f12",
+            "h5~f6",
+            "h13~g11",
+            "h2-h5xh12"
+          ]
+        },
+        {
+          "id": "bench_quiet_squares",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a1~b4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 421,
+          "depth": 8,
+          "nodes": 333824,
+          "elapsed_ms": 250.62,
+          "nps": 1379071,
+          "pv": [
+            "a1~b4",
+            "h15~g12",
+            "b4~e3",
+            "h12-h10",
+            "h5~g8",
+            "h16~g13",
+            "g1~h4",
+            "g12-g9"
+          ]
+        },
+        {
+          "id": "bench_quiet_clash",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "h2-h5xh12",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 321,
+          "depth": 8,
+          "nodes": 268288,
+          "elapsed_ms": 251.48,
+          "nps": 1155783,
+          "pv": [
+            "h2-h5xh12",
+            "h15-h12",
+            "b2~c5",
+            "b16~c13",
+            "h5~e6",
+            "h12-h9",
+            "c5-c8",
+            "b12-b10"
+          ]
+        }
+      ]
+    }
+  ]
+}

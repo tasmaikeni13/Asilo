@@ -1,0 +1,189 @@
+{
+  "format": "rbin_v1",
+  "merged_from_shards": 10,
+  "file": "nnue/data/gen2_v1.rbin",
+  "sha256": "3d642fc09513afc774d7a416dcebe9aa76bda00743530144f1cbd1f232ae76ac",
+  "header_bytes": 64,
+  "record_bytes": 72,
+  "header_flags": 13,
+  "score_pov": "stm",
+  "outcome_encoding": "0=black_win,1=draw,2=white_win",
+  "eval_mode": "nnue",
+  "eval_tag": 3054401857,
+  "eval_file": "nnue/weights/gen1_nnue.rnnue",
+  "timestamp_utc": "2026-12-30T16:00:05Z",
+  "seed_range": [
+    2026123000,
+    2026123009
+  ],
+  "threads": 30,
+  "hash_mb_per_thread": 8,
+  "nodes_per_move": 12000,
+  "max_depth": 20,
+  "random_plies": [
+    6,
+    12
+  ],
+  "random_eps": 0.04,
+  "adjudication": {
+    "win_score": 0,
+    "win_plies": 10,
+    "mate_plies": 0,
+    "draw_score": 0,
+    "draw_plies": 16,
+    "draw_min_ply": 100,
+    "max_plies": 300
+  },
+  "filters": {
+    "keep_captures": true,
+    "filter_mates": false,
+    "dedup_game": true,
+    "min_ply_save": 0
+  },
+  "num_games": 203051,
+  "num_records": 10017381,
+  "total_search_plies": 10030347,
+  "total_nodes": 115539402214,
+  "opening_retries": 0,
+  "errors": 0,
+  "elapsed_seconds_sum": 9005.13,
+  "positions_per_second": 1112.408,
+  "avg_nps": 12830398.03,
+  "avg_records_per_game": 49.334,
+  "wdl_games": {
+    "white_win": 162551,
+    "draw": 165,
+    "black_win": 40335
+  },
+  "win_kind_games": {
+    "unknown": 0,
+    "proper_magna": 201416,
+    "proper_major": 373,
+    "proper_excell": 37,
+    "de_corpore": 683,
+    "de_bonis": 377,
+    "stalemate": 0,
+    "repetition": 141,
+    "quiet_clock": 24,
+    "adjudicated_win": 0,
+    "adjudicated_draw": 0,
+    "max_plies_draw": 0
+  },
+  "pos_flag_counts": {
+    "best_is_cap": 690390,
+    "best_is_fly": 7094212,
+    "imm_proper_win": 201651,
+    "in_random_opening": 0,
+    "stm_stat_threat": 1192459,
+    "opp_stat_threat": 1332138,
+    "score_is_mate": 657362,
+    "pyr_damaged": 3440322
+  },
+  "score_histogram_stm": {
+    "<=-mate": 255398,
+    "(-mate,-2000]": 3525,
+    "(-2000,-1000]": 335960,
+    "(-1000,-500]": 1546299,
+    "(-500,-200]": 1855086,
+    "(-200,-50]": 671948,
+    "[-50,50]": 363493,
+    "(50,200]": 623362,
+    "(200,500]": 1781963,
+    "(500,1000]": 1722579,
+    "(1000,2000]": 450708,
+    "(2000,mate)": 5096,
+    ">=mate": 401964
+  },
+  "shards": [
+    {
+      "file": "gen2_s00.rbin",
+      "seed": 2026123000,
+      "num_games": 20339,
+      "num_records": 1001700,
+      "sha256": "c571e8e64f1408939b9ad238592694b802d67548ac0a26e62617582c5324b103",
+      "elapsed_seconds": 901.867,
+      "positions_per_second": 1110.696
+    },
+    {
+      "file": "gen2_s01.rbin",
+      "seed": 2026123001,
+      "num_games": 20274,
+      "num_records": 1001547,
+      "sha256": "7837ac2c80ae66b97c869aa3c7111b4b4bbf1626ad71026910cb61cd13be64c6",
+      "elapsed_seconds": 931.713,
+      "positions_per_second": 1074.952
+    },
+    {
+      "file": "gen2_s02.rbin",
+      "seed": 2026123002,
+      "num_games": 20316,
+      "num_records": 1001830,
+      "sha256": "fa2a271224d62d4cf21b918d0d92292bbcd5403efd1ee9bf4a564564a62c026f",
+      "elapsed_seconds": 920.081,
+      "positions_per_second": 1088.849
+    },
+    {
+      "file": "gen2_s03.rbin",
+      "seed": 2026123003,
+      "num_games": 20286,
+      "num_records": 1001813,
+      "sha256": "0b4f70a5fdac83eeb6a0729aaf29e3c3e24b71ed5ec92c85bf9d75d8fbee4e52",
+      "elapsed_seconds": 905.892,
+      "positions_per_second": 1105.886
+    },
+    {
+      "file": "gen2_s04.rbin",
+      "seed": 2026123004,
+      "num_games": 20280,
+      "num_records": 1001871,
+      "sha256": "d0cb0d744701761feedb0cf11d9a002129153aa674b3fcfdec01aa76c0f2d2d7",
+      "elapsed_seconds": 877.564,
+      "positions_per_second": 1141.65
+    },
+    {
+      "file": "gen2_s05.rbin",
+      "seed": 2026123005,
+      "num_games": 20329,
+      "num_records": 1001797,
+      "sha256": "5f612fa049f8f72080249f5fda4cdd6243844d3b707baea2533733b3cc574ddf",
+      "elapsed_seconds": 945.271,
+      "positions_per_second": 1059.799
+    },
+    {
+      "file": "gen2_s06.rbin",
+      "seed": 2026123006,
+      "num_games": 20311,
+      "num_records": 1001559,
+      "sha256": "1187d5133c278d0aafc27014b54b0fc0618e111b7b697e745924bb7ff1f29218",
+      "elapsed_seconds": 878.099,
+      "positions_per_second": 1140.599
+    },
+    {
+      "file": "gen2_s07.rbin",
+      "seed": 2026123007,
+      "num_games": 20232,
+      "num_records": 1001838,
+      "sha256": "9365f46d55ae82bb5f12b1f565ecff462bd9db4633449f76fb7726bc8d7fe3d5",
+      "elapsed_seconds": 909.943,
+      "positions_per_second": 1100.99
+    },
+    {
+      "file": "gen2_s08.rbin",
+      "seed": 2026123008,
+      "num_games": 20327,
+      "num_records": 1001709,
+      "sha256": "1544b1d539086dc836a035158e8d9a833856d59f4fb6045721845c9034f03db8",
+      "elapsed_seconds": 867.184,
+      "positions_per_second": 1155.128
+    },
+    {
+      "file": "gen2_s09.rbin",
+      "seed": 2026123009,
+      "num_games": 20357,
+      "num_records": 1001717,
+      "sha256": "3ab83e7257426ca89897ccdba88b00974b26051c92f4df63b40a5535ea3f63a0",
+      "elapsed_seconds": 867.516,
+      "positions_per_second": 1154.696
+    }
+  ]
+}

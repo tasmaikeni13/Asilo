@@ -1,0 +1,3930 @@
+{
+  "timestamp_utc": "2026-12-31T06:08:15.298249+00:00",
+  "engine_a": {
+    "label": "asilo.exe[EvalMode=nnue,EvalFile=nnue/weights/gen2_l075.rnnue]",
+    "path": "engine\\bin\\asilo.exe",
+    "options": {
+      "Hash": "32",
+      "EvalMode": "nnue",
+      "EvalFile": "nnue/weights/gen2_l075.rnnue"
+    }
+  },
+  "engine_b": {
+    "label": "asilo.exe[EvalMode=nnue,EvalFile=nnue/weights/gen2_ep1_l020.rnnue]",
+    "path": "engine\\bin\\asilo.exe",
+    "options": {
+      "Hash": "32",
+      "EvalMode": "nnue",
+      "EvalFile": "nnue/weights/gen2_ep1_l020.rnnue"
+    }
+  },
+  "config": {
+    "max_games": 200,
+    "workers": 8,
+    "nodes": 15000,
+    "depth": 0,
+    "movetime_ms": 0,
+    "max_plies": 240,
+    "move_timeout_s": 60.0,
+    "verify_core": true,
+    "openings": "auto(6-10 plies, seed=2032)",
+    "seed": 2032,
+    "sprt": [
+      0.0,
+      10.0
+    ],
+    "sprt_mode": "penta",
+    "alpha": 0.05,
+    "beta": 0.05
+  },
+  "elapsed_s": 22.543,
+  "stop_reason": "completed",
+  "summary": {
+    "games": 200,
+    "w": 62,
+    "d": 0,
+    "l": 138,
+    "score_pct": 31.0,
+    "draw_rate_pct": 0.0,
+    "elo": -138.99,
+    "elo_ci95": 54.35,
+    "elo_saturated": false,
+    "los_pct": 0.0,
+    "los_trinomial_pct": 0.0,
+    "se_source": "pentanomial",
+    "llr": -1.8804,
+    "sprt_lower": -2.9444,
+    "sprt_upper": 2.9444,
+    "sprt_decision": "inconclusive",
+    "sprt_formula": "empirical_likelihood_gsprt_with_profile_fallback"
+  },
+  "pentanomial": {
+    "ww": 11,
+    "wd": 0,
+    "dd": 0,
+    "wl": 40,
+    "ld": 0,
+    "ll": 49,
+    "buckets_ll_to_ww": [
+      49,
+      0,
+      40,
+      0,
+      11
+    ]
+  },
+  "victory_breakdown": {
+    "proper": 200,
+    "proper_excellentissima": 0,
+    "proper_major": 0,
+    "proper_magna": 200,
+    "de_corpore": 0,
+    "de_bonis": 0,
+    "common_other": 0,
+    "stalemate": 0,
+    "repetition": 0,
+    "quiet_clock": 0,
+    "max_plies_draw": 0,
+    "draw_other": 0,
+    "illegal": 0,
+    "crash": 0,
+    "timeout": 0,
+    "protocol_error": 0
+  },
+  "engine_stats": {
+    "a": {
+      "moves": 3527,
+      "total_nodes": 53073561,
+      "total_wall_ms": 63688.84,
+      "avg_nodes_per_move": 15047.8,
+      "avg_time_ms_per_move": 18.06,
+      "avg_nps_wall": 833326.0,
+      "avg_nps_reported": 1197914.0,
+      "avg_depth": 4.07,
+      "errors": {
+        "illegal": 0,
+        "crash": 0,
+        "timeout": 0,
+        "protocol": 0
+      }
+    },
+    "b": {
+      "moves": 3565,
+      "total_nodes": 52768434,
+      "total_wall_ms": 63242.64,
+      "avg_nodes_per_move": 14801.8,
+      "avg_time_ms_per_move": 17.74,
+      "avg_nps_wall": 834381.0,
+      "avg_nps_reported": 1180941.0,
+      "avg_depth": 3.71,
+      "errors": {
+        "illegal": 0,
+        "crash": 0,
+        "timeout": 0,
+        "protocol": 0
+      }
+    }
+  },
+  "games": [
+    {
+      "pair_idx": 0,
+      "opening_rfn": "s49,2,s225,3,s361/s28,1,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/s121,1,c9,c7,c5,c3,2/2,s66,5/8/8/8/8/8/8/6,C8,T6/2,C2,C4,C6,3/T72,T42,C4b,C16,C36,C64,T20,1/1,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,1,S153,2,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 1,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 55,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 25,
+          "moves_b": 24,
+          "nodes_a": 377844,
+          "nodes_b": 362777
+        },
+        {
+          "game_idx": 2,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 29,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 11,
+          "moves_b": 12,
+          "nodes_a": 164112,
+          "nodes_b": 164807
+        }
+      ]
+    },
+    {
+      "pair_idx": 1,
+      "opening_rfn": "s49,s121,t30,3,s225,s361/s28,s66,t16,t36,t64,t100,2/2,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,p190[16.25.36.49.64],1/1,t12,3,s120,2/8/8/8/8/8/5,T20,2/3,C6,3,S45/2,C2,C4,1,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,1,S15/S289,S169,2,T81,1,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 3,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 22,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 6,
+          "moves_b": 7,
+          "nodes_a": 82139,
+          "nodes_b": 83031
+        },
+        {
+          "game_idx": 4,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 13,
+          "nodes_a": 196867,
+          "nodes_b": 181447
+        }
+      ]
+    },
+    {
+      "pair_idx": 2,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/2,c9,1,c5,c3,2/t30,1,c7,2,s120,2/8/8/8/8/8/8/1,T42,2,C8,3/P91[1.4.9.16.25.36],1,C2,C4,C6,3/T72,1,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 5,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 54,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 24,
+          "nodes_a": 362503,
+          "nodes_b": 361386
+        },
+        {
+          "game_idx": 6,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 41,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 18,
+          "nodes_a": 262448,
+          "nodes_b": 263613
+        }
+      ]
+    },
+    {
+      "pair_idx": 3,
+      "opening_rfn": "s49,5,s225,s361/s28,1,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/s121,2,c7,c5,c3,2/s66,2,c9,3,s120/8/8/8/8/8/5,C4,2/8/1,T81,C2,1,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,1,S15/S289,S169,1,S45,2,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 7,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 28,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 10,
+          "moves_b": 10,
+          "nodes_a": 144855,
+          "nodes_b": 132031
+        },
+        {
+          "game_idx": 8,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 33,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 180502,
+          "nodes_b": 181030
+        }
+      ]
+    },
+    {
+      "pair_idx": 4,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/1,t30,c81,c49,c25,1,t56,t90/2,c9,c7,c5,1,c9b,1/t12,3,c3,3/8/8/8/8/8/8/4,C8,1,T6,T20/2,C2,C4,C6,3/T72,T42,C4b,C16,C36,C64,2/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 9,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 30,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 12,
+          "nodes_a": 180464,
+          "nodes_b": 164628
+        },
+        {
+          "game_idx": 10,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 29,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 11,
+          "moves_b": 12,
+          "nodes_a": 164100,
+          "nodes_b": 164605
+        }
+      ]
+    },
+    {
+      "pair_idx": 5,
+      "opening_rfn": "1,s121,t30,3,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,1/1,s49,c9,c7,c5,c3,2/6,t90,1/8/8/8/8/8/8/5,S45,2/2,C2,C4,C6,C8,C64,1/T72,T42,C4b,C16,C36,1,T20,T6/S153,1,T81,T49,T25,T9,1,S15/S289,S169,1,P91[1.4.9.16.25.36],2,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 11,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 43,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 18,
+          "nodes_a": 279409,
+          "nodes_b": 263795
+        },
+        {
+          "game_idx": 12,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 31,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 180469,
+          "nodes_b": 181269
+        }
+      ]
+    },
+    {
+      "pair_idx": 6,
+      "opening_rfn": "s49,3,s121,1,s225,s361/s28,1,t16,t36,t64,t100,s120,1/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/2,s66,3,p190[16.25.36.49.64],1/8/8/8/8/8/8/6,T20,T6/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,2/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 13,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 62,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 27,
+          "moves_b": 28,
+          "nodes_a": 426280,
+          "nodes_b": 427115
+        },
+        {
+          "game_idx": 14,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 213295,
+          "nodes_b": 197448
+        }
+      ]
+    },
+    {
+      "pair_idx": 7,
+      "opening_rfn": "s49,s121,4,s225,s361/1,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,1/2,c9,c7,c5,c3,2/1,s28,2,t90,3/8/8/8/8/8/2,C2,5/8/1,T81,1,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,S45,S15/S289,3,S169,1,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 15,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 42,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 18,
+          "nodes_a": 248393,
+          "nodes_b": 262955
+        },
+        {
+          "game_idx": 16,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 213241,
+          "nodes_b": 197582
+        }
+      ]
+    },
+    {
+      "pair_idx": 8,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,1,s120,p190[16.25.36.49.64]/1,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,1,t100,1/1,t12,2,c3,3/8/8/8/8/8/3,C4,4/6,T20,1/2,C2,1,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 17,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 42,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 16,
+          "nodes_a": 246007,
+          "nodes_b": 230417
+        },
+        {
+          "game_idx": 18,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 50,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 20,
+          "nodes_a": 296712,
+          "nodes_b": 311562
+        }
+      ]
+    },
+    {
+      "pair_idx": 9,
+      "opening_rfn": "s49,3,s121,1,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/2,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/t12,t30,6/8/8/8/8/8/8/6,C8,T6/2,C2,C4,C6,3/T72,T42,C4b,C16,C36,C64,T20,1/S153,P91[1.4.9.16.25.36],T81,T49,1,T9,S45,S15/S289,1,T25,1,S169,1,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 19,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 35,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 197175,
+          "nodes_b": 213259
+        },
+        {
+          "game_idx": 20,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 42,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 17,
+          "nodes_a": 263047,
+          "nodes_b": 248262
+        }
+      ]
+    },
+    {
+      "pair_idx": 10,
+      "opening_rfn": "s49,s121,2,s66,1,s225,s361/s28,1,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,1,c5,c3,2/4,c7,2,s120/8/8/8/8/8/8/T42,2,C2,2,T6,1/3,C4,C6,C8,2/T72,1,C4b,C16,C36,C64,T20,1/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,2,P91[1.4.9.16.25.36],1,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 21,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 45,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 19,
+          "nodes_a": 279556,
+          "nodes_b": 295194
+        },
+        {
+          "game_idx": 22,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 215197,
+          "nodes_b": 213942
+        }
+      ]
+    },
+    {
+      "pair_idx": 11,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/1,t30,c81,c49,c25,1,t56,t90/2,c9,c7,c9b,c3,2/1,t12,1,c5,4/8/8/6,s120,1/8/8/8/5,T20,2/1,S289,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,S45,S15/1,S169,2,T81,1,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 23,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 43,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 16,
+          "nodes_a": 246798,
+          "nodes_b": 246067
+        },
+        {
+          "game_idx": 24,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 41,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 16,
+          "nodes_a": 229657,
+          "nodes_b": 230763
+        }
+      ]
+    },
+    {
+      "pair_idx": 12,
+      "opening_rfn": "s49,2,s28,2,s225,s361/1,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/s121,1,c9,c7,c5,c3,2/7,s120/8/8/8/8/8/8/4,C4,1,T6,1/2,C2,1,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,1/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,S45,S15/S289,S169,2,T81,1,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 25,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 26,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 10,
+          "moves_b": 10,
+          "nodes_a": 147675,
+          "nodes_b": 131942
+        },
+        {
+          "game_idx": 26,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 27,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 10,
+          "moves_b": 11,
+          "nodes_a": 147689,
+          "nodes_b": 148633
+        }
+      ]
+    },
+    {
+      "pair_idx": 13,
+      "opening_rfn": "s49,s121,3,t56,1,s361/s28,s66,t16,t36,t64,t100,s120,1/1,t30,c81,c49,c25,c9b,p190[16.25.36.49.64],t90/2,c9,c7,c5,c3,1,s225/t12,7/8/8/8/8/8/8/6,T6,1/P91[1.4.9.16.25.36],1,C2,C4,C6,C8,S25,1/T72,T42,1,C16,C36,C64,T20,1/S153,C4b,T81,T49,T25,T9,S45,S15/S289,S169,4,S81,1 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 27,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 58,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 25,
+          "moves_b": 25,
+          "nodes_a": 393445,
+          "nodes_b": 377932
+        },
+        {
+          "game_idx": 28,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 14,
+          "nodes_a": 196838,
+          "nodes_b": 197465
+        }
+      ]
+    },
+    {
+      "pair_idx": 14,
+      "opening_rfn": "s49,s121,1,s225,s66,2,t56/s28,1,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,s361,1/8/8/8/8/8/7,T20/8/6,S15,1/2,C2,C4,C6,C8,S25,1/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,1/S289,S169,4,S81,1 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 29,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 45,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 18,
+          "nodes_a": 279977,
+          "nodes_b": 278788
+        },
+        {
+          "game_idx": 30,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 15,
+          "nodes_a": 199823,
+          "nodes_b": 213880
+        }
+      ]
+    },
+    {
+      "pair_idx": 15,
+      "opening_rfn": "s49,1,t64,3,s225,s361/s28,s66,t16,t36,s121,1,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,t100,1/8/8/8/8/8/T42,7/8/1,T72,6/2,C2,C4,C6,C8,2/2,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 31,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 46,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 20,
+          "nodes_a": 297381,
+          "nodes_b": 295639
+        },
+        {
+          "game_idx": 32,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 47,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 21,
+          "nodes_a": 297255,
+          "nodes_b": 312369
+        }
+      ]
+    },
+    {
+      "pair_idx": 16,
+      "opening_rfn": "s49,s121,2,s66,2,s361/s28,1,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,1,t56,t90/2,c9,c7,c5,c3,c9b,s225/5,s120,2/8/8/8/8/8/3,S15,4/T42,7/2,C2,C4,C6,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,2,T49,T25,T9,S45,1/S289,S169,1,P91[1.4.9.16.25.36],T81,1,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 33,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 38,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 15,
+          "nodes_a": 213225,
+          "nodes_b": 214619
+        },
+        {
+          "game_idx": 34,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 36,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 13,
+          "nodes_a": 197340,
+          "nodes_b": 182180
+        }
+      ]
+    },
+    {
+      "pair_idx": 17,
+      "opening_rfn": "s49,2,s28,p190[16.25.36.49.64],1,s225,s361/1,s66,t16,t36,t64,t100,s120,1/t12,1,c81,c49,c25,c9b,t56,t90/s121,1,c9,c7,c5,c3,2/1,t30,6/8/8/8/8/8/8/5,C6,2/2,C2,C4,1,C8,2/T72,1,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,1,S15/S289,S169,T42,S45,1,T20,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 35,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 46,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 19,
+          "nodes_a": 295195,
+          "nodes_b": 279838
+        },
+        {
+          "game_idx": 36,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 14,
+          "nodes_a": 196896,
+          "nodes_b": 197547
+        }
+      ]
+    },
+    {
+      "pair_idx": 18,
+      "opening_rfn": "s49,3,s121,1,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,1,c49,c25,c9b,t56,t90/1,c81,c9,c7,c5,3/4,c3,3/8/8/8/8/8/8/6,S15,1/P91[1.4.9.16.25.36],1,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,S45,1/S289,S169,4,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 37,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 40,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 17,
+          "nodes_a": 245966,
+          "nodes_b": 246568
+        },
+        {
+          "game_idx": 38,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 49,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 21,
+          "nodes_a": 314873,
+          "nodes_b": 312292
+        }
+      ]
+    },
+    {
+      "pair_idx": 19,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/1,t30,c81,c49,c25,c9b,1,t90/2,c9,1,c5,c3,2/1,t12,2,c7,2,t56/8/8/8/8/8/8/1,T72,1,C6,1,S45,C8,1/2,C2,C4,4/1,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,1,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 39,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 65,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 29,
+          "moves_b": 29,
+          "nodes_a": 443303,
+          "nodes_b": 459053
+        },
+        {
+          "game_idx": 40,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 38,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 15,
+          "nodes_a": 230331,
+          "nodes_b": 229643
+        }
+      ]
+    },
+    {
+      "pair_idx": 20,
+      "opening_rfn": "s49,s121,2,t16,t56,s225,s361/s28,s66,1,t36,t64,t100,1,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,2/6,s120,1/8/8/8/8/8/8/1,T72,6/2,C2,C4,C6,C8,2/1,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,S81,T25,T9,S45,S15/S289,S169,3,T49,1,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 41,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 51,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 23,
+          "moves_b": 22,
+          "nodes_a": 344935,
+          "nodes_b": 329644
+        },
+        {
+          "game_idx": 42,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 39,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 17,
+          "nodes_a": 230853,
+          "nodes_b": 246360
+        }
+      ]
+    },
+    {
+      "pair_idx": 21,
+      "opening_rfn": "s49,s121,p190[16.25.36.49.64],3,s225,s361/s28,s66,t16,t36,t64,t100,s120,1/t12,1,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/2,t30,5/8/8/8/8/8/8/8/1,T81,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,1,S15/S289,S169,1,S45,2,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 43,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 87,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 40,
+          "moves_b": 40,
+          "nodes_a": 623922,
+          "nodes_b": 639273
+        },
+        {
+          "game_idx": 44,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 45,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 19,
+          "nodes_a": 295184,
+          "nodes_b": 279427
+        }
+      ]
+    },
+    {
+      "pair_idx": 22,
+      "opening_rfn": "s49,s121,p190[16.25.36.49.64],3,s225,s361/s28,s66,t16,t36,t64,t100,s120,1/t12,t30,c81,c49,c25,c9b,1,t90/3,c7,c5,c3,2/3,c9,1,t56,2/8/8/8/8/8/8/2,C4,5/1,T81,C2,1,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/1,P91[1.4.9.16.25.36],2,T25,T9,S45,S15/S289,S169,1,S153,1,T49,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 45,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 47,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 19,
+          "nodes_a": 296176,
+          "nodes_b": 295233
+        },
+        {
+          "game_idx": 46,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 48,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 20,
+          "nodes_a": 295992,
+          "nodes_b": 311608
+        }
+      ]
+    },
+    {
+      "pair_idx": 23,
+      "opening_rfn": "1,s121,3,t36,s225,s361/s28,s66,t16,s49,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,1/2,c9,c7,1,c3,2/t30,2,c5,3,t90/8/8/8/8/8/8/P91[1.4.9.16.25.36],4,T20,T6,1/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,2/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 47,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 47,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 18,
+          "nodes_a": 279370,
+          "nodes_b": 264122
+        },
+        {
+          "game_idx": 48,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 59,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 25,
+          "nodes_a": 377073,
+          "nodes_b": 377858
+        }
+      ]
+    },
+    {
+      "pair_idx": 24,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,1,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,1/2,c9,c7,c5,c3,2/5,t90,2/5,t100,2/8/8/8/8/8/8/2,C2,C4,C6,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T42,1,T9,S45,1/S289,S169,T25,1,S15,T49,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 49,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 54,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 23,
+          "moves_b": 23,
+          "nodes_a": 360696,
+          "nodes_b": 345209
+        },
+        {
+          "game_idx": 50,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 39,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 16,
+          "nodes_a": 229634,
+          "nodes_b": 230296
+        }
+      ]
+    },
+    {
+      "pair_idx": 25,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/3,c7,c5,c3,2/8/8/3,c9,4/8/8/8/8/8/2,C2,C4,C6,C8,T9,1/T72,T42,C4b,C16,1,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,C36,S45,S15/S289,S169,1,S81,3,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 51,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 43,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 18,
+          "nodes_a": 279364,
+          "nodes_b": 264247
+        },
+        {
+          "game_idx": 52,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 51,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 23,
+          "nodes_a": 344392,
+          "nodes_b": 345489
+        }
+      ]
+    },
+    {
+      "pair_idx": 26,
+      "opening_rfn": "s49,s121,1,s225,3,s361/s28,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/t30,6,s120/8/8/8/8/8/8/7,S45/1,S289,C2,C4,C6,C8,T9,1/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,2,S15/1,S169,4,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 53,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 35,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 12,
+          "nodes_a": 181201,
+          "nodes_b": 180500
+        },
+        {
+          "game_idx": 54,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 180483,
+          "nodes_b": 181529
+        }
+      ]
+    },
+    {
+      "pair_idx": 27,
+      "opening_rfn": "s49,s121,t30,3,s225,s361/s28,1,t16,t36,t64,1,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,2/2,c9,c7,c5,c3,t100,1/s66,5,t90,t56/8/8/8/8/8/8/1,T42,2,C4,2,T6/2,C2,1,C6,C8,2/T72,1,C4b,C16,C36,C64,T20,1/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 55,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 42,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 16,
+          "nodes_a": 246001,
+          "nodes_b": 230511
+        },
+        {
+          "game_idx": 56,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 34,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 12,
+          "nodes_a": 164839,
+          "nodes_b": 180475
+        }
+      ]
+    },
+    {
+      "pair_idx": 28,
+      "opening_rfn": "s49,s121,1,s120,2,s225,s361/s28,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,3/t30,5,c3,1/8/8/8/S153,7/8/8/8/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/1,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 57,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 43,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 18,
+          "nodes_a": 262982,
+          "nodes_b": 278824
+        },
+        {
+          "game_idx": 58,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 93,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 43,
+          "moves_b": 43,
+          "nodes_a": 673882,
+          "nodes_b": 672617
+        }
+      ]
+    },
+    {
+      "pair_idx": 29,
+      "opening_rfn": "s49,s121,4,s225,1/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,1,c5,c3,s361,1/4,c7,3/8/8/8/8/8/8/5,S45,2/2,C2,C4,C6,C8,C64,1/T72,T42,C4b,C16,C36,1,T20,T6/1,P91[1.4.9.16.25.36],T81,T49,T25,T9,2/S289,S169,1,S153,S15,1,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 59,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 38,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 229601,
+          "nodes_b": 213958
+        },
+        {
+          "game_idx": 60,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 15,
+          "nodes_a": 213224,
+          "nodes_b": 213837
+        }
+      ]
+    },
+    {
+      "pair_idx": 30,
+      "opening_rfn": "s49,s121,1,t100,2,s225,1/s28,s66,t16,t36,t64,c25,s120,1/t12,t30,c81,c49,1,c9b,t56,t90/2,c9,c7,c5,c3,s361,1/6,p190[16.25.36.49.64],1/8/8/8/8/8/5,C8,2/2,T42,5/1,S289,C2,C4,C6,3/T72,1,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/1,S169,4,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 61,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 45,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 18,
+          "nodes_a": 279767,
+          "nodes_b": 278853
+        },
+        {
+          "game_idx": 62,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 15,
+          "nodes_a": 213263,
+          "nodes_b": 214226
+        }
+      ]
+    },
+    {
+      "pair_idx": 31,
+      "opening_rfn": "s49,s121,3,t36,s225,s361/s28,s66,t16,1,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/3,c7,c5,3/3,c9,c3,3/8/8/8/8/8/8/4,T6,2,S15/S169,1,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,1/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,1/S289,2,S81,3,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 63,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 80,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 35,
+          "moves_b": 35,
+          "nodes_a": 542457,
+          "nodes_b": 541518
+        },
+        {
+          "game_idx": 64,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 49,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 20,
+          "nodes_a": 295183,
+          "nodes_b": 295836
+        }
+      ]
+    },
+    {
+      "pair_idx": 32,
+      "opening_rfn": "1,s121,1,s28,p190[16.25.36.49.64],1,s225,s361/1,s66,t16,t36,t64,t100,s120,1/1,t30,c81,c49,c25,c9b,t56,t90/1,s49,c9,c7,c5,c3,2/t12,7/8/8/8/8/8/4,S153,3/P91[1.4.9.16.25.36],1,T42,2,T20,2/2,C2,C4,C6,C8,2/T72,1,C4b,C16,C36,C64,1,T6/2,T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 65,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 45,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 18,
+          "nodes_a": 263027,
+          "nodes_b": 278784
+        },
+        {
+          "game_idx": 66,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 29,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 10,
+          "moves_b": 10,
+          "nodes_a": 147694,
+          "nodes_b": 132021
+        }
+      ]
+    },
+    {
+      "pair_idx": 33,
+      "opening_rfn": "s49,s121,2,t16,p190[16.25.36.49.64],s225,s361/s28,s66,1,t36,t64,t100,s120,1/t12,t30,1,c49,c25,c9b,t56,1/1,c81,c9,c7,c5,3/4,c3,1,t90,1/8/8/8/8/8/8/4,C8,3/2,C2,C4,C6,2,T9/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,1,S45,S15/S289,S169,2,T81,1,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 67,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 52,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 21,
+          "nodes_a": 327954,
+          "nodes_b": 312396
+        },
+        {
+          "game_idx": 68,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 69,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 29,
+          "moves_b": 30,
+          "nodes_a": 459031,
+          "nodes_b": 459828
+        }
+      ]
+    },
+    {
+      "pair_idx": 34,
+      "opening_rfn": "2,t64,3,s225,s361/s28,s66,t16,t36,1,t100,1,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,1/s121,s49,c9,c7,c5,c3,2/6,t90,s120/8/8/8/8/8/8/1,C2,1,C6,C4,3/5,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,2,T49,T25,T9,S45,S15/S289,S169,1,P91[1.4.9.16.25.36],T81,1,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 69,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 36,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 13,
+          "nodes_a": 181622,
+          "nodes_b": 180815
+        },
+        {
+          "game_idx": 70,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 165636,
+          "nodes_b": 181045
+        }
+      ]
+    },
+    {
+      "pair_idx": 35,
+      "opening_rfn": "s49,3,t16,t56,s225,s361/s28,s66,1,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/s121,1,c9,c7,c5,c3,2/8/8/8/8/8/8/8/T42,C2,4,S15,1/3,C4,C6,C8,T9,1/T72,1,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,1,S45,1/S289,S169,4,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 71,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 52,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 23,
+          "nodes_a": 344322,
+          "nodes_b": 345048
+        },
+        {
+          "game_idx": 72,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 41,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 17,
+          "nodes_a": 262400,
+          "nodes_b": 247012
+        }
+      ]
+    },
+    {
+      "pair_idx": 36,
+      "opening_rfn": "s49,s121,t30,1,t16,1,s225,s361/s28,s66,1,t36,t64,1,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,t100,1/5,t56,2/8/8/8/8/8/8/1,C2,3,T20,2/3,C4,C6,C8,1,S81/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,3,S169,2,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 73,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 52,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 22,
+          "nodes_a": 344326,
+          "nodes_b": 328542
+        },
+        {
+          "game_idx": 74,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 41,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 17,
+          "nodes_a": 246026,
+          "nodes_b": 246614
+        }
+      ]
+    },
+    {
+      "pair_idx": 37,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,1/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/8/6,p190[16.25.36.49.64],1/8/8/8/8/5,T20,2/8/2,C2,C4,C6,3/T72,T42,C4b,C16,C36,C64,C8,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 75,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 52,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 23,
+          "moves_b": 23,
+          "nodes_a": 348052,
+          "nodes_b": 344994
+        },
+        {
+          "game_idx": 76,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 44,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 19,
+          "nodes_a": 279516,
+          "nodes_b": 295154
+        }
+      ]
+    },
+    {
+      "pair_idx": 38,
+      "opening_rfn": "1,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/1,s49,c9,c7,c5,3/4,c3,t56,2/8/8/8/8/8/8/T72,4,T6,2/2,C2,C4,C6,C8,S25,1/1,T42,C4b,C16,C36,C64,T20,1/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,1 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 77,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 59,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 26,
+          "moves_b": 26,
+          "nodes_a": 394595,
+          "nodes_b": 409896
+        },
+        {
+          "game_idx": 78,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 57,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 25,
+          "moves_b": 25,
+          "nodes_a": 393475,
+          "nodes_b": 378065
+        }
+      ]
+    },
+    {
+      "pair_idx": 39,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,1,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,1,t56,t90/2,c9,c7,c5,1,c9b,1/2,s66,1,c3,3/8/8/8/8/8/8/T42,2,S169,4/2,C2,C4,C6,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,5,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 79,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 40,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 17,
+          "nodes_a": 262398,
+          "nodes_b": 246981
+        },
+        {
+          "game_idx": 80,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 32,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 13,
+          "nodes_a": 181338,
+          "nodes_b": 196861
+        }
+      ]
+    },
+    {
+      "pair_idx": 40,
+      "opening_rfn": "s49,1,t64,1,p190[16.25.36.49.64],1,s225,s361/s28,s66,t16,t36,1,t100,s120,1/t12,t30,c81,c49,c25,c9b,t56,t90/s121,1,c9,c7,c5,3/4,c3,3/8/8/8/8/8/2,S45,5/1,T72,6/2,C2,C4,C6,C8,C64,1/1,T42,C4b,C16,C36,1,T20,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,1,S15/S289,S169,2,T81,1,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 81,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 32,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 11,
+          "moves_b": 12,
+          "nodes_a": 164063,
+          "nodes_b": 164764
+        },
+        {
+          "game_idx": 82,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 13,
+          "nodes_a": 196884,
+          "nodes_b": 181251
+        }
+      ]
+    },
+    {
+      "pair_idx": 41,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,2/t12,t30,c81,c49,c25,c9b,t56,1/2,c9,c7,c5,c3,2/5,s120,t90,1/8/6,p190[16.25.36.49.64],1/8/8/8/8/P91[1.4.9.16.25.36],T72,6/2,C2,C4,C6,C8,2/T81,T42,C4b,C16,C36,C64,T20,T6/S153,2,T49,T25,T9,S45,S15/S289,3,S169,1,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 83,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 32,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 12,
+          "nodes_a": 166033,
+          "nodes_b": 164864
+        },
+        {
+          "game_idx": 84,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 56,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 24,
+          "nodes_a": 361349,
+          "nodes_b": 362045
+        }
+      ]
+    },
+    {
+      "pair_idx": 42,
+      "opening_rfn": "s49,s121,t30,1,s66,1,s225,s361/s28,1,t16,t36,t64,t100,1,p190[16.25.36.49.64]/2,c81,c49,c25,c9b,t56,t90/2,c9,1,c5,c3,2/1,t12,c7,4,s120/8/8/8/8/8/8/6,T20,T6/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,2/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,P91[1.4.9.16.25.36],3,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 85,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 45,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 17,
+          "nodes_a": 262904,
+          "nodes_b": 262446
+        },
+        {
+          "game_idx": 86,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 58,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 24,
+          "nodes_a": 361326,
+          "nodes_b": 362041
+        }
+      ]
+    },
+    {
+      "pair_idx": 43,
+      "opening_rfn": "s49,s121,1,t100,1,p190[16.25.36.49.64],s225,s361/s28,s66,t16,t36,t64,1,s120,1/t12,t30,c81,c49,c25,c9b,t56,t90/3,c7,c5,c3,2/3,c9,4/8/8/8/8/8/8/6,T6,1/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,1/S153,1,T81,1,T25,T9,S45,S15/S289,S169,1,P91[1.4.9.16.25.36],1,T49,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 87,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 36,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 229592,
+          "nodes_b": 213833
+        },
+        {
+          "game_idx": 88,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 29,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 11,
+          "moves_b": 12,
+          "nodes_a": 164083,
+          "nodes_b": 164658
+        }
+      ]
+    },
+    {
+      "pair_idx": 44,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/3,c7,1,c3,2/1,c9,t30,2,c5,2/8/8/8/8/8/8/2,T42,3,C8,1/2,C2,C4,C6,2,S81/T72,1,C4b,C16,C36,C64,T20,T6/S153,P90[4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,5,S25 w 0/0/0 0/1/1 2 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 89,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 39,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 16,
+          "nodes_a": 246903,
+          "nodes_b": 246052
+        },
+        {
+          "game_idx": 90,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 55,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 25,
+          "nodes_a": 377137,
+          "nodes_b": 378624
+        }
+      ]
+    },
+    {
+      "pair_idx": 45,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,1/t12,1,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,p190[16.25.36.49.64],1/t30,4,t56,2/8/8/8/8/T72,7/8/1,C2,6/3,C4,C6,C8,2/1,T42,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,1,P91[1.4.9.16.25.36],2,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 91,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 37,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 214003,
+          "nodes_b": 229668
+        },
+        {
+          "game_idx": 92,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 229652,
+          "nodes_b": 214153
+        }
+      ]
+    },
+    {
+      "pair_idx": 46,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/3,c7,c5,c3,2/t30,c9,6/8/8/8/8/8/8/4,C8,2,S45/2,C2,C4,C6,3/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,1,T25,T9,1,S15/S289,S169,3,T49,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 93,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 42,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 17,
+          "nodes_a": 246028,
+          "nodes_b": 246919
+        },
+        {
+          "game_idx": 94,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 49,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 20,
+          "nodes_a": 297704,
+          "nodes_b": 295742
+        }
+      ]
+    },
+    {
+      "pair_idx": 47,
+      "opening_rfn": "s49,s121,1,s225,3,s361/s28,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,2,t90/2,c9,c7,c5,c3,c9b,1/5,t56,1,s120/8/8/8/8/8/8/6,T20,1/2,C2,C4,C6,C8,T9,1/T72,T42,C4b,C16,C36,C64,T6,1/S153,P91[1.4.9.16.25.36],T81,T49,T25,2,S15/S289,S169,1,S45,2,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 95,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 37,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 197540,
+          "nodes_b": 198566
+        },
+        {
+          "game_idx": 96,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 42,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 16,
+          "nodes_a": 246573,
+          "nodes_b": 245988
+        }
+      ]
+    },
+    {
+      "pair_idx": 48,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t30,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/2,t36,c7,c5,c3,2/3,c9,4/8/8/8/8/S289,7/8/4,C4,3/2,C2,1,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/1,S169,3,T20,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 97,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 38,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Harmonic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 16,
+          "nodes_a": 229646,
+          "nodes_b": 230474
+        },
+        {
+          "game_idx": 98,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 198259,
+          "nodes_b": 197410
+        }
+      ]
+    },
+    {
+      "pair_idx": 49,
+      "opening_rfn": "s49,s121,t64,3,s225,1/s28,s66,t16,t36,1,t100,1,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,s361,1/1,t30,3,s120,t56,1/8/8/8/1,S153,6/8/8/T72,7/2,C2,C4,C6,C8,2/1,T42,C4b,C16,C36,C64,T20,T6/1,P91[1.4.9.16.25.36],1,T49,T25,T9,S45,S15/S289,S169,1,S81,T81,2,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 99,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 40,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 215641,
+          "nodes_b": 213962
+        },
+        {
+          "game_idx": 100,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 45,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 18,
+          "nodes_a": 262418,
+          "nodes_b": 263176
+        }
+      ]
+    },
+    {
+      "pair_idx": 50,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,1,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,2/6,t56,1/5,t100,2/8/8/8/8/8/6,T20,1/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 101,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 26,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 10,
+          "moves_b": 10,
+          "nodes_a": 146965,
+          "nodes_b": 131852
+        },
+        {
+          "game_idx": 102,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 15,
+          "nodes_a": 213247,
+          "nodes_b": 213729
+        }
+      ]
+    },
+    {
+      "pair_idx": 51,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,1,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,t100,1/7,t56/8/8/8/8/2,T72,5/8/4,C4,3/2,C2,1,C6,C8,2/1,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,1,T25,T9,S45,S15/S289,S169,3,T49,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 103,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 36,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 199949,
+          "nodes_b": 197706
+        },
+        {
+          "game_idx": 104,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 51,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 22,
+          "nodes_a": 314103,
+          "nodes_b": 328714
+        }
+      ]
+    },
+    {
+      "pair_idx": 52,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,1/2,c9,c7,c5,c3,2/2,t30,3,t90,s120/8/8/8/8/6,T20,1/8/8/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,1,P91[1.4.9.16.25.36],2,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 105,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 49,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 21,
+          "nodes_a": 328447,
+          "nodes_b": 327997
+        },
+        {
+          "game_idx": 106,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 16,
+          "nodes_a": 229665,
+          "nodes_b": 230176
+        }
+      ]
+    },
+    {
+      "pair_idx": 53,
+      "opening_rfn": "s49,s121,2,s66,t56,s225,s361/s28,1,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,2/2,c9,1,c5,c3,2/2,t30,1,c7,1,t90,1/8/8/8/8/P91[1.4.9.16.25.36],7/8/2,T42,C6,4/2,C2,C4,1,C8,2/T72,1,C4b,C16,C36,C64,1,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,3,T20,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 107,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 57,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 23,
+          "nodes_a": 361818,
+          "nodes_b": 360737
+        },
+        {
+          "game_idx": 108,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 51,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 21,
+          "nodes_a": 311594,
+          "nodes_b": 312464
+        }
+      ]
+    },
+    {
+      "pair_idx": 54,
+      "opening_rfn": "s49,3,s121,1,s225,s361/s28,s66,1,t36,t64,t100,s120,p190[16.25.36.49.64]/t16,t30,c81,c49,c25,2,t90/2,c9,c7,c5,c3,c9b,1/1,t12,5,t56/8/8/8/8/T42,7/8/3,C6,C4,3/2,C2,2,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,1/S289,S169,2,S15,1,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 109,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 40,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 229658,
+          "nodes_b": 213831
+        },
+        {
+          "game_idx": 110,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 96,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 43,
+          "moves_b": 43,
+          "nodes_a": 672571,
+          "nodes_b": 688424
+        }
+      ]
+    },
+    {
+      "pair_idx": 55,
+      "opening_rfn": "s49,5,s225,s361/s28,s66,t16,1,t64,t100,s120,p190[16.25.36.49.64]/t12,t36,c81,c49,c25,c9b,t56,t90/s121,1,c9,c7,c5,c3,2/1,t30,6/8/8/8/8/8/8/8/S169,1,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,1,T81,T49,T25,T9,1,S15/S289,2,S45,P91[1.4.9.16.25.36],T20,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 111,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 42,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 18,
+          "nodes_a": 262415,
+          "nodes_b": 263452
+        },
+        {
+          "game_idx": 112,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 229647,
+          "nodes_b": 214611
+        }
+      ]
+    },
+    {
+      "pair_idx": 56,
+      "opening_rfn": "s49,s121,t30,4,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/3,c7,c5,c3,1,s225/3,c9,4/8/8/8/8/8/8/4,C4,3/S169,1,C2,1,C6,C8,C64,S81/T72,T42,C4b,C16,C36,1,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,6,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 113,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 41,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 17,
+          "nodes_a": 246850,
+          "nodes_b": 249419
+        },
+        {
+          "game_idx": 114,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 213255,
+          "nodes_b": 197673
+        }
+      ]
+    },
+    {
+      "pair_idx": 57,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,c9b,p190[16.25.36.49.64]/t12,1,c81,c49,c25,1,t56,1/2,c9,c7,c5,c3,2/t30,4,s120,1,t90/8/8/8/8/8/8/1,C2,4,T20,T6/1,C4b,1,C4,C6,C8,2/T72,T42,1,C16,C36,C64,2/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 115,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 34,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 13,
+          "nodes_a": 196821,
+          "nodes_b": 181541
+        },
+        {
+          "game_idx": 116,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 49,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 21,
+          "nodes_a": 297723,
+          "nodes_b": 312397
+        }
+      ]
+    },
+    {
+      "pair_idx": 58,
+      "opening_rfn": "s49,s121,3,p190[16.25.36.49.64],s225,s361/s28,s66,t16,t36,t64,t100,s120,1/t12,t30,c81,c49,c25,c9b,1,t90/3,c7,c5,c3,1,t56/3,c9,4/8/8/8/8/8/8/T72,7/1,T81,C2,C4,C6,C8,2/1,T42,C4b,C16,C36,C64,T20,T6/S153,2,T49,P91[1.4.9.16.25.36],T9,S45,S15/S289,S169,T25,3,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 117,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 34,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 166064,
+          "nodes_b": 181113
+        },
+        {
+          "game_idx": 118,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 53,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 22,
+          "nodes_a": 331982,
+          "nodes_b": 328754
+        }
+      ]
+    },
+    {
+      "pair_idx": 59,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,1,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,1,c49,c25,c9b,t56,t90/1,c81,1,c7,c5,c3,2/2,s66,c9,4/8/8/8/8/8/8/1,S153,5,T6/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,1/1,P91[1.4.9.16.25.36],T81,T49,T25,T9,1,S15/S289,S169,1,S45,2,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 119,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 30,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 12,
+          "nodes_a": 180444,
+          "nodes_b": 165258
+        },
+        {
+          "game_idx": 120,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 27,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 10,
+          "moves_b": 11,
+          "nodes_a": 147692,
+          "nodes_b": 148363
+        }
+      ]
+    },
+    {
+      "pair_idx": 60,
+      "opening_rfn": "s49,s121,2,p190[16.25.36.49.64],1,s225,s361/s28,s66,t16,t36,2,t64,1/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,t100,1/7,s120/8/8/8/8/8/8/3,C2,3,T20/1,C4b,C16,C4,C6,C8,2/T72,T42,2,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,1,S15/S289,S169,1,S45,2,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 121,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 50,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 21,
+          "nodes_a": 311535,
+          "nodes_b": 312166
+        },
+        {
+          "game_idx": 122,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 57,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 24,
+          "nodes_a": 362447,
+          "nodes_b": 361582
+        }
+      ]
+    },
+    {
+      "pair_idx": 61,
+      "opening_rfn": "s49,s121,t30,3,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/2,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/1,t12,6/8/8/8/8/8/P91[1.4.9.16.25.36],7/4,C8,3/2,C2,C4,C6,3/T72,T42,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,1,S15/S289,S169,1,S45,2,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 123,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 52,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 22,
+          "nodes_a": 344352,
+          "nodes_b": 329026
+        },
+        {
+          "game_idx": 124,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 45,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 19,
+          "nodes_a": 264059,
+          "nodes_b": 279369
+        }
+      ]
+    },
+    {
+      "pair_idx": 62,
+      "opening_rfn": "s49,5,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/2,s121,c7,c5,c3,2/1,c9,5,t56/8/8/8/8/8/8/6,T20,1/S169,1,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,1,T9,1,S15/S289,1,T25,S45,2,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 125,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 50,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 22,
+          "nodes_a": 327893,
+          "nodes_b": 328522
+        },
+        {
+          "game_idx": 126,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 42,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 17,
+          "nodes_a": 263204,
+          "nodes_b": 262445
+        }
+      ]
+    },
+    {
+      "pair_idx": 63,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,1/2,c9,1,c5,c3,2/4,c7,1,t90,1/8/8/8/8/8/8/P90[4.9.16.25.36],S153,3,S45,2/3,C4,C6,C8,2/T72,C2,C4b,C16,C36,C64,T20,T6/2,T81,T49,T25,T9,1,S15/S289,S169,T42,3,S81,S25 b 0/0/0 0/1/1 7 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 127,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 50,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 21,
+          "nodes_a": 311512,
+          "nodes_b": 312733
+        },
+        {
+          "game_idx": 128,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 33,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 12,
+          "nodes_a": 180463,
+          "nodes_b": 164609
+        }
+      ]
+    },
+    {
+      "pair_idx": 64,
+      "opening_rfn": "s49,s121,1,s120,p190[16.25.36.49.64],1,s225,s361/s28,s66,t16,t36,t64,t100,2/2,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/1,t12,t30,5/8/8/8/8/7,S81/8/1,T42,6/2,C2,C4,C6,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,2,S25,3 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 129,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 59,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 26,
+          "moves_b": 25,
+          "nodes_a": 394246,
+          "nodes_b": 379369
+        },
+        {
+          "game_idx": 130,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 50,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 21,
+          "nodes_a": 312574,
+          "nodes_b": 327930
+        }
+      ]
+    },
+    {
+      "pair_idx": 65,
+      "opening_rfn": "s49,s121,1,s28,2,s225,s361/1,s66,t16,t36,t64,c25,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,1,c9b,t56,t100/2,c9,c7,c5,c3,2/7,t90/8/8/8/8/8/8/2,T72,4,T6/2,C2,C4,C6,C8,S25,1/1,T42,C4b,C16,C36,C64,T20,1/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,S45,S15/S289,S169,2,T81,1,S81,1 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 131,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 43,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 17,
+          "nodes_a": 246772,
+          "nodes_b": 262444
+        },
+        {
+          "game_idx": 132,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 31,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 11,
+          "moves_b": 11,
+          "nodes_a": 164053,
+          "nodes_b": 148189
+        }
+      ]
+    },
+    {
+      "pair_idx": 66,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/c81,t30,1,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/1,t12,6/8/8/8/8/8/8/8/1,T81,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,1,T20,T6/S153,P91[1.4.9.16.25.36],1,T49,C64,T9,S45,S15/S289,S169,T25,3,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 133,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 49,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 21,
+          "nodes_a": 328494,
+          "nodes_b": 327978
+        },
+        {
+          "game_idx": 134,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 44,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 19,
+          "nodes_a": 279242,
+          "nodes_b": 280653
+        }
+      ]
+    },
+    {
+      "pair_idx": 67,
+      "opening_rfn": "s49,s121,t64,1,s66,1,s225,s361/s28,1,t16,t36,1,t100,s120,p190[16.25.36.49.64]/1,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/3,t12,4/8/8/8/8/8/8/T72,7/2,C2,C4,C6,C8,2/1,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,1,T9,S45,S15/S289,S169,T25,3,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 135,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 48,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 20,
+          "nodes_a": 311564,
+          "nodes_b": 295986
+        },
+        {
+          "game_idx": 136,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 50,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 21,
+          "nodes_a": 312434,
+          "nodes_b": 327972
+        }
+      ]
+    },
+    {
+      "pair_idx": 68,
+      "opening_rfn": "s49,s121,1,t100,2,s225,s361/s28,s66,t16,t36,t64,1,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/8/8/8/8/8/8/8/T72,2,C6,4/2,C2,C4,1,C8,2/1,T42,C4b,C16,1,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,C36,S45,S15/S289,S169,1,T9,2,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 137,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 62,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 27,
+          "moves_b": 28,
+          "nodes_a": 426269,
+          "nodes_b": 427788
+        },
+        {
+          "game_idx": 138,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 52,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 23,
+          "moves_b": 22,
+          "nodes_a": 345057,
+          "nodes_b": 344351
+        }
+      ]
+    },
+    {
+      "pair_idx": 69,
+      "opening_rfn": "1,s121,1,s225,3,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,1,c9b,t56,t90/1,s49,c9,c25,c5,c3,2/2,c7,5/8/8/8/8/8/8/7,T20/2,C2,C4,C6,C8,2/T72,T49,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,1,T25,T9,1,S15/S289,S169,T42,S45,2,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 139,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 34,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 13,
+          "nodes_a": 196849,
+          "nodes_b": 180807
+        },
+        {
+          "game_idx": 140,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 27,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 9,
+          "moves_b": 10,
+          "nodes_a": 131332,
+          "nodes_b": 131801
+        }
+      ]
+    },
+    {
+      "pair_idx": 70,
+      "opening_rfn": "s49,s121,2,p190[16.25.36.49.64],1,s225,s361/s28,1,t16,t36,t64,t100,s120,1/1,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/s66,t12,6/8/8/8/8/8/8/8/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,1,P91[1.4.9.16.25.36],2,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 141,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 51,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 23,
+          "moves_b": 22,
+          "nodes_a": 345148,
+          "nodes_b": 344365
+        },
+        {
+          "game_idx": 142,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 16,
+          "nodes_a": 229628,
+          "nodes_b": 230753
+        }
+      ]
+    },
+    {
+      "pair_idx": 71,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,1,s120,p190[16.25.36.49.64]/1,t30,c81,c49,c25,c9b,t56,t90/2,c9,1,c5,1,t100,1/4,c7,1,c3,1/8/1,t12,6/8/8/1,P91[1.4.9.16.25.36],6/8/1,T42,1,C6,4/S169,1,C2,C4,1,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,5,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 143,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 68,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 29,
+          "moves_b": 29,
+          "nodes_a": 444183,
+          "nodes_b": 443178
+        },
+        {
+          "game_idx": 144,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 180479,
+          "nodes_b": 181270
+        }
+      ]
+    },
+    {
+      "pair_idx": 72,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,1,c5,c3,2/2,c7,5/8/8/8/8/S169,7/8/5,C6,S15,1/2,C2,C4,1,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,1/S289,5,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 145,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 59,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 26,
+          "moves_b": 26,
+          "nodes_a": 394166,
+          "nodes_b": 395827
+        },
+        {
+          "game_idx": 146,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 48,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 20,
+          "nodes_a": 312710,
+          "nodes_b": 311610
+        }
+      ]
+    },
+    {
+      "pair_idx": 73,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,c49,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,1,c25,c9b,t56,t90/1,t16,c9,c7,c5,c3,2/2,t30,5/8/8/8/8/8/8/2,P91[1.4.9.16.25.36],2,C6,2/2,C2,C4,C16,C8,2/T72,T42,C4b,1,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 147,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 36,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 229633,
+          "nodes_b": 214065
+        },
+        {
+          "game_idx": 148,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 15,
+          "nodes_a": 213270,
+          "nodes_b": 214561
+        }
+      ]
+    },
+    {
+      "pair_idx": 74,
+      "opening_rfn": "s49,s121,4,s225,1/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/3,c7,c5,c3,s361,1/1,t30,1,c9,4/8/8/8/8/8/8/8/1,T81,C2,C4,C6,C8,2/T72,T42,C4b,T9,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,1,S45,S15/S289,S169,1,C16,2,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 149,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 59,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 26,
+          "moves_b": 26,
+          "nodes_a": 394318,
+          "nodes_b": 395734
+        },
+        {
+          "game_idx": 150,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 51,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 22,
+          "nodes_a": 330379,
+          "nodes_b": 328583
+        }
+      ]
+    },
+    {
+      "pair_idx": 75,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,c81,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,1,c49,c25,1,t56,t90/2,c9,c7,c5,c3,c9b,1/8/8/8/1,s66,6/8/8/8/1,T72,2,C4,2,S45/2,C2,S15,C6,C8,2/1,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,2/S289,S169,4,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 151,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 55,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 23,
+          "moves_b": 23,
+          "nodes_a": 345149,
+          "nodes_b": 360766
+        },
+        {
+          "game_idx": 152,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 36,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 13,
+          "nodes_a": 197611,
+          "nodes_b": 196883
+        }
+      ]
+    },
+    {
+      "pair_idx": 76,
+      "opening_rfn": "s49,3,s121,1,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/3,c7,c5,c3,2/3,c9,2,t56,1/8/8/8/8/8/8/1,T42,C4,C6,4/2,C2,2,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 153,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 67,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 31,
+          "moves_b": 30,
+          "nodes_a": 476083,
+          "nodes_b": 475475
+        },
+        {
+          "game_idx": 154,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 33,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 14,
+          "nodes_a": 196841,
+          "nodes_b": 197736
+        }
+      ]
+    },
+    {
+      "pair_idx": 77,
+      "opening_rfn": "s49,s121,3,p190[16.25.36.49.64],s225,s361/s28,1,t16,t36,t64,t100,s120,1/t12,t30,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,2/s66,6,t56/8/8/8/8/8/8/1,T42,3,T20,2/2,C2,C4,C6,C8,2/T72,1,C4b,C16,C36,C64,1,T6/S153,2,T49,T25,T9,S45,S15/S289,S169,1,P91[1.4.9.16.25.36],T81,1,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 155,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 28,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 10,
+          "moves_b": 11,
+          "nodes_a": 147682,
+          "nodes_b": 148399
+        },
+        {
+          "game_idx": 156,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 213255,
+          "nodes_b": 197546
+        }
+      ]
+    },
+    {
+      "pair_idx": 78,
+      "opening_rfn": "s49,s121,1,s28,p190[16.25.36.49.64],1,s225,s361/2,t16,t36,t64,t100,s120,1/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/s66,7/8/8/8/8/T42,7/8/2,C4,5/P91[1.4.9.16.25.36],1,C2,1,C6,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 157,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 40,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 17,
+          "nodes_a": 246058,
+          "nodes_b": 247402
+        },
+        {
+          "game_idx": 158,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 213255,
+          "nodes_b": 197420
+        }
+      ]
+    },
+    {
+      "pair_idx": 79,
+      "opening_rfn": "s49,s121,1,s28,2,s225,s361/2,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,1,c49,c25,c9b,t56,t90/1,c81,c9,c7,1,c3,2/s66,2,c5,4/8/8/8/8/8/4,T20,3/1,T72,1,C2,4/3,C4,C6,C8,2/1,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 159,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 34,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 180453,
+          "nodes_b": 181372
+        },
+        {
+          "game_idx": 160,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 55,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 23,
+          "moves_b": 23,
+          "nodes_a": 360751,
+          "nodes_b": 345453
+        }
+      ]
+    },
+    {
+      "pair_idx": 80,
+      "opening_rfn": "1,s121,4,s225,s361/s28,s66,t16,t36,t64,1,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,t90/1,s49,c9,c7,c5,c3,t100,1/2,t30,5/8/8/8/8/8/8/8/2,C2,C4,C6,C8,1,S81/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,S169,T9,S45,S15/S289,1,T25,4,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 161,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 48,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 21,
+          "nodes_a": 327955,
+          "nodes_b": 312760
+        },
+        {
+          "game_idx": 162,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 23,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 8,
+          "moves_b": 9,
+          "nodes_a": 114910,
+          "nodes_b": 115381
+        }
+      ]
+    },
+    {
+      "pair_idx": 81,
+      "opening_rfn": "s49,s121,1,s225,2,t90,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,1,c81,c49,c25,c9b,t56,1/2,c9,c7,c5,c3,2/t30,7/8/8/8/8/8/8/8/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/2,T81,T49,T25,T9,S45,S15/S289,S169,P91[1.4.9.16.25.36],S153,1,T20,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 163,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 37,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 15,
+          "nodes_a": 230326,
+          "nodes_b": 229653
+        },
+        {
+          "game_idx": 164,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 31,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 180489,
+          "nodes_b": 180950
+        }
+      ]
+    },
+    {
+      "pair_idx": 82,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,3/4,c3,s120,t56,1/8/8/8/8/7,T20/8/5,C6,2/2,C2,C4,1,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 6 6 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 165,
+          "a_is_white": true,
+          "opening_plies": 6,
+          "total_plies": 30,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 12,
+          "nodes_a": 180466,
+          "nodes_b": 164763
+        },
+        {
+          "game_idx": 166,
+          "a_is_white": false,
+          "opening_plies": 6,
+          "total_plies": 59,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 26,
+          "moves_b": 27,
+          "nodes_a": 409896,
+          "nodes_b": 410697
+        }
+      ]
+    },
+    {
+      "pair_idx": 83,
+      "opening_rfn": "s49,s121,1,s28,2,s225,s361/1,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,2,c49,c25,c9b,t56,t90/1,c81,c9,c7,c5,c3,2/2,t30,5/8/8/8/8/8/8/T42,7/2,C2,C4,C6,C8,C64,1/T72,1,C4b,C16,C36,1,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 167,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 30,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 11,
+          "moves_b": 12,
+          "nodes_a": 164065,
+          "nodes_b": 164768
+        },
+        {
+          "game_idx": 168,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 216905,
+          "nodes_b": 213933
+        }
+      ]
+    },
+    {
+      "pair_idx": 84,
+      "opening_rfn": "s49,s121,4,s225,s361/1,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/3,c7,c5,3/1,s28,1,c9,4/7,c3/8/8/8/8/8/2,C4,3,C8,1/2,C2,1,C6,3/T72,T42,C4b,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 169,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 39,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 15,
+          "nodes_a": 230376,
+          "nodes_b": 229657
+        },
+        {
+          "game_idx": 170,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 38,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 213814,
+          "nodes_b": 229625
+        }
+      ]
+    },
+    {
+      "pair_idx": 85,
+      "opening_rfn": "s49,1,t64,1,s121,1,s225,s361/s28,s66,t16,t36,1,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,1,c3,2/5,c5,2/8/8/8/8/8/8/3,S15,4/1,C4b,C2,C4,C6,C8,2/T72,2,C16,C36,C64,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,1/S289,S169,T42,3,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 171,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 52,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 22,
+          "moves_b": 23,
+          "nodes_a": 344290,
+          "nodes_b": 345068
+        },
+        {
+          "game_idx": 172,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 45,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 19,
+          "nodes_a": 295177,
+          "nodes_b": 279444
+        }
+      ]
+    },
+    {
+      "pair_idx": 86,
+      "opening_rfn": "s49,s121,1,s225,3,s361/3,t36,t64,t100,s120,1/t12,t30,c81,c49,c25,c9b,t56,t90/1,t16,c9,c7,c5,c3,2/s66,s28,4,p190[16.25.36.49.64],1/8/8/8/8/8/3,T20,4/2,T42,5/1,C4b,C2,C4,C6,C8,2/T72,2,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,S45,S15/S289,S169,2,T81,1,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 173,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 40,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 214984,
+          "nodes_b": 213618
+        },
+        {
+          "game_idx": 174,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 46,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 18,
+          "nodes_a": 263117,
+          "nodes_b": 278771
+        }
+      ]
+    },
+    {
+      "pair_idx": 87,
+      "opening_rfn": "1,s121,4,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/2,c9,1,c5,c3,2/2,c7,5/3,s49,4/8/8/8/8/8/3,C2,3,T6/2,C16,C4,C6,C8,2/T72,T42,C4b,P91[1.4.9.16.25.36],C36,C64,T20,1/S153,1,T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "WW",
+      "pair_score_a": 1.0,
+      "results": [
+        {
+          "game_idx": 175,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 61,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 26,
+          "moves_b": 26,
+          "nodes_a": 394063,
+          "nodes_b": 395234
+        },
+        {
+          "game_idx": 176,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 36,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 13,
+          "nodes_a": 198151,
+          "nodes_b": 196863
+        }
+      ]
+    },
+    {
+      "pair_idx": 88,
+      "opening_rfn": "s49,s121,t30,3,s225,s361/1,s66,t16,t36,t64,t100,1,p190[16.25.36.49.64]/t12,2,c49,c25,c9b,t56,t90/1,c81,c9,c7,c5,c3,2/1,s28,6/4,s120,3/8/6,T20,1/8/8/8/8/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,1,T81,T49,T25,T9,1,S15/S289,S169,1,S45,P91[1.4.9.16.25.36],1,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 177,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 44,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 17,
+          "nodes_a": 262380,
+          "nodes_b": 247232
+        },
+        {
+          "game_idx": 178,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 29,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 9,
+          "moves_b": 10,
+          "nodes_a": 131325,
+          "nodes_b": 131789
+        }
+      ]
+    },
+    {
+      "pair_idx": 89,
+      "opening_rfn": "s49,s121,1,s225,3,s361/s28,s66,t16,t36,t64,t100,s120,1/1,t30,c81,c49,c25,c9b,t56,1/2,c9,c7,c5,c3,p190[16.25.36.49.64],1/1,t12,5,t90/8/8/8/8/8/8/2,T42,C6,2,T20,1/2,C2,C4,1,C8,2/T72,1,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 179,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 24,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 7,
+          "moves_b": 8,
+          "nodes_a": 98525,
+          "nodes_b": 99176
+        },
+        {
+          "game_idx": 180,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 31,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 11,
+          "moves_b": 11,
+          "nodes_a": 164083,
+          "nodes_b": 148229
+        }
+      ]
+    },
+    {
+      "pair_idx": 90,
+      "opening_rfn": "1,s121,s49,t100,2,s225,s361/s28,s66,t16,t36,t64,1,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,1,t90/3,c7,c5,c3,2/3,c9,2,t56,1/8/8/8/8/8/8/T72,2,C6,1,S45,2/1,C4b,C2,C4,1,C8,2/1,T42,1,C16,C36,1,T20,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,C64,S15/S289,S169,4,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 181,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 40,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 15,
+          "nodes_a": 229624,
+          "nodes_b": 214282
+        },
+        {
+          "game_idx": 182,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 47,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 19,
+          "nodes_a": 264459,
+          "nodes_b": 279501
+        }
+      ]
+    },
+    {
+      "pair_idx": 91,
+      "opening_rfn": "s49,2,t100,t16,1,s225,s361/s28,2,t36,t64,1,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,t90/s121,1,c9,c7,c5,c3,2/2,s66,5/8/8/8/8/T72,7/8/1,C2,3,T20,1,T6/3,C4,C6,C8,2/1,T42,C4b,C16,C36,C64,2/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 183,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 36,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 14,
+          "nodes_a": 181785,
+          "nodes_b": 197235
+        },
+        {
+          "game_idx": 184,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 48,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 20,
+          "moves_b": 19,
+          "nodes_a": 296196,
+          "nodes_b": 295181
+        }
+      ]
+    },
+    {
+      "pair_idx": 92,
+      "opening_rfn": "s49,5,s225,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,c9b,t56,1/s121,1,c9,2,c3,2/4,c7,c5,t90,1/8/8/8/8/8/4,C6,3/8/2,C2,C4,C16,C8,2/T72,T42,C4b,1,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],1,T49,T25,T9,S45,S15/S289,S169,2,T81,T20,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 185,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 36,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 14,
+          "nodes_a": 182370,
+          "nodes_b": 197731
+        },
+        {
+          "game_idx": 186,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 57,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 24,
+          "nodes_a": 363251,
+          "nodes_b": 361516
+        }
+      ]
+    },
+    {
+      "pair_idx": 93,
+      "opening_rfn": "s49,s121,1,s28,1,p190[16.25.36.49.64],s225,s361/1,s66,t16,t36,t64,t100,s120,1/t12,1,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/8/8/2,t30,5/8/8/8/8/1,C2,6/P91[1.4.9.16.25.36],2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,S45,S15/S289,3,S169,1,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 187,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 38,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 15,
+          "nodes_a": 210347,
+          "nodes_b": 214019
+        },
+        {
+          "game_idx": 188,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 43,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 17,
+          "moves_b": 17,
+          "nodes_a": 262426,
+          "nodes_b": 246757
+        }
+      ]
+    },
+    {
+      "pair_idx": 94,
+      "opening_rfn": "s49,s121,1,t100,1,t36,s225,s361/s28,s66,t16,c81,t64,1,s120,1/t12,t30,1,c49,c25,c9b,t56,t90/2,c9,1,c5,c3,p190[16.25.36.49.64],1/2,c7,5/8/8/8/8/8/6,T9,1/5,C6,2/2,C2,C4,1,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,1,T81,T49,T25,1,S45,S15/S289,S169,1,P91[1.4.9.16.25.36],1,T20,S81,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 189,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 39,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 15,
+          "moves_b": 14,
+          "nodes_a": 213753,
+          "nodes_b": 213277
+        },
+        {
+          "game_idx": 190,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 37,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 13,
+          "moves_b": 14,
+          "nodes_a": 196867,
+          "nodes_b": 197469
+        }
+      ]
+    },
+    {
+      "pair_idx": 95,
+      "opening_rfn": "s49,3,s121,1,s225,s361/s28,s66,t16,t36,t64,t100,s120,1/t12,t30,c81,c49,c25,c9b,1,t90/2,c9,c7,c5,c3,2/6,p190[16.25.36.49.64],1/1,t56,6/8/8/8/8/8/1,T72,P91[1.4.9.16.25.36],3,S15,T6/2,C2,C4,C6,C8,2/1,T42,C4b,C16,C36,C64,T20,1/S153,1,T81,T49,T25,T9,S45,1/S289,S169,1,S81,3,S25 w 0/0/0 0/0/0 10 10 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 191,
+          "a_is_white": true,
+          "opening_plies": 10,
+          "total_plies": 64,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 27,
+          "moves_b": 27,
+          "nodes_a": 412180,
+          "nodes_b": 410535
+        },
+        {
+          "game_idx": 192,
+          "a_is_white": false,
+          "opening_plies": 10,
+          "total_plies": 58,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 24,
+          "moves_b": 24,
+          "nodes_a": 361335,
+          "nodes_b": 361870
+        }
+      ]
+    },
+    {
+      "pair_idx": 96,
+      "opening_rfn": "s49,5,s225,s361/s28,s66,t16,t36,t64,t100,s120,1/2,c81,c49,c25,c9b,t56,t90/s121,1,c9,c7,c5,c3,2/t30,t12,4,p190[16.25.36.49.64],1/8/8/8/8/8/8/1,T42,5,S45/2,C2,C4,C6,C8,2/T72,1,C4b,C16,C36,C64,T20,T6/S153,1,T81,T49,T25,T9,2/S289,S169,1,P91[1.4.9.16.25.36],S15,1,S81,S25 w 0/0/0 0/0/0 8 8 std",
+      "pair_label": "WL",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 193,
+          "a_is_white": true,
+          "opening_plies": 8,
+          "total_plies": 49,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 21,
+          "moves_b": 20,
+          "nodes_a": 311951,
+          "nodes_b": 296356
+        },
+        {
+          "game_idx": 194,
+          "a_is_white": false,
+          "opening_plies": 8,
+          "total_plies": 45,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 18,
+          "moves_b": 19,
+          "nodes_a": 278786,
+          "nodes_b": 280058
+        }
+      ]
+    },
+    {
+      "pair_idx": 97,
+      "opening_rfn": "s49,s121,4,s225,1/s28,1,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/1,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,s361,1/t12,1,s66,5/8/8/8/8/6,T20,1/8/3,C2,1,C6,2/3,C4,1,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,S45,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 195,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 32,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 13,
+          "nodes_a": 165828,
+          "nodes_b": 181046
+        },
+        {
+          "game_idx": 196,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 35,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 14,
+          "nodes_a": 213258,
+          "nodes_b": 198021
+        }
+      ]
+    },
+    {
+      "pair_idx": 98,
+      "opening_rfn": "s49,s121,4,s225,s361/s28,1,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/1,t30,c81,c49,c25,c9b,t56,t90/2,c9,c7,c5,c3,2/1,t12,s66,5/8/8/8/8/8/8/3,C2,2,T20,S45/3,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,T9,1,S15/S289,S169,4,S81,S25 b 0/0/0 0/0/0 9 9 std",
+      "pair_label": "LL",
+      "pair_score_a": 0.0,
+      "results": [
+        {
+          "game_idx": 197,
+          "a_is_white": true,
+          "opening_plies": 9,
+          "total_plies": 42,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 16,
+          "moves_b": 17,
+          "nodes_a": 231770,
+          "nodes_b": 246631
+        },
+        {
+          "game_idx": 198,
+          "a_is_white": false,
+          "opening_plies": 9,
+          "total_plies": 47,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 19,
+          "moves_b": 19,
+          "nodes_a": 280074,
+          "nodes_b": 279377
+        }
+      ]
+    },
+    {
+      "pair_idx": 99,
+      "opening_rfn": "s49,3,s121,2,s361/s28,s66,t16,t36,t64,t100,s120,p190[16.25.36.49.64]/t12,t30,c81,c49,c25,1,t56,t90/2,c9,c7,c5,c3,c9b,s225/8/8/8/8/8/8/8/5,T20,2/2,C2,C4,C6,C8,2/T72,T42,C4b,C16,C36,C64,1,T6/S153,P91[1.4.9.16.25.36],T81,T49,T25,1,S45,S15/S289,S169,1,T9,2,S81,S25 b 0/0/0 0/0/0 7 7 std",
+      "pair_label": "LW",
+      "pair_score_a": 0.5,
+      "results": [
+        {
+          "game_idx": 199,
+          "a_is_white": true,
+          "opening_plies": 7,
+          "total_plies": 36,
+          "score_a": 0.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Arithmetic Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 14,
+          "moves_b": 15,
+          "nodes_a": 213199,
+          "nodes_b": 214044
+        },
+        {
+          "game_idx": 200,
+          "a_is_white": false,
+          "opening_plies": 7,
+          "total_plies": 30,
+          "score_a": 1.0,
+          "category": "proper_magna",
+          "reason": "Victoria Magna (Geometric Progression)",
+          "error_side": null,
+          "error_detail": null,
+          "moves_a": 12,
+          "moves_b": 11,
+          "nodes_a": 164586,
+          "nodes_b": 164073
+        }
+      ]
+    }
+  ]
+}

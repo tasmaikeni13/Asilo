@@ -1039,7 +1039,7 @@ static bool write_manifest(const DatagenOptions& opts, const DatagenHeader& hdr,
     mf << std::fixed << std::setprecision(3);
     mf << "{\n";
     mf << "  \"format\": \"rbin_v1\",\n";
-    mf << "  \"engine\": \"Asilo 1.0\",\n";
+    mf << "  \"engine\": \"Asilo 2.0\",\n";
     mf << "  \"file\": \"" << json_escape(opts.out_path) << "\",\n";
     mf << "  \"sha256\": \"" << sha256 << "\",\n";
     mf << "  \"header_bytes\": " << sizeof(DatagenHeader) << ",\n";

@@ -289,3 +289,46 @@ python3 engine/tools/arena.py --engine-a engine/bin/asilo --engine-b engine/bin/
   - Retrograde analysis over sparse **3–5 piece Proper/Common endings**, exploiting `8×16` file-mirror symmetry and monotonic `cap_bodies`/`cap_value` layers, to solve exact distance-to-win and eliminate late-game horizon blind spots.
 - **Verified Rithmomachia Theory (MCP + `MultiPV` + Lazy SMP):**
   - Expose `asilo` via a lightweight **MCP server** wrapping `position rfn`, `Threads 8..32`, `MultiPV 3..8`, and `go depth` / `go infinite` + `stop`, letting human scholars and AI agents co-author **opening repertoires, Pyramid-sacrificing middlegame motifs, and exact Proper/Common endgame manuals** where every variation is machine-verified against `game/rithmomachia_core.py`.
+
+---
+
+## 9. Gen-2 NNUE (`nnue/weights/gen2_nnue.rnnue`, Asilo 2.0)
+
+### 9.1 Dataset (`nnue/data/gen2_v1.rbin`)
+- **Generated on 30-core college server** (`10 × 1M` checkpointed shards, `gen1_nnue.rnnue` teacher, `12,000` nodes/move, `random-plies 6-12`, `random-eps 0.04`, natural terminations `adj=0`, `9,005s = 2.50 hrs`, **`1,112.4 pos/s`**, **`12.83M` avg NPS**, **`115.54B` total search nodes**).
+- **File:** `721,251,496` B, SHA-256 `3d642fc09513afc774d7a416dcebe9aa76bda00743530144f1cbd1f232ae76ac`.
+- **Counts:** **`10,017,381`** records (`10,017,276` unique, `0.001%` dup) across **`203,051` games** (avg `49.3` plies/game).
+- **Game WDL:** White **`162,551` (80.05%)** / Draw **`165` (0.08%)** / Black **`40,335` (19.86%)**.
+- **Win kinds:** `proper_magna=201,416` (`99.19%`), `proper_major=373`, `proper_excell=37`, `de_corpore=683` (`0.34%`), `de_bonis=377` (`0.19%`), `repetition=141`, `quiet_clock=24`, `0` adjudicated, `0` errors.
+- **Integrity & split:** All 13 error counters `0`, `500/500` `rithmomachia_core.py` spot-checks PASS, strict game-ID 90/10 split (`182,746` train / `20,305` val, `0` overlap; `8,422,788` train / `937,231` val after filtering mates/`|score|>12000`).
+
+### 9.2 Controlled 4-Way Optimizer Benchmark (strict `2M` Gen-2 subset, `4` epochs, `seed=2030`)
+Identical setup: `das_p2_c2_q0_hl1_b1`, `H=256`, `PairwiseMul`, `FT wd=0`, `head_wd=1e-2`, `WSD`, `EMA`, `lr=3e-4`, `B=16384`, `λ=0.20`, `K=800`.
+
+| Optimizer | Best `val_loss` | `wdl_bce` | `srch_bce` | `mae_cp` | `auc` | s / epoch | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`ademamix`** | **`0.61728`** | `0.53490` | **`0.63787`** | **`155.2`** | **`0.8317`** (`0.8323` ep3) | `21.7` | `87s` |
+| `adamw` *(fused)* | `0.61742` | **`0.53452`** | `0.63815` | `158.5` | `0.8316` | **`21.2`** | `85s` |
+| `sam_head` *(`ρ=0.05`)* | `0.61773` | `0.53558` | `0.63826` | `159.6` | `0.8303` | `40.0` | `160s` |
+| `sam` *(`ρ=0.05`)* | `0.61993` | `0.54093` | `0.63968` | `172.3` | `0.8237` | `40.1` | `160s` |
+
+### 9.3 Full `10M` Inverted-U `λ_wdl` Sweep (`AdEMAMix`, `K=800`, `scale_cp=450`)
+| Model (`λ_wdl`) | Epochs | `val_auc` | `wdl_bce` | `srch_bce` | vs `gen2_ep1_l020` (`n=15k`, `200g`) | vs `gen2_ep1_l020` (`mt=50`, `200g`) |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| `gen2_ep1_l020` (`0.20`) | 1 (of 6) | `0.8331` | `0.53479` | **`0.63781`** | *(baseline)* | *(baseline)* |
+| **`gen2_l030` (`0.30`, champ)** | **2** | `0.8409` | `0.51981` | `0.64299` | **`115-0-85` (`+52.5 ± 37.5`, LOS `99.7%`)** | **`102-0-98` (`+7.0 ± 39.9`)** |
+| `gen2_l050` (`0.50`) | 3 (best ep1) | `0.8495` | `0.49980` | `0.65798` | `98-0-102` (`-7.0 ± 44.4`) | `87-0-113` (`-45.4 ± 44.8`) |
+| `gen2_l075` (`0.75`) | 3 (best ep1) | `0.8547` | `0.48007` | `0.69521` | `62-0-138` (`-139.0 ± 54.4`) | — |
+| `gen2_l100` (`1.00`) | 3 (best ep1) | **`0.8552`** | **`0.47461`** | `0.76781` | `37-0-163` (`-257.6 ± 60.3`) | — |
+
+### 9.4 Promoted Champion & Independent `seed=8888` Validation (`verify=ON`, `0` errors)
+- **File:** `nnue/weights/gen2_nnue.rnnue` (`8,483,908` B, SHA-256 `e2720bf80fe0532aa5b8d817965285aa6a58c4b6dc9538bf451acecdf4a20e7c`, identical to `gen2_l030.rnnue`).
+- **Parity (`nnue/parity_sample_gen2.rpar`, 1,500 stratified val pos):** **`1500/1500` exact**, `max_quant_diff=0`, `MAE=12.74 cp`, `max=39.05 cp`, **`pearson_r=0.999951`**, `peak_acc=5026/32767`, `acc_near_overflow=0`.
+- **Matchups (`seed=8888`):**
+  - vs `gen1_nnue` (`mt=50`, `228g`, **`H1 accepted`**): **`190-0-38` (`83.3%`, `+279.6 ± 57.4 Elo`, `LLR=+3.15`, `A=W 98.2%`, `A=B 68.4%`)**
+  - vs `gen1_nnue` (`n=15k`, `228g`, **`H1 accepted`**): **`189-0-39` (`82.9%`, `+274.2 ± 56.5 Elo`, `LLR=+3.15`, `A=W 96.5%`, `A=B 69.3%`)**
+  - vs `gen1_nnue` (`d=4`, `200g`): **`168-0-32` (`84.0%`, `+288.1 ± 60.5 Elo`, `LLR=+2.90`, `68 WW / 32 WL / 0 LL`)**
+  - vs `Texel_Classical` (`mt=50`, `200g`): **`173-0-27` (`86.5%`, `+322.7 ± 70.3 Elo`, `+75%` wall NPS)**
+  - vs `P3_baseline` (`mt=50`, `120g`): **`117-0-3` (`97.5%`, `+636.4 ± 348.8 Elo`, `A=W 100%`, `A=B 95%`, `+93%` wall NPS)**
+- **Tactics (`250ms`, 38 pos):** **`33/33` (100.0%)**, `AvgD=6.63` (`+1.08 ply` vs Gen-1's `5.55`).
+- **Empirical White-win-rate update:** In `gen2_v1.rbin` (Gen-1 `12k`), White won **`80.05%`** (`0.08%` draws); between nearly equal Gen-2 engines (`gen2_l030` vs `gen2_ep1_l020` at `mt=50`, `d≈4.6`), White dropped to **`73.0%` / Black `27.0%`** (`+7%` Black recovery!). Next: **Gen-3 (`15M` @ `25k` nodes on 30 cores, ~7–8 hrs)** with `~25%` replay from `gen2_v1.rbin`.

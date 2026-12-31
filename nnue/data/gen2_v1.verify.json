@@ -1,0 +1,132 @@
+{
+  "file": "nnue/data/gen2_v1.rbin",
+  "file_bytes": 721251496,
+  "header": {
+    "magic": "RTHN",
+    "version": 1,
+    "record_size": 72,
+    "flags": 13,
+    "score_stm_pov": true,
+    "eval_mode_code": 2,
+    "eval_mode": "nnue",
+    "scores_clamped": true,
+    "num_records": 10017381,
+    "num_games": 203051,
+    "seed": 2026123000,
+    "nodes_per_move": 12000,
+    "rand_plies_min": 6,
+    "rand_plies_max": 12,
+    "eval_tag": 3054401857,
+    "reserved_nonzero": false
+  },
+  "manifest_check": {
+    "present": true,
+    "sha256_ok": true,
+    "counts_ok": true,
+    "actual_sha256": "3d642fc09513afc774d7a416dcebe9aa76bda00743530144f1cbd1f232ae76ac"
+  },
+  "stats": {
+    "errors": {
+      "bad_stm": 0,
+      "bad_outcome": 0,
+      "bad_win_kind": 0,
+      "bad_score": 0,
+      "bad_sq_val": 0,
+      "dup_sq_pos": 0,
+      "bad_w_pyr": 0,
+      "bad_b_pyr": 0,
+      "bad_cap_bodies": 0,
+      "bad_cap_value": 0,
+      "bad_quiet_clock": 0,
+      "bad_pad": 0,
+      "game_consistency_errs": 0
+    },
+    "num_games_observed": 203051,
+    "unique_positions_approx": 10017276,
+    "dedup_rate": 1.048178161533464e-05,
+    "wdl_positions": {
+      "black_win": 2194837,
+      "draw": 8013,
+      "white_win": 7814531
+    },
+    "wdl_games": {
+      "black_win": 40335,
+      "draw": 165,
+      "white_win": 162551
+    },
+    "win_kind_games": {
+      "proper_magna": 201416,
+      "proper_major": 373,
+      "proper_excell": 37,
+      "de_corpore": 683,
+      "de_bonis": 377,
+      "repetition": 141,
+      "quiet_clock": 24
+    },
+    "win_kind_positions": {
+      "proper_magna": 9896726,
+      "proper_major": 21020,
+      "proper_excell": 2198,
+      "de_corpore": 61859,
+      "de_bonis": 27565,
+      "repetition": 5707,
+      "quiet_clock": 2306
+    },
+    "flag_counts": {
+      "best_is_cap": 690390,
+      "best_is_fly": 7094212,
+      "imm_proper_win": 201651,
+      "in_random_opening": 0,
+      "stm_stat_threat": 1192459,
+      "opp_stat_threat": 1332138,
+      "score_is_mate": 657362,
+      "pyr_damaged": 3440322
+    },
+    "score_stats_stm": {
+      "min": -29998,
+      "max": 29999,
+      "mean": 464.61,
+      "std": 7692.63,
+      "mate_count": 657362
+    },
+    "ply_stats": {
+      "min": 6,
+      "max": 275,
+      "mean": 38.44,
+      "hist_bins": [
+        "0-19",
+        "20-39",
+        "40-59",
+        "60-79",
+        "80-119",
+        "120-159",
+        "160-219",
+        "220+"
+      ],
+      "hist_counts": [
+        2141869,
+        3752620,
+        2518314,
+        1080620,
+        476092,
+        43341,
+        4214,
+        311
+      ]
+    }
+  },
+  "core_spot_check": {
+    "sampled": 500,
+    "errors": []
+  },
+  "split": {
+    "split_type": "strict_game_id",
+    "seed": 20261228,
+    "val_frac": 0.1,
+    "num_games_total": 203051,
+    "num_games_train": 182746,
+    "num_games_val": 20305,
+    "overlap_count": 0
+  },
+  "ok": true
+}

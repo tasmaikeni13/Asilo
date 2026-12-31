@@ -198,8 +198,8 @@
     if (whiteCp == null) return 50;
     if (whiteCp >= 29700) return 100;
     if (whiteCp <= -29700) return 0;
-    // Smooth logistic curve matching chess eval bars
-    return Math.max(2, Math.min(98, 50 + 50 * Math.tanh(whiteCp / 550)));
+    // Calibrated to Asilo NNUE eval_scale_k=800 (sigmoid(cp/800) == 0.5 + 0.5*tanh(cp/1600))
+    return Math.max(2, Math.min(98, 50 + 50 * Math.tanh(whiteCp / 1600)));
   }
 
   function pieceMap() {

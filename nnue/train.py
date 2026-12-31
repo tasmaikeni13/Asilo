@@ -149,6 +149,7 @@ def train_model(
     use_ema: bool = True,
     ema_decay: float = 0.995,
     optimizer_name: str = "adamw",
+    sam_rho: float = 0.05,
     wdl_lambda: float = 0.5,
     eval_scale_k: float = 400.0,
     qa: int = 255,
@@ -207,11 +208,17 @@ def train_model(
     model = RithNNUE(schema, hidden_size=hidden_size, activation=activation, qa=qa, qb=qb, scale_cp=scale_cp).to(device)
     model.clamp_for_quantization()
 
-    # Fused AdamW (FT weight_decay=0 by default, dense head WD=head_wd) or optional AdEMAMix
+    # Fused AdamW (FT weight_decay=0 by default, dense head WD=head_wd) or AdEMAMix / SAM / SAM-head
     param_groups = [
         {"params": [model.ft_weight, model.ft_bias], "weight_decay": weight_decay},
         {"params": [model.out_weight, model.out_bias], "weight_decay": head_wd},
     ]
+    is_sam = optimizer_name in ("sam", "sam_head")
+    sam_params = (
+        [model.out_weight, model.out_bias]
+        if optimizer_name == "sam_head"
+        else list(model.parameters())
+    )
     if optimizer_name == "ademamix":
         # Lightweight PyTorch AdEMAMix implementation (alpha=8, beta3=0.999) for FT WD=0 A/B
         opt_state = {
@@ -318,13 +325,43 @@ def train_model(
             loss = F.binary_cross_entropy_with_logits(pred * inv_k, tgt)
 
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
             cur_lr = lr * lr_lambda(step_idx)
-            if optimizer is not None:
+            if is_sam:
+                with torch.no_grad():
+                    grad_sq = sum(
+                        (p.grad.detach().float() ** 2).sum()
+                        for p in sam_params
+                        if p.grad is not None
+                    )
+                    gnorm = torch.sqrt(grad_sq + 1e-12)
+                    scale = sam_rho / (gnorm + 1e-12)
+                    eps_list = []
+                    for p in sam_params:
+                        if p.grad is not None:
+                            e_w = p.grad * scale
+                            p.add_(e_w)
+                            eps_list.append(e_w)
+                        else:
+                            eps_list.append(None)
+                model.zero_grad(set_to_none=True)
+                pred2 = model(fw, fb, stm, bkt)
+                loss2 = F.binary_cross_entropy_with_logits(pred2 * inv_k, tgt)
+                loss2.backward()
+                with torch.no_grad():
+                    for p, e_w in zip(sam_params, eps_list):
+                        if e_w is not None:
+                            p.sub_(e_w)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
+                optimizer.step()
+                scheduler.step()
+                optimizer.zero_grad(set_to_none=True)
+            elif optimizer is not None:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
                 optimizer.step()
                 scheduler.step()
                 optimizer.zero_grad(set_to_none=True)
             else:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
                 apply_ademamix_step(cur_lr, step_idx + 1)
                 model.zero_grad(set_to_none=True)
             model.clamp_for_quantization()
@@ -408,6 +445,7 @@ def train_model(
         "weight_decay": weight_decay,
         "head_wd": head_wd,
         "optimizer": optimizer_name,
+        "sam_rho": sam_rho if is_sam else 0.0,
         "lr_schedule": lr_schedule,
         "use_ema": use_ema,
         "ema_decay": ema_decay,
@@ -466,7 +504,8 @@ def main() -> None:
     ap.add_argument("--lr", type=float, default=1.5e-3)
     ap.add_argument("--wd", type=float, default=0.0, help="Sparse FT weight decay (default 0.0)")
     ap.add_argument("--head-wd", type=float, default=1e-2, help="Dense output head weight decay")
-    ap.add_argument("--opt", choices=["adamw", "ademamix"], default="adamw")
+    ap.add_argument("--opt", choices=["adamw", "ademamix", "sam", "sam_head"], default="adamw")
+    ap.add_argument("--sam-rho", type=float, default=0.05, help="SAM perturbation radius rho")
     ap.add_argument("--sched", choices=["wsd", "cosine"], default="wsd")
     ap.add_argument("--no-ema", action="store_true")
     ap.add_argument("--ema-decay", type=float, default=0.995)
@@ -508,6 +547,7 @@ def main() -> None:
         use_ema=not args.no_ema,
         ema_decay=args.ema_decay,
         optimizer_name=args.opt,
+        sam_rho=args.sam_rho,
         wdl_lambda=args.lambda_wdl,
         eval_scale_k=args.eval_scale_k,
         qa=args.qa,

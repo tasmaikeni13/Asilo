@@ -20,15 +20,16 @@
 
 static std::string find_default_nnue(const char* argv0) {
     namespace fs = std::filesystem;
-    std::vector<fs::path> cands = {
-        fs::path("nnue") / "weights" / "gen1_nnue.rnnue",
-    };
-    if (argv0 && argv0[0]) {
-        std::error_code ec;
-        fs::path exe_dir = fs::absolute(fs::path(argv0), ec).parent_path();
-        if (!ec && !exe_dir.empty()) {
-            cands.push_back(exe_dir / ".." / ".." / "nnue" / "weights" / "gen1_nnue.rnnue");
-            cands.push_back(exe_dir / ".." / "nnue" / "weights" / "gen1_nnue.rnnue");
+    std::vector<fs::path> cands;
+    for (const char* name : {"gen2_nnue.rnnue", "gen1_nnue.rnnue"}) {
+        cands.push_back(fs::path("nnue") / "weights" / name);
+        if (argv0 && argv0[0]) {
+            std::error_code ec;
+            fs::path exe_dir = fs::absolute(fs::path(argv0), ec).parent_path();
+            if (!ec && !exe_dir.empty()) {
+                cands.push_back(exe_dir / ".." / ".." / "nnue" / "weights" / name);
+                cands.push_back(exe_dir / ".." / "nnue" / "weights" / name);
+            }
         }
     }
     for (const auto& p : cands) {

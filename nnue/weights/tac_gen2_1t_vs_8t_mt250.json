@@ -1,0 +1,325 @@
+{
+  "timestamp_utc": "2026-12-31T06:19:01.732658+00:00",
+  "suite_path": "C:\\Users\\tasma\\Desktop\\Rithmomachia\\engine\\tools\\tactical_positions.json",
+  "control": {
+    "depth": 0,
+    "movetime_ms": 250,
+    "nodes": 0
+  },
+  "runs": [
+    {
+      "label": "Gen2_1T",
+      "exe": "engine\\bin\\asilo.exe",
+      "options": {
+        "EvalMode": "nnue",
+        "EvalFile": "nnue/weights/gen2_l030.rnnue",
+        "Threads": "1",
+        "Hash": "32"
+      },
+      "elapsed_s": 1.282,
+      "tactical_total": 0,
+      "tactical_solved": 0,
+      "accuracy_pct": 0.0,
+      "avoid_hits": 0,
+      "illegal_count": 0,
+      "avg_nodes": 329728.2,
+      "avg_ms": 251.41,
+      "avg_depth": 8.0,
+      "avg_nps_wall": 1311520.0,
+      "avg_nps_reported": 1321400.0,
+      "total_nodes": 1648641,
+      "total_ms": 1257.05,
+      "bench_summary": {
+        "count": 5,
+        "avg_nodes": 329728.2,
+        "avg_ms": 251.41,
+        "avg_depth": 8.0,
+        "nps_wall": 1311520.0
+      },
+      "by_category": {
+        "quiet_benchmark": {
+          "count": 5,
+          "solved": null,
+          "accuracy_pct": null
+        }
+      },
+      "positions": [
+        {
+          "id": "bench_startpos",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "g1~h4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 686,
+          "depth": 9,
+          "nodes": 378881,
+          "elapsed_ms": 251.17,
+          "nps": 1505638,
+          "pv": [
+            "g1~h4",
+            "b15~c12",
+            "h4~g7",
+            "g15~f12",
+            "a1~b4",
+            "c12~b9",
+            "a2~b5",
+            "a14~b12"
+          ]
+        },
+        {
+          "id": "bench_quiet_early",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "f5-g6xf12",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 279,
+          "depth": 8,
+          "nodes": 362496,
+          "elapsed_ms": 251.6,
+          "nps": 1390575,
+          "pv": [
+            "f5-g6xf12",
+            "e15~d13",
+            "g1~h4",
+            "d13-d11",
+            "h4~g7",
+            "a14~b12",
+            "c4-b5xb12",
+            "d11-d9"
+          ]
+        },
+        {
+          "id": "bench_quiet_fly_mid",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "g1~f4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 319,
+          "depth": 9,
+          "nodes": 395264,
+          "elapsed_ms": 251.72,
+          "nps": 1588502,
+          "pv": [
+            "g1~f4",
+            "g15~f12",
+            "h5~f6",
+            "e15~f13",
+            "f4~e7",
+            "h15~g13",
+            "e7~d10",
+            "f13~e11"
+          ]
+        },
+        {
+          "id": "bench_quiet_squares",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a2~d3",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 740,
+          "depth": 7,
+          "nodes": 280576,
+          "elapsed_ms": 251.71,
+          "nps": 1216051,
+          "pv": [
+            "a2~d3",
+            "a12-a9",
+            "a1-a4",
+            "a14-a12",
+            "d3~c6",
+            "h15~g13",
+            "g1~h4"
+          ]
+        },
+        {
+          "id": "bench_quiet_clash",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "h2-h5xh12",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 188,
+          "depth": 7,
+          "nodes": 231424,
+          "elapsed_ms": 250.85,
+          "nps": 906235,
+          "pv": [
+            "h2-h5xh12",
+            "e15~d13",
+            "g2~f5",
+            "d13-d11",
+            "g1~f4",
+            "d11-d9",
+            "f4~e7"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gen2_8T",
+      "exe": "engine\\bin\\asilo.exe",
+      "options": {
+        "EvalMode": "nnue",
+        "EvalFile": "nnue/weights/gen2_l030.rnnue",
+        "Threads": "8",
+        "Hash": "32"
+      },
+      "elapsed_s": 1.293,
+      "tactical_total": 0,
+      "tactical_solved": 0,
+      "accuracy_pct": 0.0,
+      "avoid_hits": 0,
+      "illegal_count": 0,
+      "avg_nodes": 1408616.4,
+      "avg_ms": 251.76,
+      "avg_depth": 8.0,
+      "avg_nps_wall": 5595066.0,
+      "avg_nps_reported": 5819984.0,
+      "total_nodes": 7043082,
+      "total_ms": 1258.8,
+      "bench_summary": {
+        "count": 5,
+        "avg_nodes": 1408616.4,
+        "avg_ms": 251.76,
+        "avg_depth": 8.0,
+        "nps_wall": 5595066.0
+      },
+      "by_category": {
+        "quiet_benchmark": {
+          "count": 5,
+          "solved": null,
+          "accuracy_pct": null
+        }
+      },
+      "positions": [
+        {
+          "id": "bench_startpos",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a1~b4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 686,
+          "depth": 9,
+          "nodes": 1536768,
+          "elapsed_ms": 252.26,
+          "nps": 7179206,
+          "pv": [
+            "a1~b4",
+            "b15~c12",
+            "g1~h4",
+            "g15~f12",
+            "h4~g7",
+            "c12~b9",
+            "a2~b5",
+            "a14~b12"
+          ]
+        },
+        {
+          "id": "bench_quiet_early",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "g1~h4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 288,
+          "depth": 8,
+          "nodes": 1459699,
+          "elapsed_ms": 251.05,
+          "nps": 5599328,
+          "pv": [
+            "g1~h4",
+            "e15~d13",
+            "h4~g7",
+            "d13-d11",
+            "h1~g4",
+            "d11-d9",
+            "g7~f10",
+            "d9~e7"
+          ]
+        },
+        {
+          "id": "bench_quiet_fly_mid",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "g1~f4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 319,
+          "depth": 9,
+          "nodes": 1797251,
+          "elapsed_ms": 252.86,
+          "nps": 7194784,
+          "pv": [
+            "g1~f4",
+            "g15~f12",
+            "h5~f6",
+            "h15~g13",
+            "f4~e7",
+            "e15~f13",
+            "e7~d10",
+            "f13~e11"
+          ]
+        },
+        {
+          "id": "bench_quiet_squares",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a2~d3",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 693,
+          "depth": 7,
+          "nodes": 1037713,
+          "elapsed_ms": 251.59,
+          "nps": 4630174,
+          "pv": [
+            "a2~d3",
+            "a12-a9",
+            "d3~c6",
+            "a14-a12",
+            "b2~d3",
+            "h12-h10",
+            "h5~e6"
+          ]
+        },
+        {
+          "id": "bench_quiet_clash",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "h1~g4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 190,
+          "depth": 7,
+          "nodes": 1211651,
+          "elapsed_ms": 251.05,
+          "nps": 4496430,
+          "pv": [
+            "h1~g4",
+            "e15~d13",
+            "g4~f7",
+            "g12~h10",
+            "g1~f4",
+            "d13-d11",
+            "f4~e7"
+          ]
+        }
+      ]
+    }
+  ]
+}
