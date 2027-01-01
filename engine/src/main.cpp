@@ -21,7 +21,7 @@
 static std::string find_default_nnue(const char* argv0) {
     namespace fs = std::filesystem;
     std::vector<fs::path> cands;
-    for (const char* name : {"gen3_nnue.rnnue", "gen2_nnue.rnnue", "gen1_nnue.rnnue"}) {
+    for (const char* name : {"gen3_5_nnue.rnnue", "gen3_nnue.rnnue", "gen2_nnue.rnnue", "gen1_nnue.rnnue"}) {
         cands.push_back(fs::path("nnue") / "weights" / name);
         if (argv0 && argv0[0]) {
             std::error_code ec;

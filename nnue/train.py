@@ -161,6 +161,7 @@ def train_model(
     replay_data_path: str | None = None,
     replay_split_json: str | None = None,
     replay_frac: float = 0.0,
+    rare_cv_mult: int = 1,
     max_records: int | None = None,
     drop_captures: bool = False,
     drop_imm_proper: bool = False,
@@ -244,6 +245,21 @@ def train_model(
             "split_stats": rsplit_stats,
         }
         del rrecs, rscore_stm, rwdl_stm
+
+    # Optional train-only oversampling of rare Common-Victory / high-urgency endgame positions (zero val leakage!)
+    rare_cv_added = 0
+    if rare_cv_mult > 1:
+        wk = tr_recs["win_kind"]
+        max_b = np.maximum(tr_recs["cap_bodies"][:, 0], tr_recs["cap_bodies"][:, 1])
+        max_v = np.maximum(tr_recs["cap_value"][:, 0], tr_recs["cap_value"][:, 1])
+        rare_mask = (wk == 4) | (wk == 5) | (max_b >= 5) | (max_v >= 300)
+        rare_idx = np.nonzero(rare_mask)[0]
+        if len(rare_idx) > 0:
+            reps = rare_cv_mult - 1
+            tr_recs = np.concatenate([tr_recs] + [tr_recs[rare_idx]] * reps)
+            tr_score = np.concatenate([tr_score] + [tr_score[rare_idx]] * reps)
+            tr_wdl = np.concatenate([tr_wdl] + [tr_wdl[rare_idx]] * reps)
+            rare_cv_added = int(len(rare_idx) * reps)
 
     tr_data = pack_tensors_to_device(tr_recs, tr_score, tr_wdl, device)
     va_data = pack_tensors_to_device(va_recs, va_score, va_wdl, device)
@@ -481,6 +497,8 @@ def train_model(
             "bucket_mode": schema.bucket_mode,
             "stm_out_split": schema.stm_out_split,
             "hl_mode": schema.hl_mode,
+            "triad_mode": schema.triad_mode,
+            "siege_mode": schema.siege_mode,
         },
         "hidden_size": hidden_size,
         "activation": activation,
@@ -505,6 +523,8 @@ def train_model(
         "max_abs_score": max_abs_score,
         "split_stats": split_stats,
         "replay_stats": replay_stats,
+        "rare_cv_mult": int(rare_cv_mult),
+        "rare_cv_added": int(rare_cv_added),
         "filtered_train_positions": int(N_tr),
         "filtered_val_positions": int(N_va_final),
         "elapsed_s": elapsed_s,
@@ -544,6 +564,8 @@ def main() -> None:
     ap.add_argument("--cnt-mode", type=int, default=1, choices=[0, 1, 2])
     ap.add_argument("--quiet-mode", type=int, default=0, choices=[0, 1])
     ap.add_argument("--hl-mode", type=int, default=0, choices=[0, 1])
+    ap.add_argument("--triad-mode", type=int, default=0, choices=[0, 1])
+    ap.add_argument("--siege-mode", type=int, default=0, choices=[0, 1])
     ap.add_argument("--bucket-mode", type=int, default=1, choices=[0, 1, 2])
     ap.add_argument("--stm-out-split", action="store_true")
     ap.add_argument("--hidden", type=int, default=256)
@@ -568,6 +590,7 @@ def main() -> None:
     ap.add_argument("--replay-data", default=None, help="Optional older-gen .rbin for replay mixing (train games only)")
     ap.add_argument("--replay-split-json", default=None)
     ap.add_argument("--replay-frac", type=float, default=0.0, help="Replay positions as fraction of primary train count")
+    ap.add_argument("--rare-cv-mult", type=int, default=1, help="Train-only oversample multiplier for de_corpore/de_bonis/high-cap")
     ap.add_argument("--max-records", type=int, default=None)
     ap.add_argument("--drop-captures", action="store_true")
     ap.add_argument("--drop-imm-proper", action="store_true")
@@ -583,6 +606,8 @@ def main() -> None:
         bucket_mode=args.bucket_mode,
         stm_out_split=args.stm_out_split,
         hl_mode=args.hl_mode,
+        triad_mode=args.triad_mode,
+        siege_mode=args.siege_mode,
     )
     act = {"crelu": ACT_CRELU, "screlu": ACT_SCRELU, "pairwise": ACT_PAIRWISE}[args.act]
     train_model(
@@ -610,6 +635,7 @@ def main() -> None:
         replay_data_path=args.replay_data,
         replay_split_json=args.replay_split_json,
         replay_frac=args.replay_frac,
+        rare_cv_mult=args.rare_cv_mult,
         max_records=args.max_records,
         drop_captures=args.drop_captures,
         drop_imm_proper=args.drop_imm_proper,

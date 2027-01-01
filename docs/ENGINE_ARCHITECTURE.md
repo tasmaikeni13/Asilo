@@ -1,4 +1,4 @@
-# Asilo (3.0) — C++20 & NNUE Engine Architecture
+# Asilo (3.5) — C++20 & NNUE Engine Architecture
 
 > Stockfish-inspired hybrid **classical + domain-native NNUE** C++20 engine implementing the canonical ruleset in [`docs/RULESET.md`](RULESET.md) and lossless notation contract in [`docs/NOTATION.md`](NOTATION.md). See [`docs/NNUE.md`](NNUE.md) for binary dataset/weight specs, ablations, Texel tuning, and parity proofs.
 
@@ -81,8 +81,8 @@ Tested against `rith_engine_p3.exe` (`nodes=15,000`, `120` games each; `mt50` `1
 
 ## 4. Dual Evaluation: Auto-Loaded Gen-1 NNUE + Texel-Tuned Classical
 
-### Default: Domain-Native NNUE (`nnue/weights/gen3_nnue.rnnue`, fallback `gen2` → `gen1`)
-- On startup, `asilo` resolves **`gen3_nnue.rnnue` → `gen2_nnue.rnnue` → `gen1_nnue.rnnue`** (under `nnue/weights/`, relative to CWD or the executable's parent directory) and defaults to `EvalMode=nnue` when present. *(Initial Asilo 1.0 baseline numbers below were measured on `gen1_nnue.rnnue`; see [`docs/NNUE.md`](NNUE.md) Sections 9–10 for Gen-2 and Gen-3 updates.)*
+### Default: Domain-Native NNUE (`nnue/weights/gen3_5_nnue.rnnue`, fallback `gen3` → `gen2` → `gen1`)
+- On startup, `asilo` resolves **`gen3_5_nnue.rnnue` → `gen3_nnue.rnnue` → `gen2_nnue.rnnue` → `gen1_nnue.rnnue`** (under `nnue/weights/`, relative to CWD or the executable's parent directory) and defaults to `EvalMode=nnue` when present. *(Initial Asilo 1.0 baseline numbers below were measured on `gen1_nnue.rnnue`; see [`docs/NNUE.md`](NNUE.md) Sections 9–11 for Gen-2, Gen-3, and Gen-3.5 updates.)*
 - If the `.rnnue` file is missing, `asilo` **gracefully falls back** to `EvalMode=classical` (`TEXEL_EVAL_PARAMS_V1`) without error.
 - Architecture: `das_p2_c2_q0_hl1_b1`, `F=16,568`, `H=256`, **`PairwiseMul`**, `B=1`, `4,241,921` params, **AVX2 int16/int32 SIMD** with bit-identical `-DNO_AVX2` scalar fallback and lazy incremental `AccStack` updates (including O(1) incremental `HALF_LINES` collinear occupancy counters `hl_cnt[2][38]`). See [`docs/NNUE.md`](NNUE.md).
 

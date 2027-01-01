@@ -11,7 +11,7 @@
 
 ---
 
-**Asilo 3.0** combines a canonical, engine-free Python ruleset & study board, a lossless RFN/RAN/RGN v1.0 notation spec, a PGO-compiled C++20 128-bit bitboard search engine (Lazy SMP, lockless XOR TT, `MultiPV`), **Texel-tuned classical evaluation**, and a **Gen-3 Rithmomachia-native AVX2 NNUE** (`H=384`, `PairwiseMul`, `+25%` replay) auto-loaded by default (with graceful fallback Gen-3 → Gen-2 → Gen-1 → tuned classical when `.rnnue` weights are absent).
+**Asilo 3.5** combines a canonical, engine-free Python ruleset & study board, a lossless RFN/RAN/RGN v1.0 notation spec, a PGO-compiled C++20 128-bit bitboard search engine (Lazy SMP, lockless XOR TT, `MultiPV`), **Texel-tuned classical evaluation**, and a **Gen-3.5 Rithmomachia-native AVX2 NNUE** (`H=512`, `PairwiseMul`, exact AP/GP/HP triad threats + Siege flags, `qb=256`) auto-loaded by default (with graceful fallback Gen-3.5 → Gen-3 → Gen-2 → Gen-1 → tuned classical when `.rnnue` weights are absent).
 
 ## Headline Verified Benchmarks
 
@@ -19,7 +19,13 @@ All matches played via [`engine/tools/arena.py`](engine/tools/arena.py) with alt
 
 | Milestone / Matchup | Time / Node Control | Games | W-D-L | Elo ± 95% CI | Notes |
 | --- | --- | ---: | --- | --- | --- |
-| **Gen-3 NNUE** (`gen3_nnue.rnnue`) vs **Gen-2 NNUE** (`s9999`) | `movetime=50ms` | 238 | `183-0-55` | **`+208.8 ± 47.2`** | **`H1 accepted`** (`LLR=+3.17`), **`A=W 94.1%` / `A=B 59.7%`** |
+| **Gen-3.5 NNUE** (`gen3_5_nnue.rnnue`) vs **Gen-3 NNUE** (`s9998`) | `nodes=15k` | 400 | `222-1-177` | **`+39.2 ± 28.9`** | LOS `99.7%` (pooled 800g `s8303+s9998`: **`+41.9 ± 20.8`**, LOS `100.0%`) |
+| **Gen-3.5 NNUE** (`gen3_5_nnue.rnnue`) vs **Gen-3 NNUE** (`s9998`) | `depth=4` | 200 | `108-1-91` | **`+29.6 ± 39.9`** | LOS `92.9%`, `A=W 52.0%` / `A=B 56.5%` |
+| **Gen-3.5 NNUE** (`gen3_5_nnue.rnnue`) vs **Gen-3 NNUE** (`s9998`) | `movetime=50ms` | 400 | `199-2-199` | `0.0 ± 27.0` | Pooled 800g `s8303+s9998`: **`+12.2 ± 18.7`** (LOS `89.9%`) |
+| **Gen-3.5 NNUE** (`gen3_5_nnue.rnnue`) vs **Gen-2 NNUE** (`s9998`) | `movetime=50ms` | 200 | `170-0-30` | **`+301.3 ± 65.9`** | `LLR=+2.76`, **`A=W 93.0%` / `A=B 77.0%`** |
+| **Gen-3.5 NNUE** (`gen3_5_nnue.rnnue`) vs **Gen-1 NNUE** (`s9998`) | `movetime=50ms` | 120 | `116-0-4` | **`+585.0 ± 318.3`** | LOS `100.0%`, `A=W 98.3%` / `A=B 95.0%` |
+| **Gen-3.5 NNUE** (`gen3_5_nnue.rnnue`) vs `Texel_Classical` (`s9998`) | `movetime=50ms` | 120 | `115-0-5` | **`+544.7 ± 218.0`** | LOS `100.0%`, `A=W 98.3%` / `A=B 93.3%` |
+| Gen-3 NNUE (`gen3_nnue.rnnue`) vs Gen-2 NNUE (`s9999`) | `movetime=50ms` | 238 | `183-0-55` | **`+208.8 ± 47.2`** | **`H1 accepted`** (`LLR=+3.17`), `A=W 94.1%` / `A=B 59.7%` |
 | **Gen-3 NNUE** (`gen3_nnue.rnnue`) vs **Gen-2 NNUE** (`s9999`) | `nodes=15k` | 200 | `159-1-40` | **`+238.1 ± 54.5`** | LOS `100.0%`, `60 WW / 38 WL / 1 LL` |
 | **Gen-3 NNUE** (`gen3_nnue.rnnue`) vs **Gen-2 NNUE** (`s9999`) | `depth=4` | 200 | `155-1-44` | **`+217.3 ± 53.3`** | LOS `100.0%`, `57 WW / 40 WL / 2 LL` |
 | **Gen-3 NNUE** (`gen3_nnue.rnnue`) vs **Gen-1 NNUE** (`s9999`) | `movetime=50ms` | 120 | `115-0-5` | **`+544.7 ± 218.0`** | LOS `100.0%`, **`A=W 100.0%` / `A=B 91.7%`** |
@@ -31,11 +37,11 @@ All matches played via [`engine/tools/arena.py`](engine/tools/arena.py) with alt
 | Gen-1 NNUE (`gen1_nnue.rnnue`) vs `Texel_Classical` (combined) | `movetime=50ms` | 600 | `351-0-249` | **`+59.6`** (58.5%) | `s7777` 400g: `+50.7 ± 26.3`, LOS `99.99%`, `+42%` NPS |
 | `Texel_Classical` vs `classical_orig` (pure eval, 2 seeds) | `nodes=15k` | 320 | `296-0-24` | **`+436`** (92.5%) | `s1563`: `+401.9 ± 84.6`; `s4242`: `+511.5 ± 179.6` |
 
-- **Raw speed & scaling:** `Perft(4) = 5,011,214` (**`34 ms` / `147.4M NPS`**); **`bench 6 nnue` (Gen-3, PGO)** at **`103,860` nodes / `75 ms`** (`1.38M NPS`, **`-44.1%` fewer nodes** than Gen-2's `185,877`); **`bench 8 nnue` (Gen-3, PGO)** at **`477,991` nodes / `310 ms`** (`1.54M NPS`, **`-50.1%` fewer nodes** than Gen-2's `957,607`, **`4.3×` faster** than P3's `1,347 ms`!); **Lazy SMP 1T → 8T** on `quiet_benchmark` (`250ms`): Gen-3 `1.33M → 6.21M` wall NPS (**`4.67×`**).
-- **Tactics & parity:** **`32/33` (97.0%)** on [`tactical_suite.py`](engine/tools/tactical_suite.py) (`movetime=250ms`; missed `pyr_w_peel_64_vs_16` by `31 cp` at `d=14` in a sparse 6-piece OOD endgame, ranked `:M:16` #1 at `d=13` `MultiPV 3`; **`+1.40 ply` deeper** than Gen-2 on `quiet_benchmark`); **`1500/1500`** exact quantized PyTorch↔C++ match on [`nnue/parity_sample_gen3.rpar`](nnue/parity_sample_gen3.rpar) (AVX2, scalar, & Debug: `max_quant_diff=0`, **`MAE=7.74 cp`**, `max=35.06 cp`, **`r=0.999956`**, `peak_acc=8233/32767`, `acc_near_overflow=0`).
-- **White / Draw / Black note:** Across `2,000` equal-Gen-3 games from randomized `6–10`-ply openings, **White won `51.15%` / Draw `0.25%` / Black `48.60%`**. Caveat: on the unrandomized startpos at `d=9` (`MultiPV 5`), `Asilo 3.0` still evaluates **`1. a1~b4 b15~c12`** at **`+830 cp`** (`+790 cp` static), matching Gen-2's #1 move.
+- **Raw speed & scaling:** `Perft(4) = 5,011,214` (`52 ms`, `96.4M NPS` warm; `34 ms` / `147.4M NPS` cold peak); **`bench 6 nnue` (Gen-3.5, PGO)** at **`73,195` nodes / `66 ms`** (`1.11M NPS`, **`-29.5%` fewer nodes** than Gen-3's `103,860`); **`bench 8 nnue` (Gen-3.5, PGO)** at **`334,275` nodes / `271 ms`** (`1.23M NPS`, **`-30.1%` fewer nodes** than Gen-3's `477,991`!); **Lazy SMP 1T → 8T** on `quiet_benchmark` (`250ms`): Gen-3.5 **`5.21×` wall NPS, `+0.20` depth**.
+- **Tactics & parity:** **`33/33` (100.0%)** on [`tactical_suite.py`](engine/tools/tactical_suite.py) (`movetime=250ms`, both `1T` and `8T` — fixed Gen-3's `pyr_w_peel_64_vs_16` miss via train-only `rare_cv_mult=4` + `triad`/`siege` features); **`1500/1500`** exact quantized PyTorch↔C++ match on [`nnue/parity_sample_gen3_5.rpar`](nnue/parity_sample_gen3_5.rpar) (AVX2, scalar, & Debug: `max_quant_diff=0`, **`MAE=6.80 cp`**, `max=28.26 cp`, **`r=0.999972`**, `peak_acc=5707/32767`, `acc_near_overflow=0`).
+- **White / Draw / Black balance note:** Equal Gen-3.5 self-play (`2,000g`, `6–10` rand plies) measured `41.00% W / 0.05% D / 58.95% B` overall — driven strongly by odd-ply tempo (`7,9` plies where Black searches first: `27.8% W / 72.2% B`, vs even `6,8,10` plies: **`49.4% W / 0.1% D / 50.5% B`**). On **clean `0`-rand openings**, Gen-3.5 flipped **`4 W / 3 B`** across `d=4..6` & `n=25k..200k` (`GP` wins for White, `AP` wins for Black) and scored **`10-10`** (`n=50k`) / **`11-9`** (`n=150k`) across 20 top opening lines (`21 W / 0 D / 19 B`), while `startpos` `d=14` still reads **`+622 cp`** (`g3~h5`, down `-61 cp` from Gen-3's `+683 cp`) due to inherited White-skewed `gen2_v1`/`gen3_v1` labels.
 
-> Champion Gen-3 weights [`nnue/weights/gen3_nnue.rnnue`](nnue/weights/gen3_nnue.rnnue) (`12,725,828` B, SHA-256 `f13dd33c92fbeda9fc34725631f4255f8eac2cdb5cee85095284c506948bb0c2`) were trained on `15,015,133` Gen-3 selfplay positions (`509,479` games @ `25k` nodes from Gen-2 NNUE on 30 server cores) plus **`+25%` replay** (`2,865,256` train-only positions) from `gen2_v1.rbin` using **`AdEMAMix`** (`H=384`, `PairwiseMul`, `FT wd=0`, `head_wd=1e-2`, `WSD`, `EMA`, `λ=0.30`, `K=800`, `scale_cp=450`, `2` epochs). UI eval bar is calibrated directly to `tanh(whiteCp / 1600)` matching `K=800`.
+> Champion Gen-3.5 weights [`nnue/weights/gen3_5_nnue.rnnue`](nnue/weights/gen3_5_nnue.rnnue) (`17,160,260` B, SHA-256 `d6c64aa63e78aa74c442bfb8fcb1421c116d83cec01a23522d59c41ab48cfb1d`) use `das_p2_c2_q0_hl1_tr1_sg1_b1` (`F=16,756`, `H=512`, `PairwiseMul`, `B=1`, `qb=256`, `scale_cp=450`), trained on `gen3_v1` + `+25%` train-only `gen2_v1` + train-only `rare_cv_mult=4` (`14,703,954` train / `1,269,175` pure `gen3_v1` val) with **`AdEMAMix`** (`1` ep, `WSD`, `EMA`, `λ=0.40`, `K=800`, `205.0s` on RTX 3050). UI eval bar is calibrated directly to `tanh(whiteCp / 1600)` matching `K=800`.
 
 ---
 
@@ -58,7 +64,7 @@ g++ -std=c++20 -O3 -march=native -flto=auto -DNDEBUG -pthread \
 engine\bin\asilo.exe --perft 4
 engine\bin\asilo.exe --bench 6 nnue
 engine\bin\asilo.exe --bench 6 classical
-engine\bin\asilo.exe --eval-file nnue\weights\gen3_nnue.rnnue --nnue-parity nnue\parity_sample_gen3.rpar
+engine\bin\asilo.exe --eval-file nnue\weights\gen3_5_nnue.rnnue --nnue-parity nnue\parity_sample_gen3_5.rpar
 ```
 
 ### 3. Verify Rules & Cross-Validation
@@ -98,7 +104,7 @@ Rithmomachia/
 │   ├── server.py               # Local HTTP server serving warm-wood UI & JSON API
 │   ├── static/                 # Board UI, carved SVG pieces & eval sparkline
 │   └── tests/test_rules.py     # 31 canonical rule, Pyramid, victory & notation tests
-├── engine/                     # Asilo 3.0 C++20 engine (bitboards, Lazy SMP, AVX2 NNUE, datagen)
+├── engine/                     # Asilo 3.5 C++20 engine (bitboards, Lazy SMP, AVX2 NNUE, datagen)
 │   ├── src/                    # Core engine, lockless XOR TT, PVS, eval_params.h, nnue, datagen
 │   ├── tests/                  # cross_validate.py, phase4_verify.py, phase4_cpp_audit.cpp
 │   ├── tools/                  # arena.py, tactical_suite.py, verify_dataset.py
@@ -106,10 +112,11 @@ Rithmomachia/
 ├── nnue/                       # Texel tuner, PyTorch NNUE pipeline, ablations & champion net
 │   ├── ABLATION_LOG.md         # 25-config ablation + inverted-U lambda_wdl sweep log
 │   ├── texel_params.txt        # Verified Texel-tuned classical weights (baked into eval_params.h)
-│   ├── weights/gen3_nnue.rnnue # Champion Gen-3 NNUE (12.73 MB, H=384, auto-loaded by default)
+│   ├── weights/gen3_5_nnue.rnnue # Champion Gen-3.5 NNUE (17.16 MB, H=512, triad+siege, auto-loaded)
+│   ├── weights/gen3_nnue.rnnue # Archived Gen-3 NNUE baseline (12.73 MB, fallback)
 │   ├── weights/gen2_nnue.rnnue # Archived Gen-2 NNUE baseline (8.48 MB, fallback)
 │   ├── weights/gen1_nnue.rnnue # Archived Gen-1 NNUE baseline (8.48 MB, fallback)
-│   ├── parity_sample_gen3.rpar # 1,500 stratified Gen-3 val positions for --nnue-parity
+│   ├── parity_sample_gen3_5.rpar # 1,500 stratified Gen-3 val positions for --nnue-parity
 │   └── data/*.json             # Dataset manifests, strict game-ID splits & verify reports
 └── start.bat                   # One-click Windows launcher (builds Asilo if missing)
 ```

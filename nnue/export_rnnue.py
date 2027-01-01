@@ -16,7 +16,7 @@ from features import FeatureSchema, GPUFeatureExtractor
 from model import RithNNUE
 from rbin_loader import filter_positions, game_id_train_val_split, load_rbin
 
-HEADER_FMT = "<4sIIIHBBBBBBBBBBiiiI5I"
+HEADER_FMT = "<4sIIIHBBBBBBBBBBiiiIBBBB4I"
 HEADER_SIZE = 64
 assert struct.calcsize(HEADER_FMT) == HEADER_SIZE
 
@@ -37,9 +37,13 @@ def export_rnnue(
     parity_count: int = 1500,
     split_json: str | Path | None = None,
     val_seed: int = 42,
+    qb_override: int | None = None,
 ) -> dict:
     ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     cfg = ckpt["config"]
+    if qb_override is not None:
+        cfg = dict(cfg)
+        cfg["qb"] = int(qb_override)
     schema = FeatureSchema(**cfg["schema"])
     model = RithNNUE(
         schema=schema,
@@ -89,7 +93,8 @@ def export_rnnue(
         cfg["qb"],
         cfg["scale_cp"],
         sha_head,
-        0, 0, 0, 0, 0,
+        schema.triad_mode, schema.siege_mode, 0, 0,
+        0, 0, 0, 0,
     )
 
     out_p = Path(out_path)
@@ -236,10 +241,11 @@ def main() -> None:
     ap.add_argument("--parity-count", type=int, default=1500)
     ap.add_argument("--split-json", default=None)
     ap.add_argument("--val-seed", type=int, default=42)
+    ap.add_argument("--qb", type=int, default=None, help="Optional output weight quantization scale override (e.g. 128 or 256)")
     args = ap.parse_args()
     export_rnnue(
         args.ckpt, args.out, args.data, args.parity_out,
-        args.parity_count, args.split_json, args.val_seed
+        args.parity_count, args.split_json, args.val_seed, args.qb
     )
 
 

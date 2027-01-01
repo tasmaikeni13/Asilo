@@ -1,0 +1,93 @@
+{
+  "config": {
+    "schema": {
+      "persp_mode": 2,
+      "pyr_mode": 2,
+      "cnt_mode": 2,
+      "quiet_mode": 0,
+      "bucket_mode": 0,
+      "stm_out_split": false,
+      "hl_mode": 1,
+      "triad_mode": 1,
+      "siege_mode": 1
+    },
+    "hidden_size": 512,
+    "activation": 2,
+    "qa": 255,
+    "qb": 64,
+    "scale_cp": 450,
+    "epochs": 1,
+    "batch_size": 16384,
+    "lr": 0.0003,
+    "weight_decay": 0.0,
+    "head_wd": 0.01,
+    "optimizer": "ademamix",
+    "sam_rho": 0.0,
+    "lr_schedule": "wsd",
+    "use_ema": true,
+    "ema_decay": 0.995,
+    "wdl_lambda": 0.3,
+    "eval_scale_k": 800.0,
+    "seed": 2044,
+    "drop_captures": false,
+    "drop_imm_proper": false,
+    "max_abs_score": 12000,
+    "split_stats": {
+      "total_games": 509479,
+      "train_games": 458531,
+      "val_games": 50948,
+      "overlap_games": 0,
+      "train_positions": 13517405,
+      "val_positions": 1497728,
+      "val_frac_actual": 0.09974790100094351
+    },
+    "replay_stats": {
+      "path": "nnue/data/gen2_v1.rbin",
+      "frac_requested": 0.25,
+      "positions_added": 2865256,
+      "split_stats": {
+        "total_games": 203051,
+        "train_games": 182746,
+        "val_games": 20305,
+        "overlap_games": 0,
+        "train_positions": 9014464,
+        "val_positions": 1002917,
+        "val_frac_actual": 0.10011768545091776
+      }
+    },
+    "rare_cv_mult": 1,
+    "rare_cv_added": 0,
+    "filtered_train_positions": 14326281,
+    "filtered_val_positions": 1269175,
+    "elapsed_s": 209.75269050000134,
+    "params": 8580097
+  },
+  "best": {
+    "epoch": 1,
+    "train_loss": 0.6129636731083433,
+    "lr": 6.010487462560193e-06,
+    "used_ema": true,
+    "epoch_ms": 203340.44859999995,
+    "val_loss": 0.6088947906304785,
+    "val_bce_wdl": 0.5442615693234533,
+    "val_bce_search": 0.6365947405856659,
+    "val_mae_cp": 185.51756258987137,
+    "val_rmse_cp": 229.7904008764117,
+    "val_wdl_auc": 0.8152686181186797
+  },
+  "curve": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6129636731083433,
+      "lr": 6.010487462560193e-06,
+      "used_ema": true,
+      "epoch_ms": 203340.44859999995,
+      "val_loss": 0.6088947906304785,
+      "val_bce_wdl": 0.5442615693234533,
+      "val_bce_search": 0.6365947405856659,
+      "val_mae_cp": 185.51756258987137,
+      "val_rmse_cp": 229.7904008764117,
+      "val_wdl_auc": 0.8152686181186797
+    }
+  ]
+}

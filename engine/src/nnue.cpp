@@ -102,10 +102,214 @@ static inline uint32_t compute_layout(const Header& hdr, Network::Layout& lay) n
         lay.hl_off = cur;
         cur += 2 * 2 * 38; // 152: (color/enemy, >=2 or >=3, half_line 0..37)
     }
+    if (hdr.triad_mode >= 1) {
+        lay.triad_off = cur;
+        cur += 2 * 2 * 38 + 2 * 3 * 3 + 2 * 3; // 152 + 18 + 6 = 176
+    }
+    if (hdr.siege_mode >= 1) {
+        lay.siege_off = cur;
+        cur += 2 * 6; // 12
+    }
 
     lay.total = cur;
     return static_cast<uint32_t>(cur);
 }
+
+namespace {
+
+struct TriadState {
+    uint64_t live_lines = 0; // bits 0..37
+    uint64_t eh_lines = 0;   // bits 0..37
+    uint16_t glob = 0;       // bits 0..8: prog*3 + {0:>=1 live line, 1:>=2 live lines, 2:eh}; bits 9..11: 3-of-3 off-line
+};
+
+static inline int exact_isqrt(int prod) noexcept {
+    int r = static_cast<int>(std::sqrt(static_cast<double>(prod)) + 0.5);
+    return (r * r == prod) ? r : 0;
+}
+
+static inline void check_pair_completions(int a, int b,
+                                          const uint8_t alive_val[362],
+                                          const uint8_t eh_val[362],
+                                          uint8_t out_live[3],
+                                          uint8_t out_eh[3]) noexcept {
+    auto hit = [&](int prog, int t) noexcept {
+        if (t >= 1 && t <= 361 && t != a && t != b) {
+            if (alive_val[t]) out_live[prog] = 1;
+            if (eh_val[t]) out_eh[prog] = 1;
+        }
+    };
+    int d = b - a;
+    hit(0, b + d);
+    hit(0, a - d);
+    if (((a + b) & 1) == 0) hit(0, (a + b) >> 1);
+
+    int bb = b * b;
+    if (bb % a == 0) hit(1, bb / a);
+    int aa = a * a;
+    if (aa % b == 0) hit(1, aa / b);
+    int r = exact_isqrt(a * b);
+    if (r > a && r < b) hit(1, r);
+
+    int ab = a * b;
+    int den1 = 2 * a - b;
+    if (den1 > 0 && ab % den1 == 0) hit(2, ab / den1);
+    int den2 = 2 * b - a;
+    if (den2 > 0 && ab % den2 == 0) hit(2, ab / den2);
+    int two_ab = 2 * ab;
+    if (two_ab % (a + b) == 0) hit(2, two_ab / (a + b));
+}
+
+static inline TriadState compute_triad_state(const Position& pos, int c) noexcept {
+    TriadState ts{};
+    if (pos.enemy_half_count[c] < 2) return ts;
+
+    uint8_t alive_val[362] = {};
+    uint8_t eh_val[362] = {};
+    Bitboard mine = pos.occ_color[c];
+    while (mine) {
+        int val = pos.piece_value(pos.board[mine.pop_lsb()]);
+        if (val >= 1 && val <= 361) alive_val[val] = 1;
+    }
+
+    int half = (c == WHITE) ? 1 : 0;
+    Bitboard eh_occ = pos.occ_color[c] & (half ? BB_BLACK_HALF : BB_WHITE_HALF);
+    uint64_t touched = 0;
+    Bitboard tmp = eh_occ;
+    int distinct_eh[24];
+    int nd = 0;
+    while (tmp) {
+        int sq = tmp.pop_lsb();
+        int val = pos.piece_value(pos.board[sq]);
+        if (val >= 1 && val <= 361 && !eh_val[val]) {
+            eh_val[val] = 1;
+            distinct_eh[nd++] = val;
+        }
+        for (int k = 0; k < 4; ++k) {
+            uint8_t li = SQ_TO_HALF_LINES[sq][k];
+            if (li != 0xFF) touched |= (1ULL << li);
+        }
+    }
+
+    uint64_t prog_live_lines[3] = {0, 0, 0};
+    uint8_t prog_eh_any[3] = {0, 0, 0};
+    while (touched) {
+        int li = lsb64(touched);
+        touched &= touched - 1;
+        Bitboard on_line = eh_occ & HALF_LINES[half][li].mask;
+        if (on_line.popcount() < 2) continue;
+        int vals[8], n = 0;
+        while (on_line) vals[n++] = pos.piece_value(pos.board[on_line.pop_lsb()]);
+        uint8_t llive[3] = {0, 0, 0};
+        uint8_t leh[3] = {0, 0, 0};
+        for (int i = 0; i < n; ++i) {
+            for (int j = i + 1; j < n; ++j) {
+                int a = vals[i], b = vals[j];
+                if (a <= 0 || b <= 0 || a == b) continue;
+                if (a > b) std::swap(a, b);
+                check_pair_completions(a, b, alive_val, eh_val, llive, leh);
+            }
+        }
+        bool any_l = false, any_e = false;
+        for (int p = 0; p < 3; ++p) {
+            if (llive[p]) { any_l = true; prog_live_lines[p] |= (1ULL << li); }
+            if (leh[p])   { any_e = true; prog_eh_any[p] = 1; }
+        }
+        if (any_l) ts.live_lines |= (1ULL << li);
+        if (any_e) ts.eh_lines   |= (1ULL << li);
+    }
+
+    for (int p = 0; p < 3; ++p) {
+        int lc = popcnt64(prog_live_lines[p]);
+        if (lc >= 1) ts.glob |= static_cast<uint16_t>(1u << (p * 3 + 0));
+        if (lc >= 2) ts.glob |= static_cast<uint16_t>(1u << (p * 3 + 1));
+        if (prog_eh_any[p]) ts.glob |= static_cast<uint16_t>(1u << (p * 3 + 2));
+    }
+
+    if (nd >= 3) {
+        static const uint8_t zero_val[362] = {};
+        uint8_t dummy_l[3] = {0, 0, 0};
+        uint8_t off_eh[3] = {0, 0, 0};
+        for (int i = 0; i < nd; ++i) {
+            for (int j = i + 1; j < nd; ++j) {
+                int a = distinct_eh[i], b = distinct_eh[j];
+                if (a > b) std::swap(a, b);
+                check_pair_completions(a, b, zero_val, eh_val, dummy_l, off_eh);
+            }
+        }
+        for (int p = 0; p < 3; ++p) {
+            if (off_eh[p]) ts.glob |= static_cast<uint16_t>(1u << (9 + p));
+        }
+    }
+    return ts;
+}
+
+static inline uint8_t compute_siege_bits(const Position& pos, int c) noexcept {
+    int opp = other_color(c);
+    Bitboard occ = pos.occ_color[c];
+    Bitboard opp_occ = pos.occ_color[opp];
+    int n_siege = 0, n_near = 0;
+    bool big_siege = false, big_near = false;
+    while (occ) {
+        int sq = occ.pop_lsb();
+        int adj = ORTH1_COUNT[sq];
+        int oadj = (ORTH1_MASK[sq] & opp_occ).popcount();
+        if (oadj == adj) {
+            ++n_siege;
+            if (pos.piece_value(pos.board[sq]) >= 64) big_siege = true;
+        } else if (oadj == adj - 1) {
+            ++n_near;
+            if (pos.piece_value(pos.board[sq]) >= 64) big_near = true;
+        }
+    }
+    uint8_t b = 0;
+    if (n_siege >= 1) b |= static_cast<uint8_t>(1u << 0);
+    if (n_siege >= 2) b |= static_cast<uint8_t>(1u << 1);
+    if (big_siege)    b |= static_cast<uint8_t>(1u << 2);
+    if (n_near >= 1)  b |= static_cast<uint8_t>(1u << 3);
+    if (n_near >= 2)  b |= static_cast<uint8_t>(1u << 4);
+    if (big_near)     b |= static_cast<uint8_t>(1u << 5);
+    return b;
+}
+
+static inline void emit_triad_diff(const Network* net, int triad_off, int enemy,
+                                   uint64_t old_live, uint64_t new_live,
+                                   uint64_t old_eh, uint64_t new_eh,
+                                   uint16_t old_glob, uint16_t new_glob,
+                                   int16_t* acc) noexcept {
+    uint64_t add_l = new_live & ~old_live;
+    uint64_t sub_l = old_live & ~new_live;
+    while (add_l) { int li = lsb64(add_l); add_l &= add_l - 1; net->add_feature(triad_off + (enemy * 2 + 0) * 38 + li, acc); }
+    while (sub_l) { int li = lsb64(sub_l); sub_l &= sub_l - 1; net->sub_feature(triad_off + (enemy * 2 + 0) * 38 + li, acc); }
+
+    uint64_t add_e = new_eh & ~old_eh;
+    uint64_t sub_e = old_eh & ~new_eh;
+    while (add_e) { int li = lsb64(add_e); add_e &= add_e - 1; net->add_feature(triad_off + (enemy * 2 + 1) * 38 + li, acc); }
+    while (sub_e) { int li = lsb64(sub_e); sub_e &= sub_e - 1; net->sub_feature(triad_off + (enemy * 2 + 1) * 38 + li, acc); }
+
+    uint16_t add_g = static_cast<uint16_t>(new_glob & ~old_glob);
+    uint16_t sub_g = static_cast<uint16_t>(old_glob & ~new_glob);
+    for (int b = 0; b < 9; ++b) {
+        if ((add_g >> b) & 1u) net->add_feature(triad_off + 152 + enemy * 9 + b, acc);
+        if ((sub_g >> b) & 1u) net->sub_feature(triad_off + 152 + enemy * 9 + b, acc);
+    }
+    for (int p = 0; p < 3; ++p) {
+        if ((add_g >> (9 + p)) & 1u) net->add_feature(triad_off + 170 + enemy * 3 + p, acc);
+        if ((sub_g >> (9 + p)) & 1u) net->sub_feature(triad_off + 170 + enemy * 3 + p, acc);
+    }
+}
+
+static inline void emit_siege_diff(const Network* net, int siege_off, int enemy,
+                                   uint8_t old_b, uint8_t new_b, int16_t* acc) noexcept {
+    uint8_t add_b = static_cast<uint8_t>(new_b & ~old_b);
+    uint8_t sub_b = static_cast<uint8_t>(old_b & ~new_b);
+    for (int k = 0; k < 6; ++k) {
+        if ((add_b >> k) & 1u) net->add_feature(siege_off + enemy * 6 + k, acc);
+        if ((sub_b >> k) & 1u) net->sub_feature(siege_off + enemy * 6 + k, acc);
+    }
+}
+
+} // namespace
 
 bool Network::using_avx2() noexcept {
     return RITH_NNUE_USE_AVX2 != 0;
@@ -179,7 +383,8 @@ bool Network::load(const std::string& path, std::string& err) {
         err = "Invalid NNUE bucket_mode";
         return false;
     }
-    if (hdr.pyr_mode > 2 || hdr.cnt_mode > 2 || hdr.quiet_mode > 1 || hdr.hl_mode > 1) {
+    if (hdr.pyr_mode > 2 || hdr.cnt_mode > 2 || hdr.quiet_mode > 1 || hdr.hl_mode > 1
+        || hdr.triad_mode > 1 || hdr.siege_mode > 1) {
         err = "Invalid NNUE auxiliary feature mode";
         return false;
     }
@@ -291,6 +496,8 @@ void Network::dump_info(std::ostream& os) const {
        << " cnt=" << static_cast<int>(hdr_.cnt_mode)
        << " quiet=" << static_cast<int>(hdr_.quiet_mode)
        << " hl=" << static_cast<int>(hdr_.hl_mode)
+       << " triad=" << static_cast<int>(hdr_.triad_mode)
+       << " siege=" << static_cast<int>(hdr_.siege_mode)
        << " qa=" << hdr_.qa << " qb=" << hdr_.qb << " scale=" << hdr_.scale_cp
        << " simd=" << (using_avx2() ? "AVX2" : "SCALAR") << "\n";
 }
@@ -405,6 +612,31 @@ int Network::extract_features(const Position& pos, int persp, int* out_idx, int 
             }
         }
     }
+    if (hdr_.triad_mode >= 1) {
+        for (int c = 0; c < 2; ++c) {
+            int enemy = is_single ? c : ((c != p) ? 1 : 0);
+            TriadState ts = compute_triad_state(pos, c);
+            uint64_t lm = ts.live_lines;
+            while (lm) { int li = lsb64(lm); lm &= lm - 1; push(layout_.triad_off + (enemy * 2 + 0) * 38 + li); }
+            uint64_t em = ts.eh_lines;
+            while (em) { int li = lsb64(em); em &= em - 1; push(layout_.triad_off + (enemy * 2 + 1) * 38 + li); }
+            for (int b = 0; b < 9; ++b) {
+                if ((ts.glob >> b) & 1u) push(layout_.triad_off + 152 + enemy * 9 + b);
+            }
+            for (int pr = 0; pr < 3; ++pr) {
+                if ((ts.glob >> (9 + pr)) & 1u) push(layout_.triad_off + 170 + enemy * 3 + pr);
+            }
+        }
+    }
+    if (hdr_.siege_mode >= 1) {
+        for (int c = 0; c < 2; ++c) {
+            int enemy = is_single ? c : ((c != p) ? 1 : 0);
+            uint8_t sb = compute_siege_bits(pos, c);
+            for (int k = 0; k < 6; ++k) {
+                if ((sb >> k) & 1u) push(layout_.siege_off + enemy * 6 + k);
+            }
+        }
+    }
     return n;
 }
 
@@ -443,8 +675,8 @@ void Network::sub_feature(int feat_idx, int16_t* acc) const noexcept {
 void Network::refresh_accumulator(const Position& pos, int persp, int16_t* acc) const noexcept {
     const int H = hdr_.hidden_size;
     std::memcpy(acc, ft_b_aligned_, static_cast<size_t>(H) * sizeof(int16_t));
-    int feats[256];
-    int nf = extract_features(pos, persp, feats, 256);
+    int feats[640];
+    int nf = extract_features(pos, persp, feats, 640);
     for (int i = 0; i < nf; ++i) {
         add_feature(feats[i], acc);
     }
@@ -600,7 +832,7 @@ void AccStack::stamp_slot(AccSlot& s, const StateInfo* st, int stm) const noexce
     s.valid = 1;
 }
 
-void AccStack::apply_step_delta(const AccSlot& prev_slot, AccSlot& cur_slot,
+void AccStack::apply_step_delta(const Position& pos, const AccSlot& prev_slot, AccSlot& cur_slot,
                                 const StateInfo* cur_st, int prev_stm, int cur_stm) const noexcept {
     (void)prev_stm;
     (void)cur_stm;
@@ -615,6 +847,8 @@ void AccStack::apply_step_delta(const AccSlot& prev_slot, AccSlot& cur_slot,
     // Compute exact post-step enemy-half counts and half-line counts from prev_slot + StateInfo delta
     uint8_t new_eh[2] = {prev_slot.eh_count[0], prev_slot.eh_count[1]};
     uint8_t touched_hl[2][38] = {};
+    bool triad_dirty[2] = {false, false};
+    bool board_changed = (cur_st->moved_from >= 0 && cur_st->moved_pid >= 0) || (cur_st->num_captures > 0);
     if (hdr.hl_mode >= 1) {
         std::memcpy(cur_slot.hl_cnt, prev_slot.hl_cnt, sizeof(cur_slot.hl_cnt));
     }
@@ -630,18 +864,39 @@ void AccStack::apply_step_delta(const AccSlot& prev_slot, AccSlot& cur_slot,
     };
     if (cur_st->moved_from >= 0 && cur_st->moved_pid >= 0) {
         int mc = PIECE_SPECS[cur_st->moved_pid].color;
-        if (is_enemy_half(mc, cur_st->moved_from)) { --new_eh[mc]; bump_hl(mc, cur_st->moved_from, -1); }
-        if (is_enemy_half(mc, cur_st->moved_to)) { ++new_eh[mc]; bump_hl(mc, cur_st->moved_to, +1); }
+        if (is_enemy_half(mc, cur_st->moved_from)) { --new_eh[mc]; bump_hl(mc, cur_st->moved_from, -1); triad_dirty[mc] = true; }
+        if (is_enemy_half(mc, cur_st->moved_to)) { ++new_eh[mc]; bump_hl(mc, cur_st->moved_to, +1); triad_dirty[mc] = true; }
     }
     for (int i = 0; i < cur_st->num_captures; ++i) {
         const CaptureUndo& u = cur_st->captures[i];
+        int cc = PIECE_SPECS[u.pid].color;
+        triad_dirty[cc] = true; // capture or pyramid peel changes alive_val / piece_value
         if (u.new_pyr_mask == 0) {
-            int cc = PIECE_SPECS[u.pid].color;
             if (is_enemy_half(cc, u.sq)) { --new_eh[cc]; bump_hl(cc, u.sq, -1); }
         }
     }
     cur_slot.eh_count[0] = new_eh[0];
     cur_slot.eh_count[1] = new_eh[1];
+
+    if (hdr.triad_mode >= 1) {
+        for (int c = 0; c < 2; ++c) {
+            if (triad_dirty[c]) {
+                TriadState ts = compute_triad_state(pos, c);
+                cur_slot.triad_live[c] = ts.live_lines;
+                cur_slot.triad_eh[c] = ts.eh_lines;
+                cur_slot.triad_glob[c] = ts.glob;
+            } else {
+                cur_slot.triad_live[c] = prev_slot.triad_live[c];
+                cur_slot.triad_eh[c] = prev_slot.triad_eh[c];
+                cur_slot.triad_glob[c] = prev_slot.triad_glob[c];
+            }
+        }
+    }
+    if (hdr.siege_mode >= 1) {
+        for (int c = 0; c < 2; ++c) {
+            cur_slot.siege_bits[c] = board_changed ? compute_siege_bits(pos, c) : prev_slot.siege_bits[c];
+        }
+    }
 
     for (int p = 0; p < num_p; ++p) {
         std::memcpy(cur_slot.values[p], prev_slot.values[p], static_cast<size_t>(H) * sizeof(int16_t));
@@ -812,6 +1067,27 @@ void AccStack::apply_step_delta(const AccSlot& prev_slot, AccSlot& cur_slot,
                 }
             }
         }
+
+        // 6. Exact 2-of-3 AP/GP/HP triad & 3-of-3 off-line deltas
+        if (hdr.triad_mode >= 1) {
+            for (int c = 0; c < 2; ++c) {
+                if (!triad_dirty[c]) continue;
+                int enemy = is_single ? c : ((c != p) ? 1 : 0);
+                emit_triad_diff(net, lay.triad_off, enemy,
+                                prev_slot.triad_live[c], cur_slot.triad_live[c],
+                                prev_slot.triad_eh[c], cur_slot.triad_eh[c],
+                                prev_slot.triad_glob[c], cur_slot.triad_glob[c], acc);
+            }
+        }
+
+        // 7. Exact Siege / near-Siege deltas
+        if (hdr.siege_mode >= 1 && board_changed) {
+            for (int c = 0; c < 2; ++c) {
+                if (prev_slot.siege_bits[c] == cur_slot.siege_bits[c]) continue;
+                int enemy = is_single ? c : ((c != p) ? 1 : 0);
+                emit_siege_diff(net, lay.siege_off, enemy, prev_slot.siege_bits[c], cur_slot.siege_bits[c], acc);
+            }
+        }
     }
 }
 
@@ -855,11 +1131,12 @@ int32_t AccStack::evaluate(const Position& pos, int ply) noexcept {
             }
         }
 
-        if (found_ancestor) {
+        bool need_pos_cur = (net->header().triad_mode >= 1 || net->header().siege_mode >= 1);
+        if (found_ancestor && (!need_pos_cur || depth_back == 1)) {
             for (int k = depth_back - 1; k >= 0; --k) {
                 int cp = chain_ply[k];
                 int pp = cp - 1;
-                apply_step_delta(slots[pp], slots[cp], chain[k], chain_stm[k] ^ 1, chain_stm[k]);
+                apply_step_delta(pos, slots[pp], slots[cp], chain[k], chain_stm[k] ^ 1, chain_stm[k]);
                 uint8_t eh0 = slots[cp].eh_count[0], eh1 = slots[cp].eh_count[1];
                 stamp_slot(slots[cp], chain[k], chain_stm[k]);
                 slots[cp].eh_count[0] = eh0;
@@ -886,6 +1163,19 @@ int32_t AccStack::evaluate(const Position& pos, int ply) noexcept {
                             if (li != 0xFF) ++target.hl_cnt[c][li];
                         }
                     }
+                }
+            }
+            if (net->header().triad_mode >= 1) {
+                for (int c = 0; c < 2; ++c) {
+                    TriadState ts = compute_triad_state(pos, c);
+                    target.triad_live[c] = ts.live_lines;
+                    target.triad_eh[c] = ts.eh_lines;
+                    target.triad_glob[c] = ts.glob;
+                }
+            }
+            if (net->header().siege_mode >= 1) {
+                for (int c = 0; c < 2; ++c) {
+                    target.siege_bits[c] = compute_siege_bits(pos, c);
                 }
             }
         }

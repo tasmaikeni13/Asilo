@@ -387,3 +387,46 @@ All runs share `das_p2_c2_q0_hl1_b1` (`F=16,568`, `PairwiseMul`, `B=1`), `FT wd=
 - **White / Draw / Black evolution (nuanced picture!):**
   - Across all **`2,000` equal-Gen-3 H2H games** (`6–10` random opening plies, `mt=50` + `n=15k`), **White won `1,023` (`51.15%`) / Draw `5` (`0.25%`) / Black `972` (`48.60%`)** — nearly even!
   - **Caveat:** Those `2,000` games start from randomized openings (`6–10` plies), NOT the initial position. On the exact unrandomized startpos at `d=9`, `Asilo 3.0` still outputs **`+790 cp` static / `+830 cp` at `d=9`**. Whether `0`-rand perfect play truly balances or favors White remains open for **Gen-4/Gen-5** (recommended next: `~20M` @ `45k` nodes or exact 2-of-3 AP/GP/HP triad + hanging/Siege features, sparse-endgame replay, and a deep `0`-rand `MultiPV 5` opening gauntlet).
+
+---
+
+## 11. Asilo 3.5 — Exact Triad + Siege Features, `H=512`, `qb=256`, & Rare-CV Replay
+
+### 11.1 Dataset Audit & Backward-Compatible Feature Expansion
+- **Audit (`gen3_v1`/`gen2_v1`/`gen1_v1`, `21.6M` filtered train rows):** `0` positions have `<= 32` pieces anywhere across all three `.rbin` datasets; `gen2_v1` contains `11.4×` more `de_corpore` (`53,460` vs `4,703`) and `4.9×` more `de_bonis` (`23,771` vs `4,806`) than `gen3_v1`.
+- **Header (`sizeof(Header)==64`, `RNNUE_VERSION==1` preserved):** Promoted `triad_mode` and `siege_mode` from `reserved[0]` bytes (`gen1/gen2/gen3` still load bit-identically with `0, 0`):
+  - **`triad_mode=1` (`176` feats):** exact 2-of-3 AP/GP/HP half-line threats (`live` & `in_eh` × `38` lines × `2` sides), global prog-type thermometer (`9` × `2`), and 3-of-3 off-line enemy-half triads (`3` × `2`). Uses exact `piece_value()` (including damaged Pyramid sums) and duplicate-safe `scatter_add_` in PyTorch.
+  - **`siege_mode=1` (`12` feats):** exact Siege (`>=1`, `>=2`, `val>=64`) and 1-away near-Siege flags per side.
+  - **Training speedups:** CSR pad-stripping in `nnue/model.py` (`0.00e+00` diff, **`2.05×` faster / `2.2×` less VRAM** at `bs=16384`); `--qb 256` export override (`4×` finer output quantization at `0%` NPS cost); train-only `--rare-cv-mult`.
+
+### 11.2 Controlled Ablations on Existing `gen3_v1` + `gen2_v1` (Pure `gen3_v1` Val: `1,269,175` pos)
+All H2H matches run vs `gen3_nnue.rnnue` (`asilo_g35_chk.exe`, `--verify` ON, `0` errors; all nets passed `1500/1500` exact parity).
+
+| Run | `H` | Feats | `ep` / `λ` / `cv` / `r` | `val_loss` | `auc` | `mt=50` | `n=15k` | Combined / Note |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
+| `g35_h384_r74_qb256` | 384 | `16,568` | `2ep / 0.30 / 1 / 0.74` | `0.60986` | `0.8133` | `-10.4` (`200g`) | `-41.9` (`200g`) | Full `gen2_v1` replay hurts |
+| `g35_h384_b4_r25_qb256` | 384 | `16,568` (`B=4`) | `2ep / 0.30 / 1 / 0.25` | `0.60939` | `0.8144` | `+24.4` (`200g`) | `-8.7` (`200g`) | Flat/mixed |
+| `g35_h512_r25_qb256` | 512 | `16,568` | `2ep / 0.30 / 1 / 0.25` | `0.60938` | `0.8164` | `-17.4` (`400g`) | `+12.2` (`400g`) | `800g`: `-2.6 ± 18.3` |
+| `g35_h384_1ep_r25` | 384 | `16,568` | `1ep / 0.30 / 1 / 0.25` | `0.60910` | `0.8141` | `-7.0` (`200g`) | `+7.0` (`200g`) | `1ep WSD` control |
+| `g35_h384_tr1_r25` | 384 | `16,744` | `1ep / 0.30 / 1 / 0.25` | `0.60900` | `0.8143` | `-8.7` (`200g`) | `+10.4` (`200g`) | `+triad1` (`-3.6%` NPS) |
+| `g35_h384_tr1_sg1_r25` | 384 | `16,756` | `1ep / 0.30 / 1 / 0.25` | `0.60901` | `0.8147` | `-3.5` (`200g`) | `+15.7` (`200g`) | `+siege1` |
+| `g35_h384_tr1_sg1_cv4_r25` | 384 | `16,756` | `1ep / 0.30 / 4 / 0.25` | `0.60907` | `0.8146` | `-25.2` (`400g`) | `+6.1` (`400g`) | `800g`: `-9.6 ± 20.4` |
+| `g35_h512_tr1_cv4_r25` | 512 | `16,744` | `1ep / 0.30 / 4 / 0.25` | `0.60899` | `0.8156` | `-18.3` (`400g`) | `-0.9` (`400g`) | `800g`: `-9.6 ± 18.9` (no `siege1`) |
+| `g35_h512_tr1_sg1_cv4_r25` | 512 | `16,756` | `1ep / 0.30 / 4 / 0.25` | `0.60894` | `0.8156` | `+11.3` (`400g`) | `+20.0` (`400g`) | `800g`: **`+15.6 ± 18.5`** (`LOS 95.2%`) |
+| **`g35_h512_tr1_sg1_cv4_l040` (champ)** | **512** | **`16,756`** | **`1ep / 0.40 / 4 / 0.25`** | **`0.59909`** (`λ=0.4`) | **`0.8232`** | **`+24.4` (`400g`)** | **`+44.5` (`400g`)** | **`800g`: `+34.4 ± 19.8` (`LOS 100.0%`)** |
+
+### 11.3 Promoted Champion & Independent `seed=9998` Validation (`verify=ON`, `0` errors)
+- **File:** `nnue/weights/gen3_5_nnue.rnnue` (`17,160,260` B, SHA-256 `d6c64aa63e78aa74c442bfb8fcb1421c116d83cec01a23522d59c41ab48cfb1d`, identical to `g35_h512_tr1_sg1_cv4_l040.rnnue`).
+- **Parity (`nnue/parity_sample_gen3_5.rpar`, 1,500 stratified val pos):** AVX2 / SCALAR / Debug all **`1500/1500` exact**, `max_quant_diff=0`, **`MAE=6.80 cp`**, `max=28.26 cp`, **`pearson_r=0.999972`**, `peak_acc=5707/32767`, `acc_near_overflow=0`. Backward-compat check on `gen3_nnue.rnnue`: **`1500/1500` exact**. Incremental `AccStack` stress test: **`5,916/5,916` exact** (`112` captures, `480` null moves, `772` `depth_back=2`).
+- **Independent `seed=9998` matchups (`asilo.exe` PGO, `0` errors):**
+  - vs `gen3_nnue` (`n=15k`, `400g`): **`222-1-177` (`+39.2 ± 28.9 Elo`, `LOS 99.7%`, `A=W 55.8%`, `A=B 55.5%`)**; pooled `800g` (`s8303+s9998`): **`447-2-351` (`+41.9 ± 20.8`, `LOS 100.0%`)**
+  - vs `gen3_nnue` (`d=4`, `200g`): **`108-1-91` (`+29.6 ± 39.9 Elo`, `LOS 92.9%`)**
+  - vs `gen3_nnue` (`mt=50`, `400g`): `199-2-199` (`0.0 ± 27.0 Elo`); pooled `800g` (`s8303+s9998`): **`412-4-384` (`+12.2 ± 18.7`, `LOS 89.9%`)**; all **`1,800g`** vs Gen-3 pooled: **`967-7-826` (`+27.3 ± 13.2`, `LOS 100.0%`)**
+  - vs `gen2_nnue` (`mt=50`, `200g`): **`170-0-30` (`+301.3 ± 65.9 Elo`, `LLR=+2.76`, `A=W 93.0%`, `A=B 77.0%`)**
+  - vs `gen1_nnue` (`mt=50`, `120g`): **`116-0-4` (`+585.0 ± 318.3 Elo`)**
+  - vs `Texel_Classical` (`mt=50`, `120g`): **`115-0-5` (`+544.7 ± 218.0 Elo`)**
+- **Tactics & speed (`asilo.exe` PGO, 0 code warnings, 12 `.gcda` files):** **`33/33` (`100.0%`)** at `mt=250` for both `1T` and `8T` (**fixed `pyr_w_peel_64_vs_16`**; `quiet_bench` SMP `5.21×` NPS, `+0.20` depth). `bench 6 nnue`: **`73,195` nodes / `66 ms`** (`-29.5%` nodes vs Gen-3); `bench 8 nnue`: **`334,275` nodes / `271 ms`** (`-30.1%` nodes vs Gen-3); `bench 6 classical`: `242,830` nodes.
+- **White / Draw / Black & opening balance findings:**
+  - Equal Gen-3.5 vs Gen-3.5 (`2,000g`, `6–10` rand plies): **`41.00% W / 0.05% D / 58.95% B`** (`n=15k`: `39.20% / 0.00% / 60.80%`; `mt=50`: `42.80% / 0.10% / 57.10%`). Breakdown by opening-ply parity reveals a large first-searcher tempo effect: **even plies (`6,8,10`, W to move, `1,222g`) = `49.43% W / 0.08% D / 50.49% B`**, vs **odd plies (`7,9`, B to move, `778g`) = `27.76% W / 72.24% B`**.
+  - Clean `0`-rand `startpos` self-play (`d=4..6`, `n=25k..200k`, `1T`): **`4 W / 3 B`** (every White win = `GP`, every Black win = `AP`). Across `20` top engine opening lines (`5 W × 4 B`): `n=50k` **`10 W / 10 B`**, `n=150k` **`11 W / 9 B`** (**`21 W / 0 D / 19 B`** combined).
+  - `0`-rand `startpos` eval (`8T`, `MultiPV 5`): `+843 cp` static, `+807 cp` at `d=9` (`a2~b5`), **`+622 cp` at `d=14` (`g3~h5`, down `-61 cp` from Gen-3's `+683 cp`)** — reflecting inherited White-skew from `gen2_v1`/`gen3_v1` labels. Gen-4 datagen from `gen3_5_nnue` is the key step to break that feedback loop.

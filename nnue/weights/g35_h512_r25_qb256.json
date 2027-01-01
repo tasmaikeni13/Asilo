@@ -1,0 +1,120 @@
+{
+  "file": "nnue\\weights\\g35_h512_r25_qb256.rnnue",
+  "file_size_bytes": 16967748,
+  "sha256": "6d5e2a21d1f9445ac38ab310c3373f319c8f96938d844b9f10acfb00fc07f5a3",
+  "exported_at_utc": "2027-01-01T07:49:37Z",
+  "version": 1,
+  "feature_schema_ver": 1,
+  "config": {
+    "schema": {
+      "persp_mode": 2,
+      "pyr_mode": 2,
+      "cnt_mode": 2,
+      "quiet_mode": 0,
+      "bucket_mode": 0,
+      "stm_out_split": false,
+      "hl_mode": 1
+    },
+    "hidden_size": 512,
+    "activation": 2,
+    "qa": 255,
+    "qb": 256,
+    "scale_cp": 450,
+    "epochs": 2,
+    "batch_size": 16384,
+    "lr": 0.0003,
+    "weight_decay": 0.0,
+    "head_wd": 0.01,
+    "optimizer": "ademamix",
+    "sam_rho": 0.0,
+    "lr_schedule": "wsd",
+    "use_ema": true,
+    "ema_decay": 0.995,
+    "wdl_lambda": 0.3,
+    "eval_scale_k": 800.0,
+    "seed": 2044,
+    "drop_captures": false,
+    "drop_imm_proper": false,
+    "max_abs_score": 12000,
+    "split_stats": {
+      "total_games": 509479,
+      "train_games": 458531,
+      "val_games": 50948,
+      "overlap_games": 0,
+      "train_positions": 13517405,
+      "val_positions": 1497728,
+      "val_frac_actual": 0.09974790100094351
+    },
+    "replay_stats": {
+      "path": "nnue/data/gen2_v1.rbin",
+      "frac_requested": 0.25,
+      "positions_added": 2865256,
+      "split_stats": {
+        "total_games": 203051,
+        "train_games": 182746,
+        "val_games": 20305,
+        "overlap_games": 0,
+        "train_positions": 9014464,
+        "val_positions": 1002917,
+        "val_frac_actual": 0.10011768545091776
+      }
+    },
+    "filtered_train_positions": 14326281,
+    "filtered_val_positions": 1269175,
+    "elapsed_s": 557.6849767000003,
+    "params": 8483841
+  },
+  "schema_short": "das_p2_c2_q0_hl1_b1",
+  "num_features": 16568,
+  "num_buckets": 1,
+  "num_persp": 2,
+  "quant_stats": {
+    "ft_w_min": -136,
+    "ft_w_max": 155,
+    "ft_b_min": -43,
+    "ft_b_max": 49,
+    "out_w_min": -68,
+    "out_w_max": 59,
+    "out_b_min": 4663,
+    "out_b_max": 4663
+  },
+  "train_metrics": {
+    "epoch": 1,
+    "train_loss": 0.6142105316804138,
+    "lr": 0.0003,
+    "used_ema": false,
+    "epoch_ms": 271841.3199000006,
+    "val_loss": 0.6093780435463736,
+    "val_bce_wdl": 0.5436159016006953,
+    "val_bce_search": 0.637561821194132,
+    "val_mae_cp": 194.5955035751571,
+    "val_rmse_cp": 241.82030492237823,
+    "val_wdl_auc": 0.8164100425826899
+  },
+  "dataset_path": "nnue/data/gen3_v1.rbin",
+  "dataset_sha256": "98b8662d0a27eca6b345efd9b3af8d2c47c136d2df89710a9d9fea1121919a3f",
+  "parity": {
+    "sample_file": "nnue\\parity_sample_g35_h512_r25_qb256.rpar",
+    "sample_count": 1500,
+    "split_stats": {
+      "total_games": 509479,
+      "train_games": 458531,
+      "val_games": 50948,
+      "overlap_games": 0,
+      "train_positions": 13517405,
+      "val_positions": 1497728,
+      "val_frac_actual": 0.09974790100094351
+    },
+    "mean_abs_err_cp": 7.168213627249003,
+    "max_abs_err_cp": 30.48876953125,
+    "pearson_r": 0.9999741464819867,
+    "max_abs_acc_int16": 8045,
+    "overflow_count": 0,
+    "strata": {
+      "pyr_damaged": 561,
+      "near_de_bonis": 366,
+      "near_de_corpore": 325,
+      "high_quiet_clock": 363
+    }
+  }
+}

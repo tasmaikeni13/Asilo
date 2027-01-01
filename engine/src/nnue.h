@@ -56,7 +56,10 @@ struct Header {
     int32_t qb = 64;             // Output weight quantization scale
     int32_t scale_cp = 400;      // Eval output centipawn scale
     uint32_t weight_sha256_head = 0;
-    uint32_t reserved[5]{};
+    uint8_t triad_mode = 0;      // 0=none, 1=exact 2-of-3 AP/GP/HP + 3-of-3 off-line (176 feats)
+    uint8_t siege_mode = 0;      // 0=none, 1=exact Siege / near-Siege flags (12 feats)
+    uint8_t res0_pad[2]{};
+    uint32_t reserved[4]{};
 };
 
 static_assert(sizeof(Header) == 64, "RNNUE Header must be 64 bytes");
@@ -96,6 +99,8 @@ public:
         int enemy_half_off = -1;
         int quiet_off = -1;
         int hl_off = -1;
+        int triad_off = -1;
+        int siege_off = -1;
         int total = 0;
     };
     const Layout& layout() const noexcept { return layout_; }
@@ -138,6 +143,10 @@ struct alignas(32) AccSlot {
     uint8_t cap_bodies[2]{0, 0};
     uint8_t eh_count[2]{0, 0};
     uint8_t hl_cnt[2][38]{};
+    uint64_t triad_live[2]{0, 0};
+    uint64_t triad_eh[2]{0, 0};
+    uint16_t triad_glob[2]{0, 0};
+    uint8_t siege_bits[2]{0, 0};
     int16_t quiet_clock = 0;
     uint8_t side_to_move = 0;
     uint8_t valid = 0;
@@ -174,7 +183,7 @@ struct AccStack {
 
 private:
     bool slot_matches(const AccSlot& s, const Position& pos, const StateInfo* st, int stm) const noexcept;
-    void apply_step_delta(const AccSlot& prev_slot, AccSlot& cur_slot,
+    void apply_step_delta(const Position& pos, const AccSlot& prev_slot, AccSlot& cur_slot,
                           const StateInfo* cur_st, int prev_stm, int cur_stm) const noexcept;
     void stamp_slot(AccSlot& s, const StateInfo* st, int stm) const noexcept;
 };
