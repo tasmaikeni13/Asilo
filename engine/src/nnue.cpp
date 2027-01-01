@@ -244,6 +244,97 @@ static inline TriadState compute_triad_state(const Position& pos, int c) noexcep
     return ts;
 }
 
+static inline uint8_t siege_state_of(const Position& pos, int pid, int sq) noexcept {
+    int opp = other_color(PIECE_SPECS[pid].color);
+    int adj = ORTH1_COUNT[sq];
+    int oadj = (ORTH1_MASK[sq] & pos.occ_color[opp]).popcount();
+    uint8_t big = (pos.piece_value(pid) >= 64) ? 4u : 0u;
+    if (oadj == adj) return static_cast<uint8_t>(2u | big);
+    if (oadj == adj - 1) return static_cast<uint8_t>(1u | big);
+    return 0u;
+}
+
+static inline void siege_tot_adjust(uint8_t tot[4], uint8_t state, int delta) noexcept {
+    uint8_t kind = state & 3u;
+    if (kind == 2u) {
+        tot[0] = static_cast<uint8_t>(static_cast<int>(tot[0]) + delta);
+        if (state & 4u) tot[1] = static_cast<uint8_t>(static_cast<int>(tot[1]) + delta);
+    } else if (kind == 1u) {
+        tot[2] = static_cast<uint8_t>(static_cast<int>(tot[2]) + delta);
+        if (state & 4u) tot[3] = static_cast<uint8_t>(static_cast<int>(tot[3]) + delta);
+    }
+}
+
+static inline uint8_t siege_bits_from_tot(const uint8_t tot[4]) noexcept {
+    uint8_t b = 0;
+    if (tot[0] >= 1) b |= static_cast<uint8_t>(1u << 0);
+    if (tot[0] >= 2) b |= static_cast<uint8_t>(1u << 1);
+    if (tot[1] >= 1) b |= static_cast<uint8_t>(1u << 2);
+    if (tot[2] >= 1) b |= static_cast<uint8_t>(1u << 3);
+    if (tot[2] >= 2) b |= static_cast<uint8_t>(1u << 4);
+    if (tot[3] >= 1) b |= static_cast<uint8_t>(1u << 5);
+    return b;
+}
+
+static inline void init_siege_slot(const Position& pos, AccSlot& slot) noexcept {
+    std::memset(slot.piece_siege, 0, sizeof(slot.piece_siege));
+    std::memset(slot.siege_tot, 0, sizeof(slot.siege_tot));
+    Bitboard occ = pos.occ_all;
+    while (occ) {
+        int sq = occ.pop_lsb();
+        int pid = pos.board[sq];
+        uint8_t st = siege_state_of(pos, pid, sq);
+        slot.piece_siege[pid] = st;
+        if (st) siege_tot_adjust(slot.siege_tot[PIECE_SPECS[pid].color], st, +1);
+    }
+    slot.siege_bits[0] = siege_bits_from_tot(slot.siege_tot[0]);
+    slot.siege_bits[1] = siege_bits_from_tot(slot.siege_tot[1]);
+}
+
+static inline void update_siege_incremental(const Position& pos, const AccSlot& prev_slot,
+                                            AccSlot& cur_slot, const StateInfo* cur_st) noexcept {
+    std::memcpy(cur_slot.piece_siege, prev_slot.piece_siege, sizeof(cur_slot.piece_siege));
+    std::memcpy(cur_slot.siege_tot, prev_slot.siege_tot, sizeof(cur_slot.siege_tot));
+
+    uint64_t done_mask = 0;
+    auto set_pid_state = [&](int pid, uint8_t ns) noexcept {
+        uint64_t bit = 1ULL << pid;
+        if (done_mask & bit) return;
+        done_mask |= bit;
+        uint8_t os = cur_slot.piece_siege[pid];
+        if (os == ns) return;
+        int c = PIECE_SPECS[pid].color;
+        if (os) siege_tot_adjust(cur_slot.siege_tot[c], os, -1);
+        if (ns) siege_tot_adjust(cur_slot.siege_tot[c], ns, +1);
+        cur_slot.piece_siege[pid] = ns;
+    };
+
+    Bitboard touched{};
+    if (cur_st->moved_from >= 0 && cur_st->moved_pid >= 0) {
+        touched |= ORTH1_MASK[cur_st->moved_from];
+        touched |= ORTH1_MASK[cur_st->moved_to];
+        set_pid_state(cur_st->moved_pid, siege_state_of(pos, cur_st->moved_pid, cur_st->moved_to));
+    }
+    for (int i = 0; i < cur_st->num_captures; ++i) {
+        const CaptureUndo& u = cur_st->captures[i];
+        if (u.new_pyr_mask == 0) {
+            touched |= ORTH1_MASK[u.sq];
+            set_pid_state(u.pid, 0u);
+        } else {
+            // Partial pyramid peel: occupancy unchanged, only val >= 64 threshold may flip
+            set_pid_state(u.pid, siege_state_of(pos, u.pid, u.sq));
+        }
+    }
+    Bitboard occ_touched = touched & pos.occ_all;
+    while (occ_touched) {
+        int sq = occ_touched.pop_lsb();
+        int pid = pos.board[sq];
+        set_pid_state(pid, siege_state_of(pos, pid, sq));
+    }
+    cur_slot.siege_bits[0] = siege_bits_from_tot(cur_slot.siege_tot[0]);
+    cur_slot.siege_bits[1] = siege_bits_from_tot(cur_slot.siege_tot[1]);
+}
+
 static inline uint8_t compute_siege_bits(const Position& pos, int c) noexcept {
     int opp = other_color(c);
     Bitboard occ = pos.occ_color[c];
@@ -893,8 +984,13 @@ void AccStack::apply_step_delta(const Position& pos, const AccSlot& prev_slot, A
         }
     }
     if (hdr.siege_mode >= 1) {
-        for (int c = 0; c < 2; ++c) {
-            cur_slot.siege_bits[c] = board_changed ? compute_siege_bits(pos, c) : prev_slot.siege_bits[c];
+        if (board_changed) {
+            update_siege_incremental(pos, prev_slot, cur_slot, cur_st);
+        } else {
+            std::memcpy(cur_slot.piece_siege, prev_slot.piece_siege, sizeof(cur_slot.piece_siege));
+            std::memcpy(cur_slot.siege_tot, prev_slot.siege_tot, sizeof(cur_slot.siege_tot));
+            cur_slot.siege_bits[0] = prev_slot.siege_bits[0];
+            cur_slot.siege_bits[1] = prev_slot.siege_bits[1];
         }
     }
 
@@ -1174,9 +1270,7 @@ int32_t AccStack::evaluate(const Position& pos, int ply) noexcept {
                 }
             }
             if (net->header().siege_mode >= 1) {
-                for (int c = 0; c < 2; ++c) {
-                    target.siege_bits[c] = compute_siege_bits(pos, c);
-                }
+                init_siege_slot(pos, target);
             }
         }
     }

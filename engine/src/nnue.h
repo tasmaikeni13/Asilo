@@ -147,6 +147,8 @@ struct alignas(32) AccSlot {
     uint64_t triad_eh[2]{0, 0};
     uint16_t triad_glob[2]{0, 0};
     uint8_t siege_bits[2]{0, 0};
+    uint8_t siege_tot[2][4]{};       // [color][0=n_siege, 1=n_big_siege, 2=n_near, 3=n_big_near]
+    uint8_t piece_siege[NUM_PIECES]{}; // bit0=near, bit1=siege, bit2=big(val>=64)
     int16_t quiet_clock = 0;
     uint8_t side_to_move = 0;
     uint8_t valid = 0;

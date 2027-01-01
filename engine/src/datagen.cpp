@@ -289,6 +289,11 @@ struct DatagenOptions {
     int threads = 8;
     uint16_t rand_plies_min = 6;
     uint16_t rand_plies_max = 10;
+    bool even_rand_plies = false;
+    bool use_threat_ext = false;
+    double endgame_frac = 0.0;
+    uint16_t endgame_pieces_min = 6;
+    uint16_t endgame_pieces_max = 26;
     double random_eps = 0.0;
     uint64_t seed = 0x5249544820261228ULL;
     std::string eval_mode_str = "classical";
@@ -503,6 +508,10 @@ static void print_usage() {
               << "  --depth <D>                Max search depth cap (default 20)\n"
               << "  --threads <T>              Worker threads 1..64 (default 8)\n"
               << "  --random-plies <lo-hi>     Random legal opening plies (default 6-10)\n"
+              << "  --even-rand-plies          Sample only even random opening ply counts (White moves first)\n"
+              << "  --use-threat-ext 0|1       Enable UseThreatExt during datagen search (default 0)\n"
+              << "  --endgame-frac <p>         Fraction of synthetic stripped-endgame starts (default 0.0)\n"
+              << "  --endgame-pieces <lo-hi>   Pieces on board for stripped endgames (default 6-26)\n"
               << "  --random-eps <p>           Extra random-move prob per ply, unsaved (default 0.0)\n"
               << "  --seed <S>                 64-bit decimal or 0x hex seed\n"
               << "  --eval-mode <mode>         classical|classical_orig|classical_tuned|nnue|material\n"
@@ -582,6 +591,25 @@ static bool parse_cli(int argc, char** argv, DatagenOptions& opts, RbinEvalMode&
             const char* v = need_val(i, a); if (!v) return false;
             if (!parse_range_u16(v, opts.rand_plies_min, opts.rand_plies_max)) {
                 std::cerr << "error invalid_random_plies " << v << std::endl; return false;
+            }
+        } else if (a == "--even-rand-plies") {
+            opts.even_rand_plies = true;
+        } else if (a == "--use-threat-ext") {
+            const char* v = need_val(i, a); if (!v) return false;
+            if (std::string(v) != "0" && std::string(v) != "1") {
+                std::cerr << "error invalid_use_threat_ext " << v << std::endl; return false;
+            }
+            opts.use_threat_ext = (v[0] == '1');
+        } else if (a == "--endgame-frac") {
+            const char* v = need_val(i, a); if (!v) return false;
+            if (!parse_double_arg(v, opts.endgame_frac) || opts.endgame_frac < 0.0 || opts.endgame_frac > 1.0) {
+                std::cerr << "error invalid_endgame_frac " << v << std::endl; return false;
+            }
+        } else if (a == "--endgame-pieces") {
+            const char* v = need_val(i, a); if (!v) return false;
+            if (!parse_range_u16(v, opts.endgame_pieces_min, opts.endgame_pieces_max)
+                || opts.endgame_pieces_min < 4 || opts.endgame_pieces_max > NUM_PIECES) {
+                std::cerr << "error invalid_endgame_pieces " << v << std::endl; return false;
             }
         } else if (a == "--random-eps") {
             const char* v = need_val(i, a); if (!v) return false;
@@ -771,6 +799,15 @@ static bool parse_cli(int argc, char** argv, DatagenOptions& opts, RbinEvalMode&
         std::string tag_src = opts.eval_mode_str + "|" + opts.eval_file + "|" + dump_eval_params(base_cfg.eval_params);
         opts.eval_tag = fnv1a_32(tag_src);
     }
+    base_cfg.use_threat_ext = opts.use_threat_ext;
+    if (opts.even_rand_plies) {
+        uint16_t lo_e = (opts.rand_plies_min & 1u) ? static_cast<uint16_t>(opts.rand_plies_min + 1u) : opts.rand_plies_min;
+        uint16_t hi_e = (opts.rand_plies_max & 1u) ? static_cast<uint16_t>(opts.rand_plies_max - 1u) : opts.rand_plies_max;
+        if (lo_e > hi_e) {
+            std::cerr << "error no_even_ply_in_range" << std::endl;
+            return false;
+        }
+    }
     return true;
 }
 
@@ -814,15 +851,75 @@ static void worker_loop(const DatagenOptions& opts, const SearchConfig& base_cfg
         uint64_t game_seed_base = opts.seed ^ (static_cast<uint64_t>(game_id + 1u) * 0x9E3779B97F4A7C15ULL);
         Rng64 game_rng(game_seed_base);
 
+        bool is_endgame_seed = (opts.endgame_frac > 0.0 && game_rng.next_unit() < opts.endgame_frac);
         for (int attempt = 0; attempt < 32; ++attempt) {
             if (attempt > 0) {
                 game_rng = Rng64(game_seed_base ^ (static_cast<uint64_t>(attempt) * 0xBF58476D1CE4E5B9ULL));
                 shared.opening_retries.fetch_add(1, std::memory_order_relaxed);
             }
+            if (is_endgame_seed) {
+                int stm_init = static_cast<int>(game_rng.next_bounded(2u));
+                pos.set_empty(st_pool[0], stm_init);
+                uint32_t pspan = static_cast<uint32_t>(opts.endgame_pieces_max - opts.endgame_pieces_min + 1u);
+                int target_n = static_cast<int>(opts.endgame_pieces_min + game_rng.next_bounded(pspan));
+                int w_cnt = std::clamp(static_cast<int>(2u + game_rng.next_bounded(static_cast<uint32_t>(std::max(1, target_n - 3)))), 2, std::min(24, target_n - 2));
+                int b_cnt = std::clamp(target_n - w_cnt, 2, 24);
+                int wpids[24], bpids[24], sqs[NUM_SQUARES];
+                for (int i = 0; i < 24; ++i) { wpids[i] = i; bpids[i] = 24 + i; }
+                for (int i = 0; i < NUM_SQUARES; ++i) sqs[i] = i;
+                for (int i = 23; i > 0; --i) {
+                    int j = static_cast<int>(game_rng.next_bounded(static_cast<uint32_t>(i + 1)));
+                    std::swap(wpids[i], wpids[j]);
+                    j = static_cast<int>(game_rng.next_bounded(static_cast<uint32_t>(i + 1)));
+                    std::swap(bpids[i], bpids[j]);
+                }
+                for (int i = NUM_SQUARES - 1; i > 0; --i) {
+                    int j = static_cast<int>(game_rng.next_bounded(static_cast<uint32_t>(i + 1)));
+                    std::swap(sqs[i], sqs[j]);
+                }
+                int sp_idx = 0;
+                for (int i = 0; i < w_cnt; ++i) {
+                    int pid = wpids[i];
+                    uint8_t pm = 0;
+                    if (PIECE_SPECS[pid].shape == SHAPE_PYRAMID) {
+                        uint8_t fm = PIECE_SPECS[pid].full_mask;
+                        pm = (game_rng.next_bounded(2u) == 0) ? fm : static_cast<uint8_t>(1u + game_rng.next_bounded(fm));
+                    }
+                    pos.place_piece(sqs[sp_idx++], pid, pm);
+                }
+                for (int i = 0; i < b_cnt; ++i) {
+                    int pid = bpids[i];
+                    uint8_t pm = 0;
+                    if (PIECE_SPECS[pid].shape == SHAPE_PYRAMID) {
+                        uint8_t fm = PIECE_SPECS[pid].full_mask;
+                        pm = (game_rng.next_bounded(2u) == 0) ? fm : static_cast<uint8_t>(1u + game_rng.next_bounded(fm));
+                    }
+                    pos.place_piece(sqs[sp_idx++], pid, pm);
+                }
+                int wb = static_cast<int>(game_rng.next_bounded(8u));
+                int bb = static_cast<int>(game_rng.next_bounded(8u));
+                int wv = static_cast<int>(game_rng.next_bounded(460u));
+                int bv = static_cast<int>(game_rng.next_bounded(460u));
+                pos.finalize_setup(st_pool[0], stm_init, wb, wv, 0, bb, bv, 0, 0);
+                cur_ply = 0;
+                if (pos.st->outcome.status == STATUS_ONGOING) {
+                    opening_ok = true;
+                    break;
+                }
+                continue;
+            }
             pos.set_startpos(st_pool[0]);
             cur_ply = 0;
-            uint32_t span = static_cast<uint32_t>(opts.rand_plies_max - opts.rand_plies_min + 1);
-            int target_rand = static_cast<int>(opts.rand_plies_min + game_rng.next_bounded(span));
+            int target_rand = 0;
+            if (opts.even_rand_plies) {
+                uint16_t lo_e = (opts.rand_plies_min & 1u) ? static_cast<uint16_t>(opts.rand_plies_min + 1u) : opts.rand_plies_min;
+                uint16_t hi_e = (opts.rand_plies_max & 1u) ? static_cast<uint16_t>(opts.rand_plies_max - 1u) : opts.rand_plies_max;
+                uint32_t neven = static_cast<uint32_t>((hi_e - lo_e) / 2u + 1u);
+                target_rand = static_cast<int>(lo_e + 2u * game_rng.next_bounded(neven));
+            } else {
+                uint32_t span = static_cast<uint32_t>(opts.rand_plies_max - opts.rand_plies_min + 1u);
+                target_rand = static_cast<int>(opts.rand_plies_min + game_rng.next_bounded(span));
+            }
             bool terminated_early = false;
             for (int r = 0; r < target_rand; ++r) {
                 int nl = generate_all_moves(pos, legal);
@@ -1039,7 +1136,7 @@ static bool write_manifest(const DatagenOptions& opts, const DatagenHeader& hdr,
     mf << std::fixed << std::setprecision(3);
     mf << "{\n";
     mf << "  \"format\": \"rbin_v1\",\n";
-    mf << "  \"engine\": \"Asilo 3.0\",\n";
+    mf << "  \"engine\": \"Asilo 3.5\",\n";
     mf << "  \"file\": \"" << json_escape(opts.out_path) << "\",\n";
     mf << "  \"sha256\": \"" << sha256 << "\",\n";
     mf << "  \"header_bytes\": " << sizeof(DatagenHeader) << ",\n";
@@ -1059,6 +1156,10 @@ static bool write_manifest(const DatagenOptions& opts, const DatagenHeader& hdr,
     mf << "  \"nodes_per_move\": " << opts.nodes << ",\n";
     mf << "  \"max_depth\": " << opts.max_depth << ",\n";
     mf << "  \"random_plies\": [" << opts.rand_plies_min << ", " << opts.rand_plies_max << "],\n";
+    mf << "  \"even_rand_plies\": " << (opts.even_rand_plies ? "true" : "false") << ",\n";
+    mf << "  \"use_threat_ext\": " << (opts.use_threat_ext ? "true" : "false") << ",\n";
+    mf << "  \"endgame_frac\": " << opts.endgame_frac << ",\n";
+    mf << "  \"endgame_pieces\": [" << opts.endgame_pieces_min << ", " << opts.endgame_pieces_max << "],\n";
     mf << "  \"random_eps\": " << opts.random_eps << ",\n";
     mf << "  \"adjudication\": {\n";
     mf << "    \"win_score\": " << opts.adj_win_score << ",\n";
