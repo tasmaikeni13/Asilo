@@ -1,0 +1,89 @@
+{
+  "config": {
+    "schema": {
+      "persp_mode": 2,
+      "pyr_mode": 2,
+      "cnt_mode": 2,
+      "quiet_mode": 0,
+      "bucket_mode": 0,
+      "stm_out_split": false,
+      "hl_mode": 1
+    },
+    "hidden_size": 256,
+    "activation": 2,
+    "qa": 255,
+    "qb": 64,
+    "scale_cp": 450,
+    "epochs": 2,
+    "batch_size": 16384,
+    "lr": 0.0003,
+    "weight_decay": 0.0,
+    "head_wd": 0.01,
+    "optimizer": "ademamix",
+    "sam_rho": 0.0,
+    "lr_schedule": "wsd",
+    "use_ema": true,
+    "ema_decay": 0.995,
+    "wdl_lambda": 0.4,
+    "eval_scale_k": 800.0,
+    "seed": 2040,
+    "drop_captures": false,
+    "drop_imm_proper": false,
+    "max_abs_score": 12000,
+    "split_stats": {
+      "total_games": 509479,
+      "train_games": 458531,
+      "val_games": 50948,
+      "overlap_games": 0,
+      "train_positions": 13517405,
+      "val_positions": 1497728,
+      "val_frac_actual": 0.09974790100094351
+    },
+    "replay_stats": null,
+    "filtered_train_positions": 11461025,
+    "filtered_val_positions": 1269175,
+    "elapsed_s": 300.7833710000001,
+    "params": 4241921
+  },
+  "best": {
+    "epoch": 1,
+    "train_loss": 0.6097725138125855,
+    "lr": 0.0003,
+    "used_ema": false,
+    "epoch_ms": 147552.76860000004,
+    "val_loss": 0.6001218226468473,
+    "val_bce_wdl": 0.5330621589042833,
+    "val_bce_search": 0.6448282725798747,
+    "val_mae_cp": 265.9778970591132,
+    "val_rmse_cp": 323.4498295755424,
+    "val_wdl_auc": 0.8206811924074179
+  },
+  "curve": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6097725138125855,
+      "lr": 0.0003,
+      "used_ema": false,
+      "epoch_ms": 147552.76860000004,
+      "val_loss": 0.6001218226468473,
+      "val_bce_wdl": 0.5330621589042833,
+      "val_bce_search": 0.6448282725798747,
+      "val_mae_cp": 265.9778970591132,
+      "val_rmse_cp": 323.4498295755424,
+      "val_wdl_auc": 0.8206811924074179
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5952593505782857,
+      "lr": 6.004092803342758e-06,
+      "used_ema": true,
+      "epoch_ms": 149111.85509999996,
+      "val_loss": 0.6007209557728199,
+      "val_bce_wdl": 0.5315091146346298,
+      "val_bce_search": 0.6468621987154549,
+      "val_mae_cp": 278.68295467528117,
+      "val_rmse_cp": 341.42784808251133,
+      "val_wdl_auc": 0.823095179044433
+    }
+  ]
+}

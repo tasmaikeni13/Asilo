@@ -291,7 +291,7 @@ void run_protocol(const SearchConfig& initial_cfg, const std::string& initial_ev
             engine.ponderhit();
         } else if (cmd == "id" || cmd == "uci") {
             print_line(io_mutex,
-                "id name Asilo 2.0\n"
+                "id name Asilo 3.0\n"
                 "id author Antigravity\n"
                 "option name Preset type combo default full var baseline var tt_pvs var pruning var full var classical var classical_orig var nnue\n"
                 "option name Hash type spin default 32 min 1 max 4096\n"
@@ -299,7 +299,7 @@ void run_protocol(const SearchConfig& initial_cfg, const std::string& initial_ev
                 "option name MultiPV type spin default 1 min 1 max 32\n"
                 "option name EvalMode type combo default nnue var classical var classical_orig var nnue var material\n"
                 "option name UseNNUE type check default true\n"
-                "option name EvalFile type string default nnue/weights/gen2_nnue.rnnue\n"
+                "option name EvalFile type string default nnue/weights/gen3_nnue.rnnue\n"
                 "option name EvalParamsFile type string default <empty>\n"
                 "option name UseSE type check default false\n"
                 "option name UseProbCut type check default true\n"

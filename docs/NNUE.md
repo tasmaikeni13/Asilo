@@ -332,3 +332,58 @@ Identical setup: `das_p2_c2_q0_hl1_b1`, `H=256`, `PairwiseMul`, `FT wd=0`, `head
   - vs `P3_baseline` (`mt=50`, `120g`): **`117-0-3` (`97.5%`, `+636.4 ± 348.8 Elo`, `A=W 100%`, `A=B 95%`, `+93%` wall NPS)**
 - **Tactics (`250ms`, 38 pos):** **`33/33` (100.0%)**, `AvgD=6.63` (`+1.08 ply` vs Gen-1's `5.55`).
 - **Empirical White-win-rate update:** In `gen2_v1.rbin` (Gen-1 `12k`), White won **`80.05%`** (`0.08%` draws); between nearly equal Gen-2 engines (`gen2_l030` vs `gen2_ep1_l020` at `mt=50`, `d≈4.6`), White dropped to **`73.0%` / Black `27.0%`** (`+7%` Black recovery!). Next: **Gen-3 (`15M` @ `25k` nodes on 30 cores, ~7–8 hrs)** with `~25%` replay from `gen2_v1.rbin`.
+
+---
+
+## 10. Gen-3 NNUE (`nnue/weights/gen3_nnue.rnnue`, Asilo 3.0)
+
+### 10.1 Dataset (`nnue/data/gen3_v1.rbin`)
+- **Generated on 30-core college server** (`15 × 1M` checkpointed shards, `gen2_nnue.rnnue` teacher, `25,000` nodes/move, `random-plies 6-14`, `random-eps 0.04`, natural terminations `adj=0`, `elapsed_seconds_sum=35,793.5s = 9.94 hrs` incl. shared-server dips on `s01–s03, s13–s14`, **`419.5 pos/s`**, **`9.77M` avg NPS**, **`349.80B` total search nodes**).
+- **File:** `1,081,089,640` B, SHA-256 `98b8662d0a27eca6b345efd9b3af8d2c47c136d2df89710a9d9fea1121919a3f`.
+- **Counts:** **`15,015,133`** records (`15,014,810` unique, `0.002%` dup) across **`509,479` games** (avg `29.47` records/game; saved ply mean `27.11`, max `205`).
+- **Game WDL:** White **`351,230` (68.94%)** / Draw **`300` (0.06%)** / Black **`157,949` (31.00%)** (**`+11.14%` Black recovery** over Gen-2's `19.86%`!).
+- **Win kinds:** `proper_magna=508,581` (`99.82%`), `proper_major=436`, `proper_excell=1`, `de_corpore=70`, `de_bonis=91`, `repetition=285`, `quiet_clock=15`, `0` adjudicated, `0` errors.
+- **Flags:** `best_is_cap=779,505`, `best_is_fly=11,521,972`, `imm_proper_win=508,588`, `stm_stat_threat=1,037,026`, `opp_stat_threat=1,108,697`, `score_is_mate=2,284,933` (`15.2%`), `pyr_damaged=1,406,708` (`9.4%`).
+- **Integrity & split:** All 13 error counters `0`, `500/500` `rithmomachia_core.py` spot-checks PASS, strict game-ID 90/10 split (`458,531` train / `50,948` val, `0` overlap; `11,461,025` train / `1,269,175` val after filtering mates/`|score|>12000`).
+
+### 10.2 Controlled `λ_wdl`, Replay & Width Ablations (`AdEMAMix`, `K=800`, `scale_cp=450`, `2` ep, best=ep1)
+All runs share `das_p2_c2_q0_hl1_b1` (`F=16,568`, `PairwiseMul`, `B=1`), `FT wd=0`, `head_wd=1e-2`, `WSD`, `EMA`, `lr=3e-4`, `B=16384`, evaluated on the pure `gen3_v1` held-out val split (`1,269,175` pos). Replay adds `+25%` (`2,865,256` pos) exclusively from `gen2_v1`'s **train** split (zero val leakage, preserving `3.5×` more `pyr_damaged`, `10×` more `de_corpore`, and `4×` more `de_bonis` signals).
+
+| Run | `H` | `λ` | Replay | Params | `val_loss` | `wdl_bce` | `srch_bce` | `mae_cp` | `auc` | Time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gen3_l020` | 256 | 0.20 | — | 4.24M | `0.61766` | `0.55642` | **`0.63297`** | **`141.3`** | `0.8032` | `292s` |
+| `gen3_l030` | 256 | 0.30 | — | 4.24M | `0.60966` | `0.54387` | `0.63785` | `201.6` | `0.8134` | `294s` |
+| `gen3_l040` | 256 | 0.40 | — | 4.24M | `0.60012` | **`0.53306`** | `0.64483` | `266.0` | **`0.8207`** | `301s` |
+| `gen3_r25_l030` | 256 | 0.30 | `+25%` | 4.24M | `0.60951` | `0.54605` | `0.63670` | `186.2` | `0.8133` | `418s` |
+| `gen3_h384_l030` | 384 | 0.30 | — | 6.36M | `0.60940` | `0.54237` | `0.63812` | `205.2` | `0.8147` | `386s` |
+| **`gen3_h384_r25_l030` (champ)** | **384** | **0.30** | **`+25%`** | **6.36M** | **`0.60928`** | `0.54349` | `0.63748` | `196.3` | `0.8147` | `472s` |
+
+### 10.3 `λ` Sweep vs `gen2_nnue` & Equal-Gen-3 H2H (`verify=ON`, `0` errors)
+- **vs `gen2_nnue` (`200g` each unless H1 stopped):**
+  - `gen3_l020`: `mt=50` `172-1-27` (`+319.0 ± 65.7 Elo`, `LLR=+2.91`); `n=15k` `161-0-39` (`+246.3 ± 60.5`)
+  - `gen3_l030`: `mt=50` `169-0-31` (`+294.6 ± 61.6 Elo`, `LLR=+2.90`); `n=15k` `163-1-36` (`+260.5 ± 60.5`)
+  - `gen3_l040`: `mt=50` `165-1-34` (`+272.4 ± 60.2 Elo`, `LLR=+2.75`); `n=15k` `118-2-22` (`142g`, `+285.5 ± 73.3`, **`H1 accepted`**, `LLR=+3.85`)
+- **Finalists H2H vs `gen3_l030` (`200g` each):**
+  - `gen3_l020`: `mt=50` `94-0-106` (`-20.9 ± 37.4`); `n=15k` `95-0-105` (`-17.4 ± 38.0`)
+  - `gen3_l040`: `mt=50` `96-2-102` (`-10.4 ± 41.6`); `n=15k` `105-1-94` (`+19.1 ± 36.2`)
+  - `gen3_r25_l030`: `mt=50` `101-0-99` (`+3.5 ± 43.8`); `n=15k` `104-0-96` (`+13.9 ± 42.2`)
+  - `gen3_h384_l030`: `mt=50` **`108-0-92` (`+27.9 ± 44.3`, LOS `89.3%`)**; `n=15k` **`112-0-88` (`+41.9 ± 39.6`, LOS `98.2%`)**
+- **`gen3_h384_r25_l030` vs `gen3_h384_l030` (`200g` each):**
+  - `mt=50` `99-1-100` (`-1.7 ± 40.0`, LOS `46.6%`); `n=15k` `101-1-98` (`+5.2 ± 39.4`, LOS `60.3%`)
+
+### 10.4 Promoted Champion & Independent `seed=9999` Validation (`verify=ON`, `0` errors)
+- **File:** `nnue/weights/gen3_nnue.rnnue` (`12,725,828` B, SHA-256 `f13dd33c92fbeda9fc34725631f4255f8eac2cdb5cee85095284c506948bb0c2`, identical to `gen3_h384_r25_l030.rnnue`).
+- **Parity (`nnue/parity_sample_gen3.rpar`, 1,500 stratified val pos):** **`1500/1500` exact**, `max_quant_diff=0`, **`MAE=7.74 cp`**, `max=35.06 cp`, **`pearson_r=0.999956`**, `peak_acc=8233/32767`, `acc_near_overflow=0` (best float↔int16/int8 parity of all three generations).
+- **Matchups (`seed=9999`, `978` games, `0` errors):**
+  - vs `gen2_nnue` (`mt=50`, `238g`, **`H1 accepted`**): **`183-0-55` (`76.9%`, `+208.8 ± 47.2 Elo`, `LLR=+3.17`, `penta=[2,0,51,0,66]`, `A=W 94.1%`, `A=B 59.7%`, `W=67.2%`, `d=5.04/4.86`)**
+  - vs `gen2_nnue` (`n=15k`, `200g`): **`159-1-40` (`79.8%`, `+238.1 ± 54.5 Elo`, `LLR=+2.74`, `penta=[1,0,38,1,60]`, `A=W 93.0%`, `A=B 66.5%`, `W=63.0%`, `d=4.12/3.99`)**
+  - vs `gen2_nnue` (`d=4`, `200g`): **`155-1-44` (`77.8%`, `+217.3 ± 53.3 Elo`, `LLR=+2.64`, `penta=[2,0,40,1,57]`, `A=W 91.5%`, `A=B 64.0%`, `W=63.5%`, `d=3.70/3.79`)**
+  - vs `gen1_nnue` (`mt=50`, `120g`): **`115-0-5` (`95.8%`, `+544.7 ± 218.0 Elo`, `A=W 100.0%`, `A=B 91.7%`, `W=54.2%`, `d=4.99/4.49`)**
+  - vs `Texel_Classical` (`mt=50`, `120g`): **`114-0-6` (`95.0%`, `+511.5 ± 179.6 Elo`, `A=W 98.3%`, `A=B 91.7%`, `W=53.3%`, `d=4.78/3.96`, `+32%` NPS)**
+  - vs `P3_baseline` (`mt=50`, `120g`): **`117-0-3` (`97.5%`, `+636.4 ± 348.8 Elo`, `A=W 96.7%`, `A=B 98.3%`, `W=49.2%`, `d=4.81/4.37`, `+36%` NPS, `Prop=117, Corp=3`)**
+- **Tactics (`250ms`, 38 pos) — honest miss note:** `Gen3_1T` solved **`32/33` (`97.0%`)** vs `33/33` for Gen-1/Gen-2, missing **`pyr_w_peel_64_vs_16`** (`pyramid_tactics 3/4`). At `d=13` (`MultiPV 3`), Gen-3 ranks the expected safe peel `xf11@e12:M:16` #1 (`+2410 cp` vs `+2249`), while at `mt=250` and `d=14` (`MultiPV 3`) it flips by **`31 cp`** to `xd11@e12:M:64` (`+2319` vs `+2288`) in that sparse 6-piece OOD endgame (Common-Victory endings represent only `0.07%` of `gen3_v1` positions). On `quiet_benchmark`, Gen-3 hit **`+1.40 ply` deeper than Gen-2** and **`+1.20 ply` deeper than Gen-1**; Lazy SMP `1T → 8T` (`250ms`): `1.33M → 6.21M` wall NPS (**`4.67×`**).
+- **Asilo 3.0 PGO build benchmarks (`asilo.exe`, 0 code warnings, 12 `.gcda` files):** `Perft(4) = 5,011,214` (`34 ms`, **`147.4M NPS`**); `bench 6 nnue` **`103,860` nodes / `75 ms` (`1.38M NPS`, `-44.1%` nodes vs Gen-2)**; `bench 8 nnue` **`477,991` nodes / `310 ms` (`1.54M NPS`, `-50.1%` nodes vs Gen-2, `4.3×` faster wall time vs P3)**; `bench 6 classical` `242,830` nodes / `279 ms` (`870k NPS`). Both AVX2 and scalar (`-NoAvx2`) + Debug builds verified **`1500/1500` exact** parity with `acc_near_overflow=0`.
+- **Startpos `MultiPV 5` (`d=9`, `Threads=8`, `0` random plies):** Static `+790 cp`; consensus opening **`1. a1~b4 b15~c12`** (`+830 cp`, `468,646` nodes, `140 ms` — `3.2×` fewer nodes than Gen-2's `1,513,949`), matching Gen-2's #1 move. PV2 `g1~h4` (`+719`), PV3 `a2~b5` (`+715`), PV4 `b2~c5` (`+655`), PV5 `b2~a5` (`+609`).
+- **White / Draw / Black evolution (nuanced picture!):**
+  - Across all **`2,000` equal-Gen-3 H2H games** (`6–10` random opening plies, `mt=50` + `n=15k`), **White won `1,023` (`51.15%`) / Draw `5` (`0.25%`) / Black `972` (`48.60%`)** — nearly even!
+  - **Caveat:** Those `2,000` games start from randomized openings (`6–10` plies), NOT the initial position. On the exact unrandomized startpos at `d=9`, `Asilo 3.0` still outputs **`+790 cp` static / `+830 cp` at `d=9`**. Whether `0`-rand perfect play truly balances or favors White remains open for **Gen-4/Gen-5** (recommended next: `~20M` @ `45k` nodes or exact 2-of-3 AP/GP/HP triad + hanging/Siege features, sparse-endgame replay, and a deep `0`-rand `MultiPV 5` opening gauntlet).

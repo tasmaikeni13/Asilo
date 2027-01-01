@@ -1,0 +1,329 @@
+{
+  "timestamp_utc": "2027-01-01T06:10:22.067820+00:00",
+  "suite_path": "C:\\Users\\tasma\\Desktop\\Rithmomachia\\engine\\tools\\tactical_positions.json",
+  "control": {
+    "depth": 0,
+    "movetime_ms": 250,
+    "nodes": 0
+  },
+  "runs": [
+    {
+      "label": "Gen3_1T",
+      "exe": "engine\\bin\\asilo.exe",
+      "options": {
+        "EvalMode": "nnue",
+        "EvalFile": "nnue/weights/gen3_h384_r25_l030.rnnue",
+        "Threads": "1",
+        "Hash": "32"
+      },
+      "elapsed_s": 1.28,
+      "tactical_total": 0,
+      "tactical_solved": 0,
+      "accuracy_pct": 0.0,
+      "avoid_hits": 0,
+      "illegal_count": 0,
+      "avg_nodes": 334234.6,
+      "avg_ms": 251.27,
+      "avg_depth": 9.4,
+      "avg_nps_wall": 1330182.0,
+      "avg_nps_reported": 1379165.0,
+      "total_nodes": 1671173,
+      "total_ms": 1256.35,
+      "bench_summary": {
+        "count": 5,
+        "avg_nodes": 334234.6,
+        "avg_ms": 251.27,
+        "avg_depth": 9.4,
+        "nps_wall": 1330182.0
+      },
+      "by_category": {
+        "quiet_benchmark": {
+          "count": 5,
+          "solved": null,
+          "accuracy_pct": null
+        }
+      },
+      "positions": [
+        {
+          "id": "bench_startpos",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a1~b4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 706,
+          "depth": 10,
+          "nodes": 378882,
+          "elapsed_ms": 251.92,
+          "nps": 1476814,
+          "pv": [
+            "a1~b4",
+            "b15~c12",
+            "b4~c7",
+            "c12~b9",
+            "a2~b5",
+            "a14~b12",
+            "c7-c10",
+            "b9~e8"
+          ]
+        },
+        {
+          "id": "bench_quiet_early",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a2~b5",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 365,
+          "depth": 9,
+          "nodes": 344065,
+          "elapsed_ms": 250.31,
+          "nps": 1381382,
+          "pv": [
+            "a2~b5",
+            "a14~b12",
+            "b4-c3",
+            "g15~h12",
+            "b5~c8",
+            "b12~c10",
+            "f5-e4xf12",
+            "h12~g9"
+          ]
+        },
+        {
+          "id": "bench_quiet_fly_mid",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "b5-a4xb12",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 168,
+          "depth": 10,
+          "nodes": 350209,
+          "elapsed_ms": 250.43,
+          "nps": 1417814,
+          "pv": [
+            "b5-a4xb12",
+            "e15~f13",
+            "a2~b5",
+            "g15~f12",
+            "b5~e6",
+            "f12~g9",
+            "g1~f4",
+            "g16-g13"
+          ]
+        },
+        {
+          "id": "bench_quiet_squares",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a1~b4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 421,
+          "depth": 9,
+          "nodes": 333824,
+          "elapsed_ms": 252.16,
+          "nps": 1461813,
+          "pv": [
+            "a1~b4",
+            "a12-a9",
+            "b4-b7",
+            "a14-a12",
+            "b7-b10",
+            "g15~f12",
+            "g1-g4",
+            "f12~g9"
+          ]
+        },
+        {
+          "id": "bench_quiet_clash",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "b5~a7",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": -49,
+          "depth": 9,
+          "nodes": 264193,
+          "elapsed_ms": 251.53,
+          "nps": 1158000,
+          "pv": [
+            "b5~a7",
+            "b12~c10",
+            "h2-h5xh12",
+            "g15~f12",
+            "b2~c5",
+            "e15~d13",
+            "c5-c8",
+            "d13-d11"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Gen3_8T",
+      "exe": "engine\\bin\\asilo.exe",
+      "options": {
+        "EvalMode": "nnue",
+        "EvalFile": "nnue/weights/gen3_h384_r25_l030.rnnue",
+        "Threads": "8",
+        "Hash": "32"
+      },
+      "elapsed_s": 1.289,
+      "tactical_total": 0,
+      "tactical_solved": 0,
+      "accuracy_pct": 0.0,
+      "avoid_hits": 0,
+      "illegal_count": 0,
+      "avg_nodes": 1565745.8,
+      "avg_ms": 252.02,
+      "avg_depth": 9.4,
+      "avg_nps_wall": 6212724.0,
+      "avg_nps_reported": 6386010.0,
+      "total_nodes": 7828729,
+      "total_ms": 1260.11,
+      "bench_summary": {
+        "count": 5,
+        "avg_nodes": 1565745.8,
+        "avg_ms": 252.02,
+        "avg_depth": 9.4,
+        "nps_wall": 6212724.0
+      },
+      "by_category": {
+        "quiet_benchmark": {
+          "count": 5,
+          "solved": null,
+          "accuracy_pct": null
+        }
+      },
+      "positions": [
+        {
+          "id": "bench_startpos",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a1~b4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 797,
+          "depth": 11,
+          "nodes": 1214378,
+          "elapsed_ms": 252.39,
+          "nps": 4837416,
+          "pv": [
+            "a1~b4",
+            "b15~c12",
+            "g1~h4",
+            "c12~b9",
+            "a2~b5",
+            "a14~b12",
+            "b4~c7",
+            "b12~c10"
+          ]
+        },
+        {
+          "id": "bench_quiet_early",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "b4-c3",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 365,
+          "depth": 9,
+          "nodes": 1579132,
+          "elapsed_ms": 252.81,
+          "nps": 6338883,
+          "pv": [
+            "b4-c3",
+            "g15~h12",
+            "a2~b5",
+            "h12~g9",
+            "a1~b4",
+            "a14~b12",
+            "b5~c8",
+            "b12~c10"
+          ]
+        },
+        {
+          "id": "bench_quiet_fly_mid",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "b5-a4xb12",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 204,
+          "depth": 9,
+          "nodes": 1667128,
+          "elapsed_ms": 252.78,
+          "nps": 7084119,
+          "pv": [
+            "b5-a4xb12",
+            "e15~f13",
+            "a2~b5",
+            "g15~f12",
+            "b5~e6",
+            "f12~g9",
+            "g1~f4",
+            "g16-g13"
+          ]
+        },
+        {
+          "id": "bench_quiet_squares",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "a1~b4",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": 438,
+          "depth": 9,
+          "nodes": 1748849,
+          "elapsed_ms": 251.15,
+          "nps": 7139792,
+          "pv": [
+            "a1~b4",
+            "a12-a9",
+            "a2~b5",
+            "a14-a12",
+            "g1-g4",
+            "a12~b10",
+            "b5~c8",
+            "g15~f12"
+          ]
+        },
+        {
+          "id": "bench_quiet_clash",
+          "category": "quiet_benchmark",
+          "is_tactical": false,
+          "move": "b5~a7",
+          "legal": true,
+          "solved": null,
+          "hit_avoid": false,
+          "score_cp": -69,
+          "depth": 9,
+          "nodes": 1619242,
+          "elapsed_ms": 250.99,
+          "nps": 6529840,
+          "pv": [
+            "b5~a7",
+            "b12~c10",
+            "b2~c5",
+            "e15~d13",
+            "h1~g4",
+            "d13-d11",
+            "c5-c8",
+            "d11-d9"
+          ]
+        }
+      ]
+    }
+  ]
+}

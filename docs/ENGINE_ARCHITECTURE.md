@@ -1,4 +1,4 @@
-# Asilo 1.0 — C++20 & NNUE Engine Architecture
+# Asilo (3.0) — C++20 & NNUE Engine Architecture
 
 > Stockfish-inspired hybrid **classical + domain-native NNUE** C++20 engine implementing the canonical ruleset in [`docs/RULESET.md`](RULESET.md) and lossless notation contract in [`docs/NOTATION.md`](NOTATION.md). See [`docs/NNUE.md`](NNUE.md) for binary dataset/weight specs, ablations, Texel tuning, and parity proofs.
 
@@ -81,8 +81,8 @@ Tested against `rith_engine_p3.exe` (`nodes=15,000`, `120` games each; `mt50` `1
 
 ## 4. Dual Evaluation: Auto-Loaded Gen-1 NNUE + Texel-Tuned Classical
 
-### Default: Gen-1 Domain-Native NNUE (`nnue/weights/gen1_nnue.rnnue`)
-- On startup, `asilo` resolves **`nnue/weights/gen1_nnue.rnnue`** (relative to CWD or the executable's parent directory) and defaults to `EvalMode=nnue` when present.
+### Default: Domain-Native NNUE (`nnue/weights/gen3_nnue.rnnue`, fallback `gen2` → `gen1`)
+- On startup, `asilo` resolves **`gen3_nnue.rnnue` → `gen2_nnue.rnnue` → `gen1_nnue.rnnue`** (under `nnue/weights/`, relative to CWD or the executable's parent directory) and defaults to `EvalMode=nnue` when present. *(Initial Asilo 1.0 baseline numbers below were measured on `gen1_nnue.rnnue`; see [`docs/NNUE.md`](NNUE.md) Sections 9–10 for Gen-2 and Gen-3 updates.)*
 - If the `.rnnue` file is missing, `asilo` **gracefully falls back** to `EvalMode=classical` (`TEXEL_EVAL_PARAMS_V1`) without error.
 - Architecture: `das_p2_c2_q0_hl1_b1`, `F=16,568`, `H=256`, **`PairwiseMul`**, `B=1`, `4,241,921` params, **AVX2 int16/int32 SIMD** with bit-identical `-DNO_AVX2` scalar fallback and lazy incremental `AccStack` updates (including O(1) incremental `HALF_LINES` collinear occupancy counters `hl_cnt[2][38]`). See [`docs/NNUE.md`](NNUE.md).
 
@@ -118,7 +118,7 @@ The exact Phase 3 heuristic snapshot is preserved untouched as `ORIG_EVAL_PARAMS
 ### UCI Options (`engine/src/protocol.cpp`)
 - `Preset` (`baseline | tt_pvs | pruning | full`, default `full`)
 - `Hash` (`1..4096` MB, default `32`), `Threads` (`1..64`, default `1`), `MultiPV` (`1..32`, default `1`)
-- `EvalMode` (`classical | classical_orig | nnue | material`, default `nnue`), `UseNNUE` (bool, default `true`), `EvalFile` (default `nnue/weights/gen1_nnue.rnnue`), `EvalParamsFile` (default `<empty>`)
+- `EvalMode` (`classical | classical_orig | nnue | material`, default `nnue`), `UseNNUE` (bool, default `true`), `EvalFile` (default `nnue/weights/gen3_nnue.rnnue`), `EvalParamsFile` (default `<empty>`)
 - Search toggles: `UseSE` (`false`), `UseProbCut` (`true`), `UseThreatExt` (`false`), `UseCapHist` (`true`), `UseContHist` (`false`), `UseCutLMR` (`false`), `UseDangerOrder` (`false`)
 - `Clear Hash` (button), plus `go infinite`, non-blocking `stop`, `ponderhit`, `state`, and `perft`.
 

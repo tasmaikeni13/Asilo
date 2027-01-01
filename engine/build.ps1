@@ -54,21 +54,14 @@ if ($Gpp) {
             if ($LASTEXITCODE -ne 0) { throw "g++ PGO generate build failed ($LASTEXITCODE)" }
 
             Write-Host "Running PGO training workload..."
-            $env:GCOV_PREFIX = $PgoPrefix
-            $env:GCOV_PREFIX_STRIP = "99"
-            try {
-                & $TempExe --perft 4 | Out-Null
-                if ($LASTEXITCODE -ne 0) { throw "PGO perft workload failed ($LASTEXITCODE)" }
-                & $TempExe --bench 7 full | Out-Null
-                if ($LASTEXITCODE -ne 0) { throw "PGO bench full workload failed ($LASTEXITCODE)" }
-                & $TempExe --bench 6 classical | Out-Null
-                if ($LASTEXITCODE -ne 0) { throw "PGO bench classical workload failed ($LASTEXITCODE)" }
-                & $TempExe --bench 6 pruning | Out-Null
-                if ($LASTEXITCODE -ne 0) { throw "PGO bench pruning workload failed ($LASTEXITCODE)" }
-            } finally {
-                Remove-Item Env:GCOV_PREFIX -ErrorAction SilentlyContinue
-                Remove-Item Env:GCOV_PREFIX_STRIP -ErrorAction SilentlyContinue
-            }
+            & $TempExe --perft 4 | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "PGO perft workload failed ($LASTEXITCODE)" }
+            & $TempExe --bench 7 full | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "PGO bench full workload failed ($LASTEXITCODE)" }
+            & $TempExe --bench 6 classical | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "PGO bench classical workload failed ($LASTEXITCODE)" }
+            & $TempExe --bench 6 pruning | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "PGO bench pruning workload failed ($LASTEXITCODE)" }
 
             $GcdaCount = (Get-ChildItem $PgoDir -Recurse -Filter "*.gcda" -ErrorAction SilentlyContinue | Measure-Object).Count
             if ($GcdaCount -eq 0) {

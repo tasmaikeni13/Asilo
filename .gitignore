@@ -39,10 +39,13 @@ nnue/weights/*.rnnue
 !nnue/weights/gen1_nnue.json
 !nnue/weights/gen2_nnue.rnnue
 !nnue/weights/gen2_nnue.json
+!nnue/weights/gen3_nnue.rnnue
+!nnue/weights/gen3_nnue.json
 
 # Archived parity bundles (keep canonical bundles for out-of-the-box --nnue-parity)
 nnue/parity_v*.rpar
 nnue/parity_sample_gen2_l*.rpar
+nnue/parity_sample_gen3_*.rpar
 
 # OS junk
 .DS_Store

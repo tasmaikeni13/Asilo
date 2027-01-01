@@ -158,6 +158,9 @@ def train_model(
     seed: int = 42,
     val_frac: float = 0.10,
     split_json: str | None = None,
+    replay_data_path: str | None = None,
+    replay_split_json: str | None = None,
+    replay_frac: float = 0.0,
     max_records: int | None = None,
     drop_captures: bool = False,
     drop_imm_proper: bool = False,
@@ -198,11 +201,55 @@ def train_model(
     va_idx = va_idx[va_keep_mask[va_idx]]
 
     score_stm, wdl_stm = stm_targets(hdr, recs)
-    tr_data = pack_tensors_to_device(recs[tr_idx], score_stm[tr_idx], wdl_stm[tr_idx], device)
-    va_data = pack_tensors_to_device(recs[va_idx], score_stm[va_idx], wdl_stm[va_idx], device)
+    tr_recs = recs[tr_idx]
+    tr_score = score_stm[tr_idx]
+    tr_wdl = wdl_stm[tr_idx]
+    va_recs = recs[va_idx]
+    va_score = score_stm[va_idx]
+    va_wdl = wdl_stm[va_idx]
 
-    # Check if we also want to double-check overlap after filtering
-    assert len(np.intersect1d(np.unique(recs["game_id"][tr_idx]), np.unique(recs["game_id"][va_idx]))) == 0
+    # Check zero game-ID overlap on primary dataset after filtering
+    assert len(np.intersect1d(np.unique(tr_recs["game_id"]), np.unique(va_recs["game_id"]))) == 0
+    del recs, score_stm, wdl_stm
+
+    replay_stats = None
+    if replay_data_path and replay_frac > 0.0:
+        rhdr, rrecs = load_rbin(replay_data_path)
+        rtr_idx, _, rsplit_stats = game_id_train_val_split(
+            rrecs, val_frac=val_frac, seed=42, split_json=replay_split_json
+        )
+        rkeep = filter_positions(
+            rrecs,
+            drop_rand_opening=True,
+            drop_mate_scores=True,
+            drop_imm_proper=drop_imm_proper,
+            drop_captures=drop_captures,
+            max_abs_score=max_abs_score,
+        )
+        rtr_idx = rtr_idx[rkeep[rtr_idx]]
+        target_replay = min(len(rtr_idx), int(round(len(tr_recs) * replay_frac)))
+        rng = np.random.default_rng(seed + 10007)
+        if target_replay < len(rtr_idx):
+            chosen = rng.choice(rtr_idx, size=target_replay, replace=False)
+        else:
+            chosen = rtr_idx
+        rscore_stm, rwdl_stm = stm_targets(rhdr, rrecs)
+        tr_recs = np.concatenate([tr_recs, rrecs[chosen]])
+        tr_score = np.concatenate([tr_score, rscore_stm[chosen]])
+        tr_wdl = np.concatenate([tr_wdl, rwdl_stm[chosen]])
+        replay_stats = {
+            "path": str(replay_data_path),
+            "frac_requested": float(replay_frac),
+            "positions_added": int(len(chosen)),
+            "split_stats": rsplit_stats,
+        }
+        del rrecs, rscore_stm, rwdl_stm
+
+    tr_data = pack_tensors_to_device(tr_recs, tr_score, tr_wdl, device)
+    va_data = pack_tensors_to_device(va_recs, va_score, va_wdl, device)
+    N_tr_final = len(tr_recs)
+    N_va_final = len(va_recs)
+    del tr_recs, tr_score, tr_wdl, va_recs, va_score, va_wdl
 
     ext = GPUFeatureExtractor(schema, device)
     model = RithNNUE(schema, hidden_size=hidden_size, activation=activation, qa=qa, qb=qb, scale_cp=scale_cp).to(device)
@@ -235,7 +282,7 @@ def train_model(
             optimizer = torch.optim.AdamW(param_groups, lr=lr)
         opt_state = None
 
-    N_tr = len(tr_idx)
+    N_tr = N_tr_final
     steps_per_epoch = max(1, (N_tr + batch_size - 1) // batch_size)
     total_steps = epochs * steps_per_epoch
     warmup_steps = min(steps_per_epoch, max(10, total_steps // 20))
@@ -293,7 +340,8 @@ def train_model(
             f"Training {schema.short_name()} H={hidden_size} act={act_name} "
             f"F={schema.num_features} B={schema.num_buckets} lam={wdl_lambda} K={eval_scale_k} "
             f"opt={optimizer_name} sched={lr_schedule} ft_wd={weight_decay} head_wd={head_wd} ema={use_ema} "
-            f"train={N_tr:,} val={len(va_idx):,} device={device}"
+            f"train={N_tr:,} val={N_va_final:,} device={device}"
+            + (f" replay={replay_stats['positions_added']:,}" if replay_stats else "")
         )
 
     for ep in range(1, epochs + 1):
@@ -456,8 +504,9 @@ def train_model(
         "drop_imm_proper": drop_imm_proper,
         "max_abs_score": max_abs_score,
         "split_stats": split_stats,
+        "replay_stats": replay_stats,
         "filtered_train_positions": int(N_tr),
-        "filtered_val_positions": int(len(va_idx)),
+        "filtered_val_positions": int(N_va_final),
         "elapsed_s": elapsed_s,
         "params": int(model.num_features * hidden_size + hidden_size + model.num_buckets * (model.num_persp * model.out_dim_per_persp + 1)),
     }
@@ -516,6 +565,9 @@ def main() -> None:
     ap.add_argument("--scale-cp", type=int, default=400)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--split-json", default=None)
+    ap.add_argument("--replay-data", default=None, help="Optional older-gen .rbin for replay mixing (train games only)")
+    ap.add_argument("--replay-split-json", default=None)
+    ap.add_argument("--replay-frac", type=float, default=0.0, help="Replay positions as fraction of primary train count")
     ap.add_argument("--max-records", type=int, default=None)
     ap.add_argument("--drop-captures", action="store_true")
     ap.add_argument("--drop-imm-proper", action="store_true")
@@ -555,6 +607,9 @@ def main() -> None:
         scale_cp=args.scale_cp,
         seed=args.seed,
         split_json=args.split_json,
+        replay_data_path=args.replay_data,
+        replay_split_json=args.replay_split_json,
+        replay_frac=args.replay_frac,
         max_records=args.max_records,
         drop_captures=args.drop_captures,
         drop_imm_proper=args.drop_imm_proper,
