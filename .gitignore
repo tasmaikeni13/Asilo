@@ -48,6 +48,7 @@ nnue/weights/*.rnnue
 nnue/parity_v*.rpar
 nnue/parity_sample_gen2_l*.rpar
 nnue/parity_sample_gen3_*.rpar
+!nnue/parity_sample_gen3_5.rpar
 nnue/parity_sample_g35_*.rpar
 
 # OS junk
